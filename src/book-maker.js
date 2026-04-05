@@ -112,7 +112,7 @@ class BookMaker {
 		// 	.map(link => Resource.asCanononical(link, this.options.defaultOrigin));
 	}
 	async initialize() {
-		const {width, height, debug, headless, executablePath} = config.toObject('browser');
+		const {width, height, debug, headless, executablePath, args} = config.toObject('browser');
 		if (!this.browser) {
 			this.browser = await puppeteer.launch({
 				defaultViewport: {
@@ -121,7 +121,8 @@ class BookMaker {
 				},
 				headless,
 				devtools: !headless && debug,
-                ...executablePath && {executablePath}
+                ...executablePath && {executablePath},
+                ...args && {args}
 			});
 		}
 		// TODO fix this
@@ -426,6 +427,11 @@ class BookMaker {
 				console.log(`Ignoring non-wiki link ${url}`);
 				return;
 			}
+            const isUnlisted = /unlisted:/.test(url);
+            if (isUnlisted) {
+                console.log(`Ignoring unlisted/private link ${url}`);
+                return;
+            }
 
 			console.log(`LOADING ${current ? `Part ${current}/${total} ` : ''}${url} (${index + 1}/${targets.length})`);
 			// just a list of pages tagged

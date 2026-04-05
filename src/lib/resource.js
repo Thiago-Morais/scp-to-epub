@@ -6,7 +6,7 @@ const mime = require('mime');
 const sharp = require('sharp');
 const config = require('../book-config');
 const { isProxiedUrl, fromMirrorUrl } = require('./kiwiki-cache');
-const { debug } = require('./utils');
+const { debug, getUrlObj } = require('./utils');
 
 // set the block untrusted env variable unless already explicitly set
 if (!process.env.VIPS_BLOCK_UNTRUSTED) {
@@ -45,7 +45,7 @@ function safeName(str) {
 
 const folders = config.get('output.folders');
 const defaultOrigin = config.get('discovery.defaultOrigin', 'http://www.scpwiki.com');
-const defaultUrlObj = urlLib.parse(defaultOrigin);
+const defaultUrlObj = new URL(defaultOrigin);
 
 /** @typedef {'local' | 'remote' | 'none' | 'maybe'} CacheType */
 
@@ -332,7 +332,7 @@ class Resource {
 		// const meta = await sharp(this.content).metadata();
 		// }
 
-		let shouldUsePng = /svg|gif|png|mng|apng/i.test(this.extension);
+		let shouldUsePng = /svg|gif|png|mng|apng|webp/i.test(this.extension);
 
         if ((this.content.length || this.content.size) >= jpegIfSizeLargerThan) {
             shouldUsePng = false;
@@ -388,6 +388,11 @@ class Resource {
 			from: [(response.frame() || {url(){ return ''; }}).url()],
 			mimeType: response.headers()['content-type']
 		};
+		
+		// Quick fix for webp images returned as application/octet-stream
+		if (opts.url.endsWith(".webp")) {
+		    opts.mimeType = 'image/webp';
+		}
 		// make sure original urls are asssociated with redirected versions
 		const request = response.request();
 		const redirectChain = request.redirectChain();
@@ -405,18 +410,7 @@ class Resource {
         if (isProxiedUrl(url)) {
             url = fromMirrorUrl(url);
         }
-		if (url instanceof URL) {
-			url = urlLib.parse(`${url}`);
-		}
-		if (typeof url === 'string') {
-			url = urlLib.parse(url);
-		}
-
-		// assign defaults
-		url = {
-			...defaultUrlObj,
-			...url
-		};
+        url = getUrlObj(url, defaultOrigin);
 
         // TODO FIXME HACK
 		// this is to normalize the URLs to the standard domain
