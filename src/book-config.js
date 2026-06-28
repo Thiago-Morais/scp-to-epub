@@ -1,9 +1,11 @@
 //@ts-check
-
-const path = require('path');
-const config = require('./lib/config');
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+import config from './lib/config.js';
 
 const defaultOrigin = config.get('discovery.defaultOrigin', 'http://www.scpwiki.com');
+
+export const baseDir = path.dirname(fileURLToPath(import.meta.url));
 
 config.util.defaults({
 	metadata: {
@@ -87,8 +89,17 @@ config.util.defaults({
 		debug: false,
 		width: 768,
 		height: 1024,
-		timeout: 10 * 60 * 1000,
-		ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/77.0.3865.90 Safari/537.36'
+		timeout: 10 * 30 * 1000,
+        uniqueRequestsHeartbeatTimeoutMs: 5 * 1000,
+        userAgentOptions: {
+            userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36',
+            platform: 'Win32'
+        },
+		blockFilters: [
+            { url: /favicon\.(gif|ico)/ },
+            { url: /p\.png/, referer: /if\.html/ },
+            { url: /ad-delivery\.net\/px\.gif/ }
+        ]
 	},
 	cover: {
 		path: '',
@@ -108,7 +119,7 @@ config.util.defaults({
 	static: {
 		enabled: true,
 		prefix: '__epub__',
-		root: path.join(__dirname, '../static'),
+		root: path.join(baseDir, '../static'),
 		cache: true
 	},
 	cache: {
@@ -144,4 +155,4 @@ Object.entries({
 	additionalResources: 'input.additionalResources'
 }).forEach(([alias, fullKey]) => config.util.alias(alias, fullKey));
 
-module.exports = config;
+export default config;

@@ -129,9 +129,30 @@ browser:
   width: 768
   ### change browser height
   height: 1024
-  timeout: 300000
+  ### Timeout waiting for page to load before continuing. Default 30 seconds. The sweet spot is enough time for all resources (images, etc) to load, but not too long that it's stuck waiting on ads to stop refreshing
+  timeout: 30000
+  ### consider network load as done if there's no more unique requests. This is to avoid ad requests making initial page load wait too long. Default is 5 seconds. Set to 0 to disable.
+  uniqueRequestsHeartbeatTimeoutMs: 5000
   ### User agent for created browser to report
-  ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+  ### DEPRECATED - consider using userAgentOptions instead which allows you to set platform as well
+  ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36'
+  userAgentOptions:
+    userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36'
+    platform: 'Win32'
+    # see https://chromedevtools.github.io/devtools-protocol/tot/Emulation/#type-UserAgentMetadata for more options
+    #userAgentMetadata:
+      #architecture: 'x86'
+      #model: ''
+      #mobile: false
+      #platformVersion: '10.0'
+      #uaFullVersion: ''
+  ### Requests that match any of these filters will be blocked. Set to empty array to allow all requests. Useful if the wait for page loads is hitting the timeout because of regular ad network traffic
+  blockFilters: [
+    { url: /favicon\.(gif|ico)/ },
+    { url: /p\.png/, referer: /if\.html/ },
+    { url: /ad-delivery\.net\/px\.gif|btloader\.com/ }
+  ]
+
 
   args:
     ### add additional args to puppeteer browser instance
@@ -172,6 +193,12 @@ preProcess:
   skipMetaDepth: 1
   ### whether to re-write any scp-wiki.net links to scp-wiki.wikidot.com
   useWikiDotUrls: true
+
+  ### how many times to retry pages that time out on load
+  maxRetries: 3
+
+  ### Retry sleep interval
+  waitBetweenRetriesSeconds: 5
 postProcess:
   ### number of pages to run in parallel when sanitizing xml and adding internal links
   concurrency: 3

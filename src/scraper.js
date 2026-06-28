@@ -1,24 +1,23 @@
-const path = require('path');
-const mime = require('mime');
-const urlLib = require('url');
-const config = require('./book-config');
-const StaticServer = require('./lib/serve-file');
-const Resource = require('./lib/resource');
-const Chapter = require('./lib/chapter');
-const Link = require('./lib/link');
-const {safeFilename, filenameForUrl, debug, getUrlObj} = require('./lib/utils');
-const { configureLocalMirror, maybeMirrorUrl, shouldMirrorUrl, serveResponseFromMirror, toMirrorUrl, fromMirrorUrl, isProxiedUrl, checkMirrorHasUrl } = require('./lib/kiwiki-cache');
-const { gotoPage } = require('./lib/browser-utils');
+import path from 'node:path';
+import mime from 'mime';
+import config from './book-config.js';
+import StaticServer from './lib/serve-file.js';
+import Resource from './lib/resource.js';
+import Chapter from './lib/chapter.js';
+import Link from './lib/link.js';
+import {safeFilename, filenameForUrl, debug, getUrlObj} from './lib/utils.js';
+import { configureLocalMirror, maybeMirrorUrl, shouldMirrorUrl, serveResponseFromMirror, toMirrorUrl, fromMirrorUrl, isProxiedUrl, checkMirrorHasUrl } from './lib/kiwiki-cache.js';
+import { gotoPage, setUserAgent } from './lib/browser-utils.js';
 
 const {CacheEnum} = Resource;
 
 /**
- * @import {Browser, Page, HTTPRequest as Request, HTTPResponse as Response} from 'puppeteer'
- * @import {BookMakerConfig} from '..'
- * @import BookMaker from './book-maker'
+ * @import {Browser, HTTPResponse, Page, HTTPRequest as Request, HTTPResponse as Response} from 'puppeteer'
+ * @import {BookMakerConfig} from '../index.js'
+ * @import BookMaker from './book-maker.js'
  */
 
-class Scraper {
+export default class Scraper {
 	/**
 	 *
 	 * @param {BookMaker} app
@@ -41,25 +40,28 @@ class Scraper {
 		/** @type {import("puppeteer").Browser} */
 		this.browser = browser;
 
-		/** @type {import("./lib/resource-cache")} */
+		/** @type {import("./lib/resource-cache.js").default} */
 		this.cache = cache;
 
-		/** @type {import("./info-database")} */
+		/** @type {import("./info-database.js").default} */
 		this.wikiLookup = wikiLookup;
 
 		this._frontPromise = Promise.resolve();
 	}
 	initialize(opts = {}) {
-		this.options = config.util.extendDeep({
+		this.options = config.util.extendDeep(/** @type {BookMakerConfig} */({
 			browser: {
 				headless: false,
 				debug: false,
 				timeout: 10 * 60 * 1000,
-				ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Googlebot Chrome/76.0.3809.132 Safari/537.36'
+				// ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Googlebot Chrome/76.0.3809.132 Safari/537.36',
+                blockFilters: [
+                    { url: /favicon\.gif/ },
+                    { url: /p\.png/, referer: /if\.html/ }
+                ]
 			},
 			static: {
 				prefix: '__epub__',
-				// root: path.join(__dirname, '../static'),
 				cache: true
 			},
 			preProcess: {
@@ -77,15 +79,15 @@ class Scraper {
 				beforeFormat() {},
 				// run after page is formatted
 				afterFormat() {},
-				request: req => {
+				request: async req => {
 					const requestUrl = req.url();
 					this.totalRequests += 1;
 					// these are removed just because they hijack DOM prototypes or significantly slow down page loading
 					if (
-						/(nitropay|onesignal|doubleclick).*\.js.*/.test(requestUrl) &&
+						/(nitropay|onesignal|doubleclick).*\.js[^o].*/.test(requestUrl) &&
 						(typeof req.respond === 'function')
 					) {
-						/** @type {Request} */(req).respond({
+						await req.respond({
 							// body: 'console.log("noload");',
 							body: 'window.nads={createAd(){}}',
 							contentType: 'application/x-javascript',
@@ -93,22 +95,39 @@ class Scraper {
 						});
 						return true;
 					}
+
+                    const shouldBlock = this.options.browser?.blockFilters?.some(({ method, url, referer }) => {
+                        if (method && req.method() !== method) return false;
+                        if (!(url || referer)) return false;
+                        if (url?.test(requestUrl) === false) return false;
+                        if (referer) {
+                            const isTop = req.frame() === req.frame()?.page().mainFrame();
+                            const frameUrl = isTop ? '' : req.frame()?.url() || '';
+                            const reqReferer = frameUrl || req.headers().referer || '';
+                            if (referer?.test(reqReferer) === false) return false;
+                        }
+                        // return true if both regex pass
+                        return true;
+                    });
+
 					// loading favicon is surprisingly slow
-					if (/favicon.gif/.test(requestUrl) &&
+					if (shouldBlock &&
 					(typeof req.respond === 'function')) {
-						/** @type {Request} */(req)
+                        debug(`Blocking request ${requestUrl.slice(0, 80)}`);
+						return await req
 							.abort('blockedbyclient')
+                            .then(() => true)
 							.catch(err => {
 								console.warn('Failed to abort request', err);
+                                return false;
 							});
-						return true;
 					}
 				},
 				response() {
 
 				}
 			}
-		},
+		}),
 		this.options,
 		{
 			browser: config.get('browser'),
@@ -118,6 +137,12 @@ class Scraper {
             localArchiveMirror: config.get('discovery.localArchiveMirror')
 		},
 		opts);
+
+        this.options.browser.blockFilters = this.options.browser.blockFilters?.map(({method, url, referer}) => ({
+            ...!!method && {method},
+            ...!!url && {url: typeof url === 'string' ? new RegExp(url.replaceAll(/^\/|\/$/g, '')) : url},
+            ...!!referer && {referer: typeof referer === 'string' ? new RegExp(referer.replaceAll(/^\/|\/$/g, '')) : referer}
+        }));
 
 		if (this.options.remoteImages === undefined) {
 			this.options.remoteImages = config.get('output.images.remote', false);
@@ -143,7 +168,7 @@ class Scraper {
 		let url = request.url();
 		const urlObj = getUrlObj(url);
 		try {
-			const isHandled = this.options.hooks.request(request);
+			const isHandled = await this.options.hooks?.request?.(request);
 			if (isHandled) {
 				// QUESTION should this just return, and let hook do continue?
 				// request.continue();
@@ -200,7 +225,7 @@ class Scraper {
                 .replace(/www.scp-wiki.net|www.scpwiki.com/, 'scp-wiki.wikidot.com');
         }
 
-        request.continue({ ...rewriteUrl && {url: rewriteUrl}});
+        request.continue({ ...!!rewriteUrl && {url: rewriteUrl}});
 	}
 	/**
 	 * @param {Response} res
@@ -356,7 +381,7 @@ class Scraper {
 	}
 	async createPage(url) {
 		const page = await this.browser.newPage();
-		page.setUserAgent(this.options.browser.ua);
+		setUserAgent(page, this.options.browser);
 		await page.setRequestInterception(true);
 		page.on('request', request => this.interceptRequest(request));
 		page.on('response', response => this.interceptResponse(response));
@@ -428,17 +453,19 @@ class Scraper {
 			}
 		}
 
+        /** @type {{page: Page, error?: Error, response?: HTTPResponse}} */
         const out = {
 			page
 		};
 
 
-        /** @type {Response} */
+        /** @type {HTTPResponse | undefined} */
         let response; 
         try {
             out.response = response =   await gotoPage(page, url, {
-                timeout: this.options.browser.timeout
-            });
+                timeout: this.options.browser.timeout,
+                uniqueRequestsHeartbeatTimeoutMs: this.options.browser.uniqueRequestsHeartbeatTimeoutMs
+            }) || undefined;
         } catch (error) {
             out.error = error;
         }
@@ -851,4 +878,3 @@ class Scraper {
 	}
 }
 
-module.exports = Scraper;

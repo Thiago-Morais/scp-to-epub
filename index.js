@@ -1,11 +1,12 @@
-const yargs = require('yargs');
-const path = require('path');
-const config = require('./src/book-config');
-const Book = require('./src/lib/book');
-const BookMaker = require('./src/book-maker');
-const viewPage = require('./src/view-page');
-const {safeFilename, maybeMirrorUrl, normalizeRelativePath, normalizeUrl} = require('./src/lib/utils');
-const { configureLocalMirror } = require('./src/lib/kiwiki-cache');
+import yargs from 'yargs';
+import { hideBin } from 'yargs/helpers';
+import path from 'node:path';
+import config from './src/book-config.js';
+import Book from './src/lib/book.js';
+import BookMaker from './src/book-maker.js';
+import viewPage from './src/view-page.js';
+import {safeFilename, normalizeUrl} from './src/lib/utils.js';
+import { configureLocalMirror } from './src/lib/kiwiki-cache.js';
 
 async function processSingle (urls, cfg) {
 	const defaultOrigin = cfg.defaultOrigin || config.get('discovery.defaultOrigin', 'http://www.scpwiki.com');
@@ -26,15 +27,15 @@ async function processSingle (urls, cfg) {
 	await builder.include(urls);
 
 	// TODO REVIEW - for single start at 0?
-	for (let depth = (urls.length === 1 ? 0 : 1); depth <= builder.options.maxDepth; depth++) {
+	for (let depth = (urls.length === 1 ? 0 : 1); depth <= (builder.options.maxDepth ?? 2); depth++) {
 		console.log(`SUPPLEMENTAL ${depth}/${builder.options.maxDepth}`);
 		await builder.includePending(depth);
 	}
 
     if (!book.title) {
-        let {title, author} = book.chapters[0] ?? {};
+        let {title, author: rawAuthor} = book.chapters[0] ?? {};
         book.title = title;
-        author = (Array.isArray(author) ? author.join(' & ') : author || '').trim();
+        const author = (Array.isArray(rawAuthor) ? rawAuthor.join(' & ') : rawAuthor || '').trim();
         if (author) {
             book.author = `by ${`${author}`.replace(/^\s*by\s+/, '')}`;
         }
@@ -46,7 +47,7 @@ async function processSingle (urls, cfg) {
 async function processBook (bookUrl, cfg) {
 	const builder = new BookMaker(bookUrl, {
 		preProcess: {
-			concurrency: 3,
+			// concurrency: 3,
 			closeTabs: true
 		},
 		...cfg
@@ -61,7 +62,7 @@ async function viewCover (bookUrl, cfg) {
     config.set('browser.headless', false);
     const builder = new BookMaker(bookUrl, {
 		preProcess: {
-			concurrency: 3,
+			// concurrency: 3,
 			closeTabs: true
 		},
 		...cfg,
@@ -73,7 +74,7 @@ async function viewCover (bookUrl, cfg) {
     console.log('WAITING - CLOSE BROWSER TO EXIT');
 	await new Promise((resolve, reject) => {
 		builder.browser.on('disconnected', () => {
-			resolve();
+			resolve(void 0);
 		});
 	});
 	await builder.destroy();
@@ -82,7 +83,8 @@ async function viewCover (bookUrl, cfg) {
 
 
 (async () => {
-	const cmd = yargs
+    const yargsInstance = yargs(hideBin(process.argv));
+	const cmd = yargsInstance
 		.option('title', {
 			alias: 't',
 			type: 'string',
@@ -178,9 +180,9 @@ async function viewCover (bookUrl, cfg) {
 			hidden: true,
 			default: config.get('browser.height')
 		})
-        .wrap(Math.min(120, yargs.terminalWidth()));
+        .wrap(Math.min(120, yargsInstance.terminalWidth()));
 
-	const {argv} = cmd;
+	const argv = await cmd.argv;
 
 	let pageName;
 	if (argv.page) {
@@ -191,7 +193,7 @@ async function viewCover (bookUrl, cfg) {
 		pageName = safeFilename(`${argv.title}`);
 	}
 
-    const argInclude = (argv.include || '')
+    const argInclude = `${argv.include || ''}`
         .split(',')
         .map(s => s.trim())
         .filter(Boolean);
@@ -254,7 +256,7 @@ async function viewCover (bookUrl, cfg) {
 			debug
 		},
         cover: {
-            ...coverTheme && {
+            ...!!coverTheme && {
                 theme: coverTheme
             }
         }
@@ -318,7 +320,7 @@ async function viewCover (bookUrl, cfg) {
 			}, 1000 * 60 * 10);
 			builder.browser.on('disconnected', () => {
 				clearTimeout(timer);
-				resolve();
+				resolve(void 0);
 			});
 		});
 		await builder.destroy();

@@ -4,11 +4,13 @@ export default defineConfig({
     entry: ['index.js'],
     outDir: 'build/staging',
     outExtensions: (ctx) => ({ js: '.js'}),
-    format: 'cjs',
-    target: 'node22',
-    external: ['sharp'],
+    format: 'esm',
+    target: 'node24',
     clean: true,
-    noExternal: [/.*/],
+    deps: {
+        alwaysBundle: [/.*/],
+        neverBundle: ['sharp']
+    },
     inputOptions: {
         checks: {
             /**
@@ -19,5 +21,9 @@ export default defineConfig({
             eval: false
         }
     },
+    outputOptions: {
+        keepNames: true
+    },
+    nodeProtocol: true,
     dts: false,
 })

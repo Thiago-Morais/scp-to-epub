@@ -1,6 +1,6 @@
-const config = require('../book-config');
-const {escape} = require('../lib/utils');
-const DocPart = require('../lib/doc-part');
+import config from '../book-config.js';
+import {escape} from '../lib/utils.js';
+import DocPart from '../lib/doc-part.js';
 
 function formatDocPart(docPart, options) {
 	const {
@@ -10,9 +10,11 @@ function formatDocPart(docPart, options) {
 		chapters = []
 	} = docPart;
 
+    const hasChapters = Array.isArray(chapters) && chapters.length > 0;
+
 	return `<li class="toc-doc-part"><a href="${bookPath}">${titleHTML || escape(title)}</a>${
 		''
-		}<ol class="toc-list">${
+		}${hasChapters ? `<ol class="toc-list">${
 			chapters
 					.map((chapter, j) => {
 						// NOTE not trying to use book chapter numbers because docparts messes that up
@@ -20,7 +22,7 @@ function formatDocPart(docPart, options) {
 						return formatChapter(chapter, '', options);
 					})
 					.join('\n')
-		}</ol></li>`;
+		}</ol>` : ''}</li>`;
 }
 function formatChapter(chapter, chapterIndex, options = {}) {
 	const {includeRating = true} = options;
@@ -74,9 +76,9 @@ function genPage(data, title, html) {
 /**
  *
  * @param {*} data
- * @param {import('../..').BookOptions} options
+ * @param {import('../../index.js').BookOptions} options
  */
-function genToc(data, options = {}) {
+export function genToc(data, options = {}) {
 	const {
 		toc: {
 			title: tocTitle = 'Table Of Contents',
@@ -114,14 +116,7 @@ function genToc(data, options = {}) {
 					})
 					.join('\n')
 
-		}<li class="toc-doc-part"><a href="${appendixPath}">Appendix</a>${
-			''
-			// <ol class="toc-list">${
-			// supplemental.map(chapter => {
-			// 	return formatChapter(chapter);
-			// }).join('\n')
-			//</ol>
-		}</li>
+		}${ (supplemental.length > 0) ? `<li class="toc-doc-part"><a href="${appendixPath}">Appendix</a></li>` : '' }
 		</ol>
 	</nav>
 	<nav epub:type="landmarks" id="guide" hidden="hidden">
@@ -130,7 +125,7 @@ function genToc(data, options = {}) {
 			<li><a epub:type="toc" href="#toc">${ tocTitle }</a></li>
 			<li><a epub:type="frontmatter" href="${prefacePath}">Preface</a></li>
 			<li><a epub:type="bodymatter" href="${ firstChapter.bookPath }">Begin Reading</a></li>
-			<li><a epub:type="backmatter" href="${appendixPath}">Appendix</a></li>
+			${ (supplemental.length > 0) ? `<li><a epub:type="backmatter" href="${appendixPath}">Appendix</a></li>` : '' }
 		</ol>
 	</nav>
 </div>`;
@@ -138,7 +133,7 @@ function genToc(data, options = {}) {
 	return genPage(data, tocTitle, html);
 }
 
-function genAppendix(data, options) {
+export function genAppendix(data, options) {
 	const {
 		layout: {
 			appendix: supplemental = []
@@ -161,8 +156,3 @@ function genAppendix(data, options) {
 
 	return genPage(data, 'Appendix', html);
 }
-
-module.exports = {
-	genToc,
-	genAppendix
-};

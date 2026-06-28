@@ -1,47 +1,51 @@
-/// <reference types=".." />
+/// <reference types="../index.js" />
 
-const fs = require('fs');
-const puppeteer = require('puppeteer');
-const path = require('path');
-const urlLib = require('url');
-const pMap = require('p-map');
-const config = require('./book-config');
-const Book = require('./lib/book');
+import puppeteer from 'puppeteer';
+import pMap from 'p-map';
+import config from './book-config.js';
+import Book from './lib/book.js';
 // for loading page and converting to chapter etc.
-const Scraper = require('./scraper');
+import Scraper from './scraper.js';
 // for updating content after everything is loaded
-const PostProcessor = require('./post-process');
-const ResourceCache = require('./lib/resource-cache');
-const WikiDataLookup = require('./info-database');
-const Resource = require('./lib/resource');
-const Chapter = require('./lib/chapter');
-const DocPart = require('./lib/doc-part');
-const {loadBookConfig, loadBookRemote, extractDocParts} = require('./parse-book-config');
-const makeCover = require('./make-cover');
-const { debug } = require('./lib/utils');
+import PostProcessor from './post-process.js';
+import ResourceCache from './lib/resource-cache.js';
+import WikiDataLookup from './info-database.js';
+import Resource from './lib/resource.js';
+import Chapter from './lib/chapter.js';
+import DocPart from './lib/doc-part.js';
+import {loadBookConfig, loadBookRemote, extractDocParts} from './parse-book-config.js';
+import makeCover from './make-cover.js';
+import { debug, waitRandom } from './lib/utils.js';
 
 /** @typedef {import("puppeteer").Browser} Browser */
 /** @typedef {import("puppeteer").Page} Page */
-/** @typedef {import("puppeteer").Request} Request */
-/** @typedef {import("puppeteer").Response} Response */
+/** @typedef {import("puppeteer").HTTPRequest} Request */
+/** @typedef {import("puppeteer").HTTPResponse} Response */
 
-class BookMaker {
+export default class BookMaker {
 	/**
 	 *
-	 * @param {import('..').Book | import('..').BookOptions} book
-	 * @param {import('..').BookMakerConfig} [opts]
+	 * @param {import('../index.js').Book | import('../index.js').BookOptions} book
+	 * @param {Partial<import('../index.js').BookMakerConfig>} [opts]
 	 * @param {Browser} [browser]
 	 */
 	constructor(book, opts = {}, browser) {
-		/** @type {Browser} */
+		/**
+         * @type {Browser}
+         */
+        // @ts-ignore
 		this.browser = (browser && typeof browser === 'object') ? browser : undefined ;
 
-		this._setOptions(opts);
+        /** @type {import('../index.js').BookMakerConfig} */
+		this.options = this._setOptions(opts);
 
 		this.wikiLookup = new WikiDataLookup(this, this.options);
 		this.cache = new ResourceCache();
 		this.scraper = new Scraper(this, this.options);
 		this.postProcessor = new PostProcessor(this, opts);
+
+        /** @type {Book} */
+        this.book;
 
 		if (book instanceof Book) {
 			this.book = book;
@@ -71,8 +75,7 @@ class BookMaker {
 		// 	...inOpts
 		// } = opts;
 
-		/** @type {import('..').BookMakerConfig} */
-		this.options = config.util.extendDeep({
+		return config.util.extendDeep({
 			bookOptions: {
 				...config.get('bookOptions'),
 				// ...bookOptions
@@ -100,11 +103,10 @@ class BookMaker {
 			},
 			static: {
 				prefix: '__epub__',
-				// root: path.join(__dirname, '../static'),
 				cache: true,
 			},
 			ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/77.0.3865.90 Safari/537.36'
-		}, config.toObject(), opts);
+		}, config.toObject(), this.options, opts);
 
 		// TODO FIXME this isn't getting used when loading a book or main list of links it seems.
 		// this.options.exclude = this.options.discovery.exclude
@@ -140,7 +142,7 @@ class BookMaker {
 		// await this.getToken();
 	}
 
-	async loadBook(bookOptions = this.options.bookOptions) {
+	async loadBook(bookOptions = this.options.bookOptions ?? {}) {
 		if (typeof bookOptions === 'string') {
 			bookOptions = {
 				...(this.options.bookOptions || {}),
@@ -148,7 +150,7 @@ class BookMaker {
 			};
 		}
 		const {
-			url: bookUrl,
+			url: bookUrl = '',
 			path: bookPath,
 			wikidot: shouldFormat = true
 		} = bookOptions;
@@ -178,7 +180,7 @@ class BookMaker {
 		// aliases should take care of setting in correct places
 		config.assign(bookSettings);
 		// pull updated settings from config
-		this._setOptions();
+		this._setOptions(bookSettings);
 		this.scraper.initialize();
 		this.postProcessor.setOptions();
 
@@ -205,6 +207,8 @@ class BookMaker {
 		return bookSettings;
 	}
 	async processBook(bookSettings = {}) {
+        if (!this.book) throw new TypeError('Book not initialized');
+
 		let {
 			docParts = [],
 			include = [],
@@ -215,6 +219,7 @@ class BookMaker {
 			...this.options,
 			...bookSettings
 		};
+
 
 		await this.makeCover(coverOpts);
 
@@ -293,6 +298,7 @@ class BookMaker {
 	 * @param {{maxChapters?: number, limit?: number, maxDepth?: number, exclude?: string[]}} opts
 	 */
 	async includePending(depth = 1, opts = {}) {
+        
 		const {
 			maxChapters,
 			limit,
@@ -399,7 +405,7 @@ class BookMaker {
 		return docPart;
 	}
 	async loadChapters(targets, depth = 0, {current = undefined, total = 1} = {}) {
-		const {concurrency} = this.options.preProcess;
+		const {concurrency, maxRetries = 3, waitBetweenRetriesSeconds = 5} = this.options.preProcess ?? {};
 		let chapters = await pMap(targets, async (url, index) => {
 			let chapterDepth = depth;
 			if (url instanceof Resource) {
@@ -438,19 +444,28 @@ class BookMaker {
 			// if (/system:page-tags/.test(url)) {
 
 			// }
-			try {
-				// TODO add check for 404 on page
-				const chapter = await this.scraper.loadPage(url, chapterDepth);
-				if (chapter && !(chapter instanceof Chapter) && chapter.isError) {
-					console.warn(`${chapter.statusCode} ${(chapter.statusText || 'ERROR').toUpperCase()} ${url}`);
-					return;
-				}
-				// reduce memory usage
-				this.cache.cleanCacheForPage(url, { onlyWithContent: true });
-				return chapter;
-			} catch (err) {
-				console.warn(`failed loading ${url}`, err);
-			}
+            for (let attempt = 1; attempt <= maxRetries; attempt++) {
+                try {
+                    // TODO add check for 404 on page
+                    const chapter = await this.scraper.loadPage(url, chapterDepth);
+                    if (chapter && !(chapter instanceof Chapter) && chapter.isError) {
+                        console.warn(`${chapter.statusCode} ${(chapter.statusText || 'ERROR').toUpperCase()} ${url}`);
+                        return;
+                    }
+                    // reduce memory usage
+                    this.cache.cleanCacheForPage(url, { onlyWithContent: true });
+                    return chapter;
+                } catch (err) {
+                    if (err?.cause?.name === 'ProtocolError' && /Waiting failed/.test(err?.message)) {
+                        if (attempt < maxRetries) {
+                            console.log(`Retrying ${url} (attempt ${attempt + 1}/${maxRetries})`);
+                            await waitRandom(waitBetweenRetriesSeconds * 1000, 500);
+                            continue;
+                        }
+                    }
+                    console.warn(`failed loading ${url}`, err);
+                }
+            }
 		}, { concurrency });
 
 		chapters = chapters.filter(x => x);
@@ -476,4 +491,3 @@ class BookMaker {
 	}
 }
 
-module.exports = BookMaker;

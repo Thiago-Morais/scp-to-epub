@@ -1,24 +1,22 @@
-const puppeteer = require('puppeteer');
-const fs = require('fs').promises;
-const path = require('path/posix');
-const urlLib = require('url');
-const {safeFilename, debug, getUrlObj} = require('./lib/utils');
-const scpperDB = require('./scpper-db');
-const Resource = require('./lib/resource');
-const DiskCache = require('./lib/disk-cache');
-const {systemLinks, systemPrefixes, metaTags} = require('./system-links');
-const config = require('./book-config');
-const { maybeMirrorUrl } = require('./lib/kiwiki-cache');
+import path from 'node:path/posix';
+import {safeFilename, debug, getUrlObj} from './lib/utils.js';
+import * as scpperDB from './scpper-db.js';
+import Resource from './lib/resource.js';
+import DiskCache from './lib/disk-cache.js';
+import {systemLinks, systemPrefixes, metaTags} from './system-links.js';
+import { maybeMirrorUrl } from './lib/kiwiki-cache.js';
+import { baseDir } from './book-config.js';
+import { setUserAgent } from './lib/browser-utils.js';
 
 function isEmpty(arr) {
 	return !(arr && (typeof arr === 'object') && Object.keys(arr).length > 0);
 }
 
-class WikiDataLookup {
+export default class WikiDataLookup {
 	/**
 	 *
-	 * @param {import('./book-maker')} app
-	 * @param {import('..').BookMakerConfig} opts
+	 * @param {import('./book-maker.js').default} app
+	 * @param {import('../index.js').BookMakerConfig} opts
 	 */
 	constructor(app, opts = {}) {
 		/** @type {import("puppeteer").Browser} */
@@ -26,7 +24,7 @@ class WikiDataLookup {
 
 		const cacheOpts = {
 			stats: true,
-			path: path.join(__dirname, '../cache'),
+			path: path.join(baseDir, '../cache'),
 			// one month default cache time
 			maxAge: 30 * 24 * 60 * 60 * 1000,
 			...(opts.cache)
@@ -42,6 +40,8 @@ class WikiDataLookup {
 			authorsUrl: `${new URL('/system:page-tags/tag/author', defaultOrigin)}`,
 			artworkUrl: `${new URL('/system:page-tags/tag/artwork', defaultOrigin)}`,
 			ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/77.0.3865.90 Safari/537.36',
+            userAgentOptions: /** @type {Parameters<import('puppeteer').Page['setUserAgent']>[0]}*/({
+            }),
             enableStats: true,
 			...opts,
 			cache: cacheOpts
@@ -245,7 +245,7 @@ class WikiDataLookup {
 		}
         debug('Loading authors meta list');
 		const page = await this.browser.newPage();
-		page.setUserAgent(this.options.ua);
+        setUserAgent(page, this.options);
         const url = await maybeMirrorUrl(this.options.authorsUrl);
 		await page.goto(url);
 		this.authorsList = await page.$$eval('.pages-list-item a', links => {
@@ -286,7 +286,7 @@ class WikiDataLookup {
 		}
         debug('loading artworks meta list');
 		const page = await this.browser.newPage();
-		page.setUserAgent(this.options.ua);
+		setUserAgent(page, this.options);
         const url = await maybeMirrorUrl(this.options.artworkUrl);
 		await page.goto(url);
 		this.artworksList = await page.$$eval('.pages-list-item a', links => {
@@ -327,7 +327,7 @@ class WikiDataLookup {
 		}
         debug('loading cached hubs list');
 		const page = await this.browser.newPage();
-		page.setUserAgent(this.options.ua);
+		setUserAgent(page, this.options);
         const url = await maybeMirrorUrl(this.options.hubsUrl);
 		await page.goto(url);
 		this.hubList = await page.$$eval('.pages-list-item a', links => {
@@ -368,7 +368,7 @@ class WikiDataLookup {
 		}
         debug('loading audio adaptations meta page');
 		const page = await this.browser.newPage();
-		page.setUserAgent(this.options.ua);
+		setUserAgent(page, this.options);
         const url = await maybeMirrorUrl(this.options.audioAdaptationsUrl);
 		await page.goto(url, {
 			waitUntil: ['load', 'domcontentloaded']
@@ -567,5 +567,3 @@ class WikiDataLookup {
 		return !!this.hubList[this._normalizeUrl(url)];
 	}
 }
-
-module.exports = WikiDataLookup;

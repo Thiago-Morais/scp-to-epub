@@ -1,10 +1,13 @@
 // @ts-check
-const fs = require('node:fs');
-const path = require('node:path');
-const yaml = require('js-yaml');
-const dotProp = require('dot-prop');
+import fs from 'node:fs';
+import path from 'node:path';
+import yaml from 'js-yaml';
+import {getProperty,hasProperty, setProperty} from 'dot-prop';
 
-const debuglog = require('node:util').debuglog('config');
+import {debug} from 'node:util'
+
+const debuglog = debug('config');
+
 const GLOBAL_CONFIG = Symbol.for('_config.singleton');
 
 function isObject (val) {
@@ -138,23 +141,23 @@ class Config {
 		this.assign(cfg);
 	}
 	has (key) {
-		return dotProp.has(this, key);
+		return hasProperty(this, key);
 	}
 	get (subKey, defaultValue) {
 		return this.toObject(subKey, defaultValue);
 	}
 	set (key, value) {
-		dotProp.set(this, key, value);
+		setProperty(this, key, value);
 		return this;
 	}
 	assign (key, ...rest) {
 		// TODO QUESTION do we need to worry about symbols?
 		if (typeof key === 'string') {
 			// avoid error if key doesn't yet exist
-			if (!dotProp.has(this, key)) {
+			if (!hasProperty(this, key)) {
 				this.set(key, {});
 			}
-			extendDeep(dotProp.get(this, key), ...rest);
+			extendDeep(getProperty(this, key), ...rest);
 		} else {
 			extendDeep(this, key, ...rest);
 		}
@@ -164,7 +167,7 @@ class Config {
 		// allow 0 as index, otherwise must be truthy
 		const isKey = (subKey || subKey === 0);
 		const obj = isKey ?
-			dotProp.get(this, subKey, defaultValue) :
+			getProperty(this, subKey, defaultValue) :
 			this;
 		if (!isObject(obj) || obj === defaultValue) {
 			return obj;
@@ -264,4 +267,4 @@ config.util.defaults({
     ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
 });
 
-module.exports = config;
+export default config;

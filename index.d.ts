@@ -1,4 +1,4 @@
-import { Browser, Page, Request, Response } from "puppeteer";
+import { Browser, Page, HTTPRequest, HTTPResponse } from "puppeteer";
 import { Url } from "url";
 
 export interface PreProcessConfig {
@@ -17,6 +17,14 @@ export interface PreProcessConfig {
      * @default 1
      */
     skipMetaDepth?: number
+    /**
+     * max attempts to load chapter that gets a timeout
+     */
+    maxRetries?: number
+    /**
+     * how long to wait between retries
+     */
+    waitBetweenRetriesSeconds?: number
 }
 
 export interface PostProcessConfig {
@@ -192,8 +200,8 @@ interface BookMakerPrivateConfig {
      * @private
      */
     hooks?: {
-        request(request: Request): boolean,
-        response(resource: Resource, response: Response): void
+        request(request: HTTPRequest): boolean,
+        response(resource: Resource, response: HTTPResponse): void
     }
 }
 
@@ -202,12 +210,12 @@ export interface BookMakerConfig extends BookMakerPrivateConfig {
      * Limit loaded pages to this count. Recommend values between 50-100
      * @default 500
      */
-    maxChapters?: number,
+    maxChapters: number,
     /**
      * Limit crawler depth to X levels of recursion.
      * @default 1
      */
-    maxDepth?: number,
+    maxDepth: number,
     /**
      * explicitly specify pages to include in book. Can be relative ('taboo') or absolute ('http://www.scpwiki.com/taboo')
      */
@@ -255,6 +263,7 @@ export interface BookMakerConfig extends BookMakerPrivateConfig {
      * @default 10 minutes
      */
     timeout?: number,
+    
     /**
      * base origin for links - for using with Wanderers library or international sites
      * Changing this is not fully tested
@@ -262,7 +271,7 @@ export interface BookMakerConfig extends BookMakerPrivateConfig {
      */
     defaultOrigin?: string,
     localArchiveMirror?: string,
-    browser?: {
+    browser: {
         headless?: boolean,
         debug?: boolean,
         width?: number,
@@ -272,9 +281,26 @@ export interface BookMakerConfig extends BookMakerPrivateConfig {
          * @default 2 minutes
          */
         timeout?: number,
+        /**
+         * consider network load as done if there's no more unique requests. This is to avoid ad requests making initial page load wait too long. Default is 5 seconds. Set to 0 to disable.
+         */
+        uniqueRequestsHeartbeatTimeoutMs: number,
         executablePath?: string,
         args?: string[],
         ua?: string
+        blockFilters?: { url: RegExp, referer?: RegExp, method?: string }[]
+        hooks: {
+            // I think these run in the page context
+            // evalulateOnNewDocument
+            newDocument?: (...args: unknown[]) => any,
+            // page.evalulate
+            beforeFormat?: () => any,
+            afterFormat?: () => any,
+            // this runs on a network request
+            request?(request: HTTPRequest): boolean,
+            // this runs on a network response after it's processed and turned into a Resource
+            response?(resource: Resource, response: HTTPResponse): void
+        },
     }
 }
 
