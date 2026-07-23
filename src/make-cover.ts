@@ -203,22 +203,10 @@ class CoverCreator {
         }
         const page = await this.loadPage(loadOpts);
         await page.evaluate((author, title) => {
-            function escape(unsafe) {
-                return unsafe.replace(/[&<"']/g, function(x) {
-                    switch (x) {
-                    case '&': return '&amp;';
-                    case '<': return '&lt;';
-                    case '"': return '&quot;';
-                    default: return '&#039;';
-                    }
-                });
-            }
-    
-            // TODO REVIEW encoding chain and if these need escaping at this point
             // @ts-ignore
-            (document.querySelector('#author') || {}).innerText = escape(author);
+            (document.querySelector('#author') || {}).innerText = author;
             // @ts-ignore
-            (document.querySelector('#page-title') || {}).innerText = escape(title);
+            (document.querySelector('#page-title') || {}).innerText = title;
             return new Promise(done => {
                 requestAnimationFrame(() => done());
             });
