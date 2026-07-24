@@ -7,10 +7,5 @@
         "browser": true,
         "es6": true
     },
-    "rules": {
-        "indent": ["error", "tab", {
-            "ignoredNodes": ["TemplateLiteral *"]
-        }],
-        "function-paren-newline": "off"
-    }
+    "extends":["prettier"]
 }
