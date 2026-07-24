@@ -1,11 +1,11 @@
-import pMap from 'p-map';
-import config from './book-config.js';
-import {filenameForUrl, debug} from './lib/utils.js';
-import DocPart from './lib/doc-part.js';
-import Resource from './lib/resource.js';
-import {genChapterFooter, genChapterHeader} from './templates/chapter-parts.js';
-import { getAssetPath } from './lib/path-utils.js';
-import { isLocalMirrorEnabled, getLocalMirrorUrl } from './lib/kiwiki-cache.js';
+import pMap from "p-map";
+import config from "./book-config.js";
+import { filenameForUrl, debug } from "./lib/utils.js";
+import DocPart from "./lib/doc-part.js";
+import Resource from "./lib/resource.js";
+import { genChapterFooter, genChapterHeader } from "./templates/chapter-parts.js";
+import { getAssetPath } from "./lib/path-utils.js";
+import { isLocalMirrorEnabled, getLocalMirrorUrl } from "./lib/kiwiki-cache.js";
 
 export default class PostProcessor {
 	/**
@@ -14,9 +14,7 @@ export default class PostProcessor {
 	 * @param {import('../index.js').BookMakerConfig} options
 	 */
 	constructor(app, options = {}) {
-		const {
-			browser, cache, wikiLookup
-		} = app;
+		const { browser, cache, wikiLookup } = app;
 
 		this.setOptions(options);
 
@@ -30,85 +28,77 @@ export default class PostProcessor {
 		this.wikiLookup = wikiLookup;
 	}
 	setOptions(opts) {
-        /** @type {NonNullable<import('../index.js').BookMakerConfig['postProcess'] & import('../index.js').BookConfig>} */
-		const bookOptions = config.util.extendDeep({},
-			config.get('bookOptions'),
-			config.get('postProcess'),
-			opts
-		);
+		/** @type {NonNullable<import('../index.js').BookMakerConfig['postProcess'] & import('../index.js').BookConfig>} */
+		const bookOptions = config.util.extendDeep({}, config.get("bookOptions"), config.get("postProcess"), opts);
 
-		const remoteImages = config.get('output.images.remote', false);
+		const remoteImages = config.get("output.images.remote", false);
 
-		const {
-			concurrency = 3,
-			appendixDepthCutoff = 3,
-			stylesheets = ['css/fonts.css', 'css/style.css', 'css/base.css']
-		} = bookOptions;
+		const { concurrency = 3, appendixDepthCutoff = 3, stylesheets = ["css/fonts.css", "css/style.css", "css/base.css"] } = bookOptions;
 
 		this.options = {
 			remoteImages,
-			customCSS: config.get('input.customCSS'),
+			customCSS: config.get("input.customCSS"),
 			concurrency,
 			stylesheets,
 			appendixDepthCutoff,
-			bookOptions
+			bookOptions,
 		};
 	}
 	async initialize() {
-        this.page = await this.browser.newPage();
+		this.page = await this.browser.newPage();
 		// TODO handle fragment: urls
-		this.page.exposeFunction('getBookPath', href => {
+		this.page.exposeFunction("getBookPath", (href) => {
 			const resource = this.cache.get(href);
 			if (resource && resource.shouldWrite) {
-				const hash = new URL(href).hash || '';
+				const hash = new URL(href).hash || "";
 				return `${resource.bookPath}${hash}`;
 			}
 			return href;
 		});
-		this.page.exposeFunction('registerRemoteResource', async (resourceUrl, originalUrl, {typeHint = undefined, shouldCompress = undefined} = {}) => {
+		this.page.exposeFunction("registerRemoteResource", async (resourceUrl, originalUrl, { typeHint = undefined, shouldCompress = undefined } = {}) => {
 			let resource = this.cache.get(resourceUrl);
 			// if no resource already then just mark as remote
 			if (!resource) {
 				resource = new Resource({
-					url: resourceUrl
+					url: resourceUrl,
 				});
 				this.cache.set(resource);
 			}
 
-            if (!resource.mimeType && typeHint) {
-                resource.mimeType = typeHint;
-            } else if (!resource.mimeType) {
-                // REVIEW - necessary to make sure content type is good?
-                // await resource.tryDetectMimeType();
-            }
+			if (!resource.mimeType && typeHint) {
+				resource.mimeType = typeHint;
+			} else if (!resource.mimeType) {
+				// REVIEW - necessary to make sure content type is good?
+				// await resource.tryDetectMimeType();
+			}
 
 			// check if should be stored locally
 			if (resource.isImage && resource.content && !this.options.remoteImages) {
-                // COMBAK QUESTION pass configurable options?
-                try {
-                    await resource.compress({
-                        ...(shouldCompress !== undefined) && { compress: shouldCompress }
-                    });
-                    resource.setLocal();
-                } catch (err) {
-                    console.debug(`error compressing image for ${originalUrl} ${resourceUrl} - likely invalid ${err}`)
-                    // clear out content b/c not falid
-                    resource.content = undefined;
-                    resource.setInvalid();
-                }
+				// COMBAK QUESTION pass configurable options?
+				try {
+					await resource.compress({
+						...(shouldCompress !== undefined && { compress: shouldCompress }),
+					});
+					resource.setLocal();
+				} catch (err) {
+					console.debug(`error compressing image for ${originalUrl} ${resourceUrl} - likely invalid ${err}`);
+					// clear out content b/c not falid
+					resource.content = undefined;
+					resource.setInvalid();
+				}
 			}
 
 			if (!resource.shouldWrite) {
 				resource.setRemote();
 			}
 
-            try {
-			    resource.addBacklinks(originalUrl);
-            } catch (err) {
-                console.debug(`error adding resource backlinks for ${originalUrl} ${resourceUrl} - ${err}`);
-            }
+			try {
+				resource.addBacklinks(originalUrl);
+			} catch (err) {
+				console.debug(`error adding resource backlinks for ${originalUrl} ${resourceUrl} - ${err}`);
+			}
 
-			const chapter = /** @type {import("./lib/chapter.js").default} */(this.cache.get(originalUrl));
+			const chapter = /** @type {import("./lib/chapter.js").default} */ this.cache.get(originalUrl);
 			if (!chapter) {
 				console.warn(`Unable to find chapter resource for ${originalUrl} when registering ${resourceUrl}`);
 			} else if (!resource.shouldWrite) {
@@ -118,18 +108,18 @@ export default class PostProcessor {
 			return resource.shouldWrite ? resource.bookPath : resource.url;
 		});
 		// QUESTION REVIEW should this just be for debug mode?
-		this.page.on('console', msg => {
-			console.log('POST PROCESS CONSOLE', msg.type(), msg.text());
-		})
-        await this.page.addScriptTag({
-			path: await getAssetPath('client/post-process.js')
+		this.page.on("console", (msg) => {
+			console.log("POST PROCESS CONSOLE", msg.type(), msg.text());
+		});
+		await this.page.addScriptTag({
+			path: await getAssetPath("client/post-process.js"),
 		});
 	}
 	async processBook(chapters) {
 		if (!this.page) {
 			await this.initialize();
 		}
-		const {concurrency} = this.options;
+		const { concurrency } = this.options;
 		const allChapters = [...chapters];
 		for (let chapter of chapters) {
 			// NOTE this doesn't do recursion for multiple depths, but I dont' see why we'd want to do that
@@ -137,8 +127,7 @@ export default class PostProcessor {
 				allChapters.push(...chapter.chapters);
 			}
 		}
-		await pMap(allChapters, chapter => this.updateChapter(chapter), { concurrency });
-
+		await pMap(allChapters, (chapter) => this.updateChapter(chapter), { concurrency });
 	}
 	/**
 	 * @param {import("./lib/chapter.js").default} chapter
@@ -154,29 +143,33 @@ export default class PostProcessor {
 				haltOnError: false,
 				depth: chapter.depth || 0,
 				isSupplemental: chapter.depth >= this.options.appendixDepthCutoff,
-				pageName: chapter.stats.pageName
+				pageName: chapter.stats.pageName,
 			};
 
-			let {content, error} = await page.evaluate((content, extras, config) => {
-				// @ts-ignore
-				return window.processChapter(content, extras, config);
-			}, chapter.content, extras, config);
+			let { content, error } = await page.evaluate(
+				(content, extras, config) => {
+					// @ts-ignore
+					return window.processChapter(content, extras, config);
+				},
+				chapter.content,
+				extras,
+				config,
+			);
 
 			if (error) {
 				chapter.error = error;
 				console.warn(`Failed to parse ${chapter.url} completely - parse error. ${error}`);
 			}
 
-            if (isLocalMirrorEnabled()) {
-                debug(`removing local mirror address from any links in ${chapter.url}`);
-                const localMirror = getLocalMirrorUrl();
-                content = content.replaceAll(localMirror.replace(/https?:\/\//, ''), '');
-
-            }
+			if (isLocalMirrorEnabled()) {
+				debug(`removing local mirror address from any links in ${chapter.url}`);
+				const localMirror = getLocalMirrorUrl();
+				content = content.replaceAll(localMirror.replace(/https?:\/\//, ""), "");
+			}
 
 			// not valid doctype
 			if (!/^<!DOCTYPE html>/.test(content)) {
-				content = `<!DOCTYPE html>${content.replace(/^<!DOCTYPE[^>]*>/i, '')}`;
+				content = `<!DOCTYPE html>${content.replace(/^<!DOCTYPE[^>]*>/i, "")}`;
 			}
 
 			chapter.content = content;
@@ -193,8 +186,8 @@ export default class PostProcessor {
 		}
 
 		const bookOptions = {
-			...config.get('bookOptions'),
-			...this.options.bookOptions
+			...config.get("bookOptions"),
+			...this.options.bookOptions,
 		};
 
 		// make sure hubs are loaded
@@ -205,13 +198,13 @@ export default class PostProcessor {
 
 		const bookLinks = [];
 		const externalLinks = [];
-		chapter.from.forEach(link => {
+		chapter.from.forEach((link) => {
 			const resource = this.cache.get(link);
 			if (resource && resource.shouldWrite) {
 				bookLinks.push({
 					// @ts-ignore
 					title: resource.title || resource.id,
-					url: resource.bookPath
+					url: resource.bookPath,
 				});
 				return;
 			}
@@ -222,13 +215,11 @@ export default class PostProcessor {
 			}
 			externalLinks.push({
 				title: filenameForUrl(link),
-				url: (new URL(link, chapter.url)).toString()
+				url: new URL(link, chapter.url).toString(),
 			});
 		});
 
-		let stylesheets = this.options.stylesheets
-			.map(src => `<link rel="stylesheet" href="${src}" />`)
-			.join('');
+		let stylesheets = this.options.stylesheets.map((src) => `<link rel="stylesheet" href="${src}" />`).join("");
 
 		if (this.options.customCSS) {
 			// REVIEW does this need escaping? shouldn't....
@@ -238,7 +229,7 @@ export default class PostProcessor {
 		return {
 			header: genChapterHeader(chapter, audioAdaptations, bookOptions),
 			stylesheets,
-			footer: genChapterFooter(chapter, bookLinks, externalLinks, bookOptions)
+			footer: genChapterFooter(chapter, bookLinks, externalLinks, bookOptions),
 		};
 	}
 	// async switchImagesToLocal(page = this.page) {
@@ -322,4 +313,3 @@ export default class PostProcessor {
 	// 	});
 	// }
 }
-

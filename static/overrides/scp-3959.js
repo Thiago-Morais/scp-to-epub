@@ -29,16 +29,15 @@ PLEASE SUBMIT SECURITY CREDENTIALS (LEVEL 5): ████████
 
 `;
 
-		const terminal = [...document.querySelectorAll('#main-content .html-block-iframe')]
-            .sort((a, b) => (b.scrollHeight || 0) - (a.scrollHeight || 0))?.at(0);
-		const newEl = document.createElement('pre');
-		newEl.classList.add('monospace');
+		const terminal = [...document.querySelectorAll("#main-content .html-block-iframe")].sort((a, b) => (b.scrollHeight || 0) - (a.scrollHeight || 0))?.at(0);
+		const newEl = document.createElement("pre");
+		newEl.classList.add("monospace");
 		Object.assign(newEl.style, {
-			background: 'black',
-			color: 'green',
-			padding: '0.5em',
-			border: '1px solid currentColor',
-			margin: 0
+			background: "black",
+			color: "green",
+			padding: "0.5em",
+			border: "1px solid currentColor",
+			margin: 0,
 		});
 		newEl.innerHTML = consoleText;
 		terminal.replaceWith(newEl);
@@ -47,10 +46,9 @@ PLEASE SUBMIT SECURITY CREDENTIALS (LEVEL 5): ████████
 		let i = 0;
 
 		const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_COMMENT);
-		while((c = tw.nextNode()) && i++ < 200) {
+		while ((c = tw.nextNode()) && i++ < 200) {
 			c.parentNode.removeChild(c);
 		}
 	},
-	async afterParse() {
-	}
-}
+	async afterParse() {},
+};

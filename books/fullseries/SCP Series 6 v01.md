@@ -1,31 +1,29 @@
 ---
 title: SCP Series Ⅵ Volume 1
-author: 'SCP Foundation'
+author: "SCP Foundation"
 maxChapters: 650
 cover:
-  theme: https://scp-wiki.wikidot.com/scp5000contesthub
-  themeImage: none
-  backgroundImage: https://scp-wiki.wdfiles.com/local--files/scp5000contesthub/mystery.png
-  author: 'Volume 1'
-  title: 'SCP Series Ⅵ'
-  overrideCSS: '#title, #author { color: var(--color-red); }'
+    theme: https://scp-wiki.wikidot.com/scp5000contesthub
+    themeImage: none
+    backgroundImage: https://scp-wiki.wdfiles.com/local--files/scp5000contesthub/mystery.png
+    author: "Volume 1"
+    title: "SCP Series Ⅵ"
+    overrideCSS: "#title, #author { color: var(--color-red); }"
 output:
-  images:
-    width: 320
-    height: 320
-    quality: 15
-    jpegIfSizeLargerThan: 51200
+    images:
+        width: 320
+        height: 320
+        quality: 15
+        jpegIfSizeLargerThan: 51200
 preface: |
-  > At its core, the SCP Wiki has been an attempt to expand upon, and perhaps solve, the mysteries and riddles posed by SCP-173 on /x/ more than a decade ago. What is the Foundation? What are SCP objects, and where do they come from? What in the world is an 'HMCL supervisor'? As the fiction has expanded, the mysteries have only gotten more and more complex. Now, for SCP-5000, you shall be posing more. Perhaps you'll solve them as well. That's up to you.
+    > At its core, the SCP Wiki has been an attempt to expand upon, and perhaps solve, the mysteries and riddles posed by SCP-173 on /x/ more than a decade ago. What is the Foundation? What are SCP objects, and where do they come from? What in the world is an 'HMCL supervisor'? As the fiction has expanded, the mysteries have only gotten more and more complex. Now, for SCP-5000, you shall be posing more. Perhaps you'll solve them as well. That's up to you.
 
-  - *from [SCP-5000 Contest Hub](https://scp-wiki.wikidot.com/scp5000contesthub)*
+    - *from [SCP-5000 Contest Hub](https://scp-wiki.wikidot.com/scp5000contesthub)*
 
-  Cover Art by <a href="http://www.scp-wiki.net/the-radd-zone" rel="nofollow">Raddagher</a>
+    Cover Art by <a href="http://www.scp-wiki.net/the-radd-zone" rel="nofollow">Raddagher</a>
 ---
 
-
 ## 5000 to 5099
-
 
 <ul>
 <li><a href="/scp-5000">SCP-5000</a> - Why?</li>
@@ -132,7 +130,6 @@ preface: |
 
 ## 5000 to 5099 Tales
 
-
 <ul>
 <li><a href="/scp-5000">SCP-5000</a> - Why?
 <ul>
@@ -214,9 +211,7 @@ preface: |
 <li><a href="/goat-vr-more-like-goat-very-bad-game">Goat VR? More like Goat VeRy bad game!</a></li>
 </ul>
 
-
 ## 5100 to 5199
-
 
 <ul>
 <li><a href="/scp-5100">SCP-5100</a> - Chronophobia</li>
@@ -323,7 +318,6 @@ preface: |
 
 ## 5100 to 5199 Tales
 
-
 <ul>
 <li><a href="/scp-5109">SCP-5109</a> - The One-Time Password
 <ul>
@@ -365,9 +359,7 @@ preface: |
 <li><a href="/of-memes-and-counterconcepts">Of Memes and Counterconcepts</a></li>
 </ul>
 
-
 ## 5200 to 5299
-
 
 <ul>
 <li><a href="/scp-5200">SCP-5200</a> - The Brown Box</li>
@@ -474,7 +466,6 @@ preface: |
 
 ## 5200 to 5299 Tales
 
-
 <ul>
 <li><a href="/scp-5238">SCP-5238</a> - The Ship of Dreams
 <ul>
@@ -514,9 +505,7 @@ preface: |
 <li><a href="/the-significant-others-part-b">The Significant Others, Part "B"</a></li>
 </ul>
 
-
 ## 5300 to 5399
-
 
 <ul>
 <li><a href="/scp-5300">SCP-5300</a> - Ship in a Bottle</li>
@@ -623,7 +612,6 @@ preface: |
 
 ## 5300 to 5399 Tales
 
-
 <ul>
 <li><a href="/scp-5332">SCP-5332</a> - Remnants of the Elder
 <ul>
@@ -649,9 +637,7 @@ preface: |
 <li><a href="/garfield-timeline">Garfield Timeline</a></li>
 </ul>
 
-
 ## 5400 to 5499
-
 
 <ul>
 <li><a href="/scp-5400">SCP-5400</a> - System Error</li>
@@ -757,7 +743,6 @@ preface: |
 </ul>
 
 ## 5400 to 5499 Tales
-
 
 <ul>
 <li><a href="/scp-5447">SCP-5447</a> - Art Imitates Life

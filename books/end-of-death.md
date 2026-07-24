@@ -1,43 +1,44 @@
 ---
 title: End of Death
 cover:
-  url: http://scp-wiki.wdfiles.com/local--files/end-of-death-hub/big.png
+    url: http://scp-wiki.wdfiles.com/local--files/end-of-death-hub/big.png
 preface: |
-  Cover image by [Zhange](http://www.scpwiki.com/zhange-artwork)
+    Cover image by [Zhange](http://www.scpwiki.com/zhange-artwork)
 language: en
-publisher: 'SCP Foundation'
-author: 'SCP Foundation'
+publisher: "SCP Foundation"
+author: "SCP Foundation"
 appendixDepthCutoff: 1
 maxDepth: 1
 maxChapters: 100
 defaultOrigin: http://www.scpwiki.com
 exclude: []
 ---
+
 > <div style="text-align: center;">
-> 
+>
 > **EXCERPT FROM THE FOUNDATION DATABASE OF K-CLASS CONTINGENCIES**
-> 
+>
 > </div>
-> 
-> * * *
-> 
+>
+> ---
+>
 > **Scenario Designation:** ΩK-Class
-> 
+>
 > **Likelihood:** Near Impossible
-> 
+>
 > **Severity:** Survivable, but requires moderate restructuring of human civilization
-> 
+>
 > **Description:** An ΩK-Class ("End-of-Death") Scenario refers to a situation wherein immortality is forced upon all life, without any other biological change (for example, the halting of aging or forced sterilization). All protocols regarding this scenario assume steps are taken to avoid any Broken Masquerade situation. This scenario also assumes that the Foundation has maintained its current structure and subdivisions.
-> 
+>
 > **Priorities:**
-> 
+>
 > 1\. _Population Control:_ Due to insect population birth and death rate, this must be addressed within twenty-four hours of scenario onset before the insect population overtakes WK-Class Scenario thresholds. After this juncture, it will be imperative that a long-term solution is devised for other organisms.
-> 
+>
 > 2\. _Veil Control:_ While the entire human population will become exposed to anomalies at this time, it is important that no other anomalies come to their attention. Normalcy will be redefined to account for the effects of the ΩK-Class Scenario, and containment must be continued. A misinformation campaign is to disseminate a cover story that explains the newfound immortality in terms of fabricated research.
-> 
+>
 > 3\. _Research Terminal State Replacement:_ If true death is not achievable, an alternative must be engineered for ethical reasons. It has been deemed unacceptable to let mankind suffer indefinitely due to decaying biological components.
 
-* * *
+---
 
 ## SEASON ONE
 
@@ -53,20 +54,20 @@ exclude: []
 
 **RELATED DOCUMENTATION**
 
-*   **[SCP-3287](/scp-3287) - Anti-Baby Gas** by _OthellotheCat_
-*   **[Population Control(led)](/populated-control-led)** by _OthellotheCat_
-*   **[SCP-3866](/scp-3866) - Youth in Asia by dado** by _Captain Kirby_
-*   **[Excerpts From The Societal Census Programme ΩK-Class Report](/societal-census-programme)** by _Captain Kirby_
-*   **['Hypnotraline' (TR7K2/2UD9X/53GN8)](/hypnotraline)** by _Veiedhimaedhr_
-*   **[ii tab po c h20 qhs prn pain](/ii-tab-po-c-h20-qhs-prn-pain)** by _Veiedhimaedhr_
+- **[SCP-3287](/scp-3287) - Anti-Baby Gas** by _OthellotheCat_
+- **[Population Control(led)](/populated-control-led)** by _OthellotheCat_
+- **[SCP-3866](/scp-3866) - Youth in Asia by dado** by _Captain Kirby_
+- **[Excerpts From The Societal Census Programme ΩK-Class Report](/societal-census-programme)** by _Captain Kirby_
+- **['Hypnotraline' (TR7K2/2UD9X/53GN8)](/hypnotraline)** by _Veiedhimaedhr_
+- **[ii tab po c h20 qhs prn pain](/ii-tab-po-c-h20-qhs-prn-pain)** by _Veiedhimaedhr_
 
 > _**Reading order**_
-> 
+>
 > _Start with [In The Clutches Of Life](/in-the-clutches-of-life) and work your way through the series. Everything else is crosslinked — if you see something you haven't read, read it!_
-> 
+>
 > _Check for "End of Death Hub" linked just beneath the title to be sure it's part of the series!_
 
-* * *
+---
 
 ## SEASON TWO
 
@@ -87,7 +88,7 @@ exclude: []
 4.  **[The Doctor's Dilemma](/the-doctor-s-dilemma)** by _FloppyPhoenix_
 5.  Coming Soon
 
-* * *
+---
 
 ## PERSEPHONE PROJECT
 
@@ -101,9 +102,9 @@ exclude: []
 
 **RELATED DOCUMENTATION**
 
-*   **[SCP-049-ΩK](/omega-k-049)** by _Uncle Nicolini_
+- **[SCP-049-ΩK](/omega-k-049)** by _Uncle Nicolini_
 
-* * *
+---
 
 ## LOOKOUT 281
 
@@ -116,32 +117,33 @@ exclude: []
 
 **RELATED DOCUMENTATION**
 
-*   **[A Thousand Times Before His Death](/a-thousand-times-before-his-death)** by _Tufto_
+- **[A Thousand Times Before His Death](/a-thousand-times-before-his-death)** by _Tufto_
 
-* * *
+---
 
 ## Stories of a World After Death
 
-*   **[Impossible-to-Destroy Reptile](/impossible-to-destroy-reptile)** by _Captain Kirby_
-*   **[Yuletide Joy](http://scp-wiki.wikidot.com/yuletide-joy)** by _Gabriel Jade_
-*   **[There's a Hole in the Bottom of the Wishing Well](/there-s-a-hole-in-the-bottom-of-the-wishing-well)** by _Tufto_
-*   **[A Passed-Away Pup](/a-passed-away-pup)** by _Alces_alces_
-*   **[SCP-2304](/scp-2304)** - **"Like This Image To Die Instantly"** by _Rounderhouse_
-*   **[Fifteenth Anonymous Donation](/fifteenth-anonymous-donation)** by _Uncle Nicolini_
-*   **[Freedom, Forever](/freedom-forever)** by _Tufto_
-*   **[SCP-4935](/scp-4935)** - **Hereafter** by _djkaktus_
-*   **[SCP-4791](/scp-4791)** - **The Lady's Matchmaker** by _morhadow_
-*   **[SCP-4430](/scp-4430)** - **Orpheus's Draught** by _Ayers_
-*   **['Til Death Do Us Part](/until-death-do-us-part)** by _Captain Kirby_
-*   **[The Midnight Curve](/the-midnight-curve)** by _Tufto_
-*   **[SCP-4206](/scp-4206)** - **The Weighing of the Heart** by _Uncle Nicolini and DrAnnoyingDog_
-*   **[SCP-4979](/scp-4979)** - **In the Grim Darkness of the Far Future** by _DrChandra_
-*   **[SCP-4322](/scp-4322)** - **Sleepless Dreams** by _aismallard_
-*   **[Starlight for Cannibals](/starlight-for-cannibals)** by _Tufto_
-*   **[SCP-4056](/scp-4056)** - **Nuclear Family Unit** by _Captain Kirby and Uncle Nicolini_
-*   **[Gluttony Is Impossible](/gluttony-is-impossible)** - by _Uncle Nicolini_
-*   **[PACKAGE DXV-180294-217](/package-dxv-180294-217)** - by _TheMightyMcB and CrankyMonkey2_
+- **[Impossible-to-Destroy Reptile](/impossible-to-destroy-reptile)** by _Captain Kirby_
+- **[Yuletide Joy](http://scp-wiki.wikidot.com/yuletide-joy)** by _Gabriel Jade_
+- **[There's a Hole in the Bottom of the Wishing Well](/there-s-a-hole-in-the-bottom-of-the-wishing-well)** by _Tufto_
+- **[A Passed-Away Pup](/a-passed-away-pup)** by _Alces_alces_
+- **[SCP-2304](/scp-2304)** - **"Like This Image To Die Instantly"** by _Rounderhouse_
+- **[Fifteenth Anonymous Donation](/fifteenth-anonymous-donation)** by _Uncle Nicolini_
+- **[Freedom, Forever](/freedom-forever)** by _Tufto_
+- **[SCP-4935](/scp-4935)** - **Hereafter** by _djkaktus_
+- **[SCP-4791](/scp-4791)** - **The Lady's Matchmaker** by _morhadow_
+- **[SCP-4430](/scp-4430)** - **Orpheus's Draught** by _Ayers_
+- **['Til Death Do Us Part](/until-death-do-us-part)** by _Captain Kirby_
+- **[The Midnight Curve](/the-midnight-curve)** by _Tufto_
+- **[SCP-4206](/scp-4206)** - **The Weighing of the Heart** by _Uncle Nicolini and DrAnnoyingDog_
+- **[SCP-4979](/scp-4979)** - **In the Grim Darkness of the Far Future** by _DrChandra_
+- **[SCP-4322](/scp-4322)** - **Sleepless Dreams** by _aismallard_
+- **[Starlight for Cannibals](/starlight-for-cannibals)** by _Tufto_
+- **[SCP-4056](/scp-4056)** - **Nuclear Family Unit** by _Captain Kirby and Uncle Nicolini_
+- **[Gluttony Is Impossible](/gluttony-is-impossible)** - by _Uncle Nicolini_
+- **[PACKAGE DXV-180294-217](/package-dxv-180294-217)** - by _TheMightyMcB and CrankyMonkey2_
 
 ## Supplemental
-*   [End of Death Hub](http://www.scpwiki.com/end-of-death-hub)
-*   [View all pages tagged "end-of-death"](http://www.scpwiki.com/system:page-tags/tag/end-of-death#pages)
+
+- [End of Death Hub](http://www.scpwiki.com/end-of-death-hub)
+- [View all pages tagged "end-of-death"](http://www.scpwiki.com/system:page-tags/tag/end-of-death#pages)

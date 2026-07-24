@@ -1,33 +1,24 @@
-import config from '../book-config.js';
+import config from "../book-config.js";
 
 export default function genPartIntro(data, options = {}) {
 	const {
-		lang = 'en',
+		lang = "en",
 		// TODO should this be stylesheets?
-		stylesheets = config.get('bookOptions.stylesheets'),
+		stylesheets = config.get("bookOptions.stylesheets"),
 	} = options;
 
-	const {
-		title,
-		titleHTML,
-		index,
-		html
-	} = data;
+	const { title, titleHTML, index, html } = data;
 
-	let stylesheetHTML = stylesheets
-		.map(path => `<link rel="stylesheet" type="text/css" href="${path}" />`)
-		.join('');
+	let stylesheetHTML = stylesheets.map((path) => `<link rel="stylesheet" type="text/css" href="${path}" />`).join("");
 
-	if (config.has('input.customCSS')) {
-		stylesheetHTML += `<style>${config.get('input.customCSS')}</style>`;
+	if (config.has("input.customCSS")) {
+		stylesheetHTML += `<style>${config.get("input.customCSS")}</style>`;
 	}
 
-	return `<!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="${ lang }" lang="${ lang }">
+	return `<!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="${lang}" lang="${lang}">
 	<head>
-		<title>Part ${ index }</title>
-		<meta charset="UTF-8" />${
-			stylesheetHTML
-		}
+		<title>Part ${index}</title>
+		<meta charset="UTF-8" />${stylesheetHTML}
 	</head>
 	<body id="html-body">
 		<section id="main-content" role="doc-part" aria-labelledby="page-title">

@@ -3,18 +3,12 @@ window.define = undefined;
 
 // this is pretty messy. beware!
 
-import {
-	minColorContrast,
-	themeColors,
-	palette
-} from './config.js';
+import { minColorContrast, themeColors, palette } from "./config.js";
 
-import nearestColor from './nearestColor.js';
-import tinycolor from './tinycolor.js';
+import nearestColor from "./nearestColor.js";
+import tinycolor from "./tinycolor.js";
 
-import {
-	append
-} from './helpers.js';
+import { append } from "./helpers.js";
 
 export async function loadTinycolor() {
 	if (window.tinycolor) {
@@ -49,35 +43,35 @@ class ColorManager {
 	}
 	asCssVar(propType, color) {
 		const prop = {
-			color: 'color',
-			background: 'background-color',
-			border: 'border-color'
+			color: "color",
+			background: "background-color",
+			border: "border-color",
 		}[propType];
 		return `${prop}: ${color.toRgbString()};`;
 	}
 	asRule(propType, swatchName, color) {
-		return `.${this.asClassName(propType, swatchName)} { ${this.asCssVar(propType, color) } }`;
+		return `.${this.asClassName(propType, swatchName)} { ${this.asCssVar(propType, color)} }`;
 	}
 	asPairedRule(colorSwatch, backgroundSwatch, color, background) {
-		return `.${this.asClassName('color', colorSwatch)}.${this.asClassName('background', backgroundSwatch)} {
-			${this.asCssVar('color', color) }
-			${this.asCssVar('background', background)}
+		return `.${this.asClassName("color", colorSwatch)}.${this.asClassName("background", backgroundSwatch)} {
+			${this.asCssVar("color", color)}
+			${this.asCssVar("background", background)}
 		}`;
 	}
 	toThemeCssStyle(theme) {
 		const rules = [];
 		this.palette.forEach((swatch, name) => {
-			const {value, color, background, border, pairedWith} = swatch;
+			const { value, color, background, border, pairedWith } = swatch;
 
 			if (!theme) {
 				if (color) {
-					rules.push(this.asRule('color', name, value));
+					rules.push(this.asRule("color", name, value));
 				}
 				if (background) {
-					rules.push(this.asRule('background', name, value));
+					rules.push(this.asRule("background", name, value));
 				}
 				if (border) {
-					rules.push(this.asRule('border', name, value));
+					rules.push(this.asRule("border", name, value));
 				}
 				return;
 			}
@@ -88,14 +82,14 @@ class ColorManager {
 				if (tinycolor.equals(safeColor, value)) {
 					return;
 				}
-				rules.push(this.asRule('color', name, safeColor));
+				rules.push(this.asRule("color", name, safeColor));
 			}
 			if (background) {
 				const safeColor = this.getSafeColor(value, theme.color);
 				if (tinycolor.equals(safeColor, value)) {
 					return;
 				}
-				rules.push(this.asRule('background', name, safeColor));
+				rules.push(this.asRule("background", name, safeColor));
 			}
 			if (border) {
 				// REVIEW any special cases?
@@ -103,60 +97,57 @@ class ColorManager {
 				if (tinycolor.equals(safeColor, value)) {
 					return;
 				}
-				rules.push(this.asRule('border', name, safeColor));
+				rules.push(this.asRule("border", name, safeColor));
 			}
 			if (pairedWith && pairedWith.length) {
-				for(let pairing of pairedWith) {
+				for (let pairing of pairedWith) {
 					const bgName = this.asSwatchName(pairing);
 					let bg = pairing.clone();
 					const shouldFixBg = theme.background.isDark() && !pairing.isDark();
 					if (shouldFixBg) {
 						while (tinycolor.readability(bg, theme.background) > minColorContrast * 0.5) {
-						// HACK fix to make bright backgrounds less obnoxious
+							// HACK fix to make bright backgrounds less obnoxious
 							bg.darken(1);
 						}
 					}
 					const safeColor = this.getSafeColor(value, bg);
 					// no changes necessary
-					if (
-						tinycolor.equals(pairing, bg) &&
-						tinycolor.equals(safeColor, value)
-					) {
+					if (tinycolor.equals(pairing, bg) && tinycolor.equals(safeColor, value)) {
 						return;
 					}
 					rules.push(this.asPairedRule(name, bgName, safeColor, bg));
 				}
 			}
 		});
-		const sel = theme ? `:root[__ibooks_internal_theme*="${theme.iBooksName}"]` : '';
-		return rules
-			.map(line => `${sel} ${line}`)
-			.join('\n');
+		const sel = theme ? `:root[__ibooks_internal_theme*="${theme.iBooksName}"]` : "";
+		return rules.map((line) => `${sel} ${line}`).join("\n");
 	}
 	generateStylesheet() {
-		const text = this.toThemeCssStyle() + '\n' +
+		const text =
+			this.toThemeCssStyle() +
+			"\n" +
 			Object.entries(this.themes)
 				.map(([themeName, theme]) => {
 					return this.toThemeCssStyle(theme);
 				})
-				.join('\n');
-		const el = document.createElement('style');
+				.join("\n");
+		const el = document.createElement("style");
 		el.textContent = text;
-		el.dataset.epub = 'colors';
+		el.dataset.epub = "colors";
 		document.head.appendChild(el);
 	}
-	addSwatch(color, type = 'color') {
+	addSwatch(color, type = "color") {
 		color = tinycolor(color);
 		const swatchName = this.asSwatchName(color);
 		const swatch = this.palette.get(swatchName) || {
-			value: color
+			value: color,
 		};
 		swatch[type] = true;
 		this.palette.set(swatchName, swatch);
 		return swatchName;
 	}
 	addDoubleSwatch(color, background) {
-		const swatchName = this.addSwatch(color, 'color');
+		const swatchName = this.addSwatch(color, "color");
 		const swatch = this.palette.get(swatchName);
 		if (!swatch.pairedWith) {
 			swatch.pairedWith = [];
@@ -196,12 +187,12 @@ class ColorManager {
 	getNearestColor(color, type) {
 		const match = this.lookup(tinycolor(color).toHexString());
 		switch (type) {
-		case 'color':
-		case 'border':
-			return match.name.replace(/light|dark/, '');
-		case 'background':
-		default:
-			return match.name;
+			case "color":
+			case "border":
+				return match.name.replace(/light|dark/, "");
+			case "background":
+			default:
+				return match.name;
 		}
 	}
 	/**
@@ -213,33 +204,33 @@ class ColorManager {
 		const computed = getComputedStyle(el);
 		const inlineStyle = el.style;
 		const keys = [...inlineStyle];
-		const isInline = computed['display'] === 'inline';
+		const isInline = computed["display"] === "inline";
 
-		const backgroundColor = tinycolor(computed['background-color']);
-		const color = tinycolor(computed['color']);
-		const borderColor = tinycolor(computed['border-color']);
+		const backgroundColor = tinycolor(computed["background-color"]);
+		const color = tinycolor(computed["color"]);
+		const borderColor = tinycolor(computed["border-color"]);
 
-		const bgKeys = keys.filter(k => k.startsWith('background'));
+		const bgKeys = keys.filter((k) => k.startsWith("background"));
 		const hasBg = bgKeys.length > 0;
 		const hasColor = !!inlineStyle.color;
-		const hasBorder = keys.some(k => k.startsWith('border')) && borderColor.getAlpha() > 0;
+		const hasBorder = keys.some((k) => k.startsWith("border")) && borderColor.getAlpha() > 0;
 
 		if (hasColor) {
-			const swatchName = this.getNearestColor(color, 'color').replace(/light|dark/, '');
+			const swatchName = this.getNearestColor(color, "color").replace(/light|dark/, "");
 			el.classList.add(swatchName);
 			// const swatchName = this.addSwatch(color, 'color');
 			// el.classList.add(this.asClassName('color', swatchName));
-			el.style.color = '';
+			el.style.color = "";
 		}
 
 		if (hasBg) {
 			if (backgroundColor.getAlpha() > 0) {
-				const swatchName = this.getNearestColor(backgroundColor, 'background').replace(/light|dark/, '');
+				const swatchName = this.getNearestColor(backgroundColor, "background").replace(/light|dark/, "");
 				el.classList.add(`bg-${swatchName}`);
 				// const swatchName = this.addSwatch(backgroundColor, 'background');
 				// el.classList.add(this.asClassName('background', swatchName));
 			}
-			bgKeys.forEach(k => el.style[k] = '');
+			bgKeys.forEach((k) => (el.style[k] = ""));
 		}
 
 		if (hasColor && hasBg) {
@@ -247,22 +238,22 @@ class ColorManager {
 		}
 
 		if (hasBorder) {
-			const swatchName = this.getNearestColor(borderColor, 'border').replace(/light|dark/, '');
+			const swatchName = this.getNearestColor(borderColor, "border").replace(/light|dark/, "");
 			el.classList.add(`border-${swatchName}`);
 
 			// const swatchName = this.addSwatch(borderColor, 'border');
 			// el.classList.add(this.asClassName('border', swatchName));
-			el.style.borderColor = '';
+			el.style.borderColor = "";
 		}
 
 		// clear any unnecessary border styles
 		if (el.style.borderImage) {
-			el.style.borderImage = '';
+			el.style.borderImage = "";
 		}
 
 		// if borderstyle is initial then unset everything
-		if (el.style.borderStyle === 'initial') {
-			keys.filter(k => k.startsWith('border')).forEach(k => el.style[k] = '');
+		if (el.style.borderStyle === "initial") {
+			keys.filter((k) => k.startsWith("border")).forEach((k) => (el.style[k] = ""));
 		}
 	}
 	async process(parent = document.body) {
@@ -272,27 +263,24 @@ class ColorManager {
 				iBooksName: theme.iBooksName,
 				color: tinycolor(theme.color),
 				background: tinycolor(theme.background),
-				border: tinycolor(theme.border)
+				border: tinycolor(theme.border),
 			};
 		}
 
-		parent.querySelectorAll('[style]')
-			.forEach(el => this.processNode(el));
+		parent.querySelectorAll("[style]").forEach((el) => this.processNode(el));
 		try {
-			if (typeof window.registerPalette === 'function') {
-				const palette = Object.entries(this.palette)
-					.reduce((out, [key, value]) => {
-						out[key] = value;
-					}, {});
+			if (typeof window.registerPalette === "function") {
+				const palette = Object.entries(this.palette).reduce((out, [key, value]) => {
+					out[key] = value;
+				}, {});
 				await window.registerPalette(palette);
 			}
 		} catch (err) {
-			console.error('Not able to register palette', err);
+			console.error("Not able to register palette", err);
 		}
 		// this.generateStylesheet();
 	}
 }
-
 
 // function getThemeColors(el = document.body) {
 // 	const out = {

@@ -1,5 +1,156 @@
 // from https://www.npmjs.com/package/fitty
-var fitty = (() => { var e = function (e) { if (e) { var t = function (e) { return [].slice.call(e) }, n = 0, i = 1, r = 2, o = 3, a = [], l = null, u = "requestAnimationFrame" in e ? function () { var t = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : { sync: !1 }; e.cancelAnimationFrame(l); var n = function () { return s(a.filter((function (e) { return e.dirty && e.active }))) }; if (t.sync) return n(); l = e.requestAnimationFrame(n) } : function () { }, c = function (e) { return function (t) { a.forEach((function (t) { return t.dirty = e })), u(t) } }, s = function (e) { e.filter((function (e) { return !e.styleComputed })).forEach((function (e) { e.styleComputed = m(e) })), e.filter(y).forEach(v); var t = e.filter(p); t.forEach(d), t.forEach((function (e) { v(e), f(e) })), t.forEach(S) }, f = function (e) { return e.dirty = n }, d = function (e) { e.availableWidth = e.element.parentNode.clientWidth, e.currentWidth = e.element.scrollWidth, e.previousFontSize = e.currentFontSize, e.currentFontSize = Math.min(Math.max(e.minSize, e.availableWidth / e.currentWidth * e.previousFontSize), e.maxSize), e.whiteSpace = e.multiLine && e.currentFontSize === e.minSize ? "normal" : "nowrap" }, p = function (e) { return e.dirty !== r || e.dirty === r && e.element.parentNode.clientWidth !== e.availableWidth }, m = function (t) { var n = e.getComputedStyle(t.element, null); return t.currentFontSize = parseFloat(n.getPropertyValue("font-size")), t.display = n.getPropertyValue("display"), t.whiteSpace = n.getPropertyValue("white-space"), !0 }, y = function (e) { var t = !1; return !e.preStyleTestCompleted && (/inline-/.test(e.display) || (t = !0, e.display = "inline-block"), "nowrap" !== e.whiteSpace && (t = !0, e.whiteSpace = "nowrap"), e.preStyleTestCompleted = !0, t) }, v = function (e) { e.element.style.whiteSpace = e.whiteSpace, e.element.style.display = e.display, e.element.style.fontSize = e.currentFontSize + "px" }, S = function (e) { e.element.dispatchEvent(new CustomEvent("fit", { detail: { oldValue: e.previousFontSize, newValue: e.currentFontSize, scaleFactor: e.currentFontSize / e.previousFontSize } })) }, h = function (e, t) { return function (n) { e.dirty = t, e.active && u(n) } }, w = function (e) { return function () { a = a.filter((function (t) { return t.element !== e.element })), e.observeMutations && e.observer.disconnect(), e.element.style.whiteSpace = e.originalStyle.whiteSpace, e.element.style.display = e.originalStyle.display, e.element.style.fontSize = e.originalStyle.fontSize } }, b = function (e) { return function () { e.active || (e.active = !0, u()) } }, z = function (e) { return function () { return e.active = !1 } }, F = function (e) { e.observeMutations && (e.observer = new MutationObserver(h(e, i)), e.observer.observe(e.element, e.observeMutations)) }, g = { minSize: 16, maxSize: 512, multiLine: !0, observeMutations: "MutationObserver" in e && { subtree: !0, childList: !0, characterData: !0 } }, W = null, E = function () { e.clearTimeout(W), W = e.setTimeout(c(r), x.observeWindowDelay) }, M = ["resize", "orientationchange"]; return Object.defineProperty(x, "observeWindow", { set: function (t) { var n = "".concat(t ? "add" : "remove", "EventListener"); M.forEach((function (t) { e[n](t, E) })) } }), x.observeWindow = !0, x.observeWindowDelay = 100, x.fitAll = c(o), x } function C(e, t) { var n = Object.assign({}, g, t), i = e.map((function (e) { var t = Object.assign({}, n, { element: e, active: !0 }); return function (e) { e.originalStyle = { whiteSpace: e.element.style.whiteSpace, display: e.element.style.display, fontSize: e.element.style.fontSize }, F(e), e.newbie = !0, e.dirty = !0, a.push(e) }(t), { element: e, fit: h(t, o), unfreeze: b(t), freeze: z(t), unsubscribe: w(t) } })); return u(), i } function x(e) { var n = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {}; return "string" == typeof e ? C(t(document.querySelectorAll(e)), n) : C([e], n)[0] } }("undefined" == typeof window ? null : window); return e; })()
+var fitty = (() => {
+	var e = (function (e) {
+		if (e) {
+			var t = function (e) {
+					return [].slice.call(e);
+				},
+				n = 0,
+				i = 1,
+				r = 2,
+				o = 3,
+				a = [],
+				l = null,
+				u =
+					"requestAnimationFrame" in e
+						? function () {
+								var t = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : { sync: !1 };
+								e.cancelAnimationFrame(l);
+								var n = function () {
+									return s(
+										a.filter(function (e) {
+											return e.dirty && e.active;
+										}),
+									);
+								};
+								if (t.sync) return n();
+								l = e.requestAnimationFrame(n);
+							}
+						: function () {},
+				c = function (e) {
+					return function (t) {
+						(a.forEach(function (t) {
+							return (t.dirty = e);
+						}),
+							u(t));
+					};
+				},
+				s = function (e) {
+					(e
+						.filter(function (e) {
+							return !e.styleComputed;
+						})
+						.forEach(function (e) {
+							e.styleComputed = m(e);
+						}),
+						e.filter(y).forEach(v));
+					var t = e.filter(p);
+					(t.forEach(d),
+						t.forEach(function (e) {
+							(v(e), f(e));
+						}),
+						t.forEach(S));
+				},
+				f = function (e) {
+					return (e.dirty = n);
+				},
+				d = function (e) {
+					((e.availableWidth = e.element.parentNode.clientWidth),
+						(e.currentWidth = e.element.scrollWidth),
+						(e.previousFontSize = e.currentFontSize),
+						(e.currentFontSize = Math.min(Math.max(e.minSize, (e.availableWidth / e.currentWidth) * e.previousFontSize), e.maxSize)),
+						(e.whiteSpace = e.multiLine && e.currentFontSize === e.minSize ? "normal" : "nowrap"));
+				},
+				p = function (e) {
+					return e.dirty !== r || (e.dirty === r && e.element.parentNode.clientWidth !== e.availableWidth);
+				},
+				m = function (t) {
+					var n = e.getComputedStyle(t.element, null);
+					return ((t.currentFontSize = parseFloat(n.getPropertyValue("font-size"))), (t.display = n.getPropertyValue("display")), (t.whiteSpace = n.getPropertyValue("white-space")), !0);
+				},
+				y = function (e) {
+					var t = !1;
+					return (
+						!e.preStyleTestCompleted &&
+						(/inline-/.test(e.display) || ((t = !0), (e.display = "inline-block")), "nowrap" !== e.whiteSpace && ((t = !0), (e.whiteSpace = "nowrap")), (e.preStyleTestCompleted = !0), t)
+					);
+				},
+				v = function (e) {
+					((e.element.style.whiteSpace = e.whiteSpace), (e.element.style.display = e.display), (e.element.style.fontSize = e.currentFontSize + "px"));
+				},
+				S = function (e) {
+					e.element.dispatchEvent(new CustomEvent("fit", { detail: { oldValue: e.previousFontSize, newValue: e.currentFontSize, scaleFactor: e.currentFontSize / e.previousFontSize } }));
+				},
+				h = function (e, t) {
+					return function (n) {
+						((e.dirty = t), e.active && u(n));
+					};
+				},
+				w = function (e) {
+					return function () {
+						((a = a.filter(function (t) {
+							return t.element !== e.element;
+						})),
+							e.observeMutations && e.observer.disconnect(),
+							(e.element.style.whiteSpace = e.originalStyle.whiteSpace),
+							(e.element.style.display = e.originalStyle.display),
+							(e.element.style.fontSize = e.originalStyle.fontSize));
+					};
+				},
+				b = function (e) {
+					return function () {
+						e.active || ((e.active = !0), u());
+					};
+				},
+				z = function (e) {
+					return function () {
+						return (e.active = !1);
+					};
+				},
+				F = function (e) {
+					e.observeMutations && ((e.observer = new MutationObserver(h(e, i))), e.observer.observe(e.element, e.observeMutations));
+				},
+				g = { minSize: 16, maxSize: 512, multiLine: !0, observeMutations: "MutationObserver" in e && { subtree: !0, childList: !0, characterData: !0 } },
+				W = null,
+				E = function () {
+					(e.clearTimeout(W), (W = e.setTimeout(c(r), x.observeWindowDelay)));
+				},
+				M = ["resize", "orientationchange"];
+			return (
+				Object.defineProperty(x, "observeWindow", {
+					set: function (t) {
+						var n = "".concat(t ? "add" : "remove", "EventListener");
+						M.forEach(function (t) {
+							e[n](t, E);
+						});
+					},
+				}),
+				(x.observeWindow = !0),
+				(x.observeWindowDelay = 100),
+				(x.fitAll = c(o)),
+				x
+			);
+		}
+		function C(e, t) {
+			var n = Object.assign({}, g, t),
+				i = e.map(function (e) {
+					var t = Object.assign({}, n, { element: e, active: !0 });
+					return (
+						(function (e) {
+							((e.originalStyle = { whiteSpace: e.element.style.whiteSpace, display: e.element.style.display, fontSize: e.element.style.fontSize }), F(e), (e.newbie = !0), (e.dirty = !0), a.push(e));
+						})(t),
+						{ element: e, fit: h(t, o), unfreeze: b(t), freeze: z(t), unsubscribe: w(t) }
+					);
+				});
+			return (u(), i);
+		}
+		function x(e) {
+			var n = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
+			return "string" == typeof e ? C(t(document.querySelectorAll(e)), n) : C([e], n)[0];
+		}
+	})("undefined" == typeof window ? null : window);
+	return e;
+})();
 
 var defaultImage = `<svg class="cover-image" version="1.0" xmlns="http://www.w3.org/2000/svg"
                 width="2400.000000pt" height="2400.000000pt" viewBox="0 0 2400.000000 2400.000000"
@@ -88,124 +239,123 @@ var defaultImage = `<svg class="cover-image" version="1.0" xmlns="http://www.w3.
                 </g>
                 </svg>`;
 
-function isVisible(el) { return el && el.offsetWidth * el.offsetHeight > 0; }
-function isLoaded(img) { return img && img.naturalHeight * img.naturalWidth > 0; }
+function isVisible(el) {
+	return el && el.offsetWidth * el.offsetHeight > 0;
+}
+function isLoaded(img) {
+	return img && img.naturalHeight * img.naturalWidth > 0;
+}
 
 async function getLogoImage(minWidth = 480, minHeight = 480) {
-    const logoImage = await getCssLogoImage();
-    const candidates = [logoImage, ...document.querySelectorAll('.scp-image-block img')]
-        .filter(el => el && !el.src.endsWith('black-highlighter-logo.svg') && !el.src.includes('avatar.php'))
-        .filter(el => el.naturalWidth >= minWidth && el.naturalHeight >= minHeight)
-        .sort((a, b) => {
-            const aDim = (a.offsetWidth * a.offsetHeight);
-            const bDim = (b.offsetWidth * b.offsetHeight);
-            // invisible goes at end of list
-            const aIsVisible = isVisible(a) ? 1 : 0.001;
-            const bIsVisible = isVisible(b) ? 1 : 0.001;
-            // sort biggest to smallest
-            return bDim * bIsVisible - aDim * aIsVisible;
-        });
-    return candidates[0];
+	const logoImage = await getCssLogoImage();
+	const candidates = [logoImage, ...document.querySelectorAll(".scp-image-block img")]
+		.filter((el) => el && !el.src.endsWith("black-highlighter-logo.svg") && !el.src.includes("avatar.php"))
+		.filter((el) => el.naturalWidth >= minWidth && el.naturalHeight >= minHeight)
+		.sort((a, b) => {
+			const aDim = a.offsetWidth * a.offsetHeight;
+			const bDim = b.offsetWidth * b.offsetHeight;
+			// invisible goes at end of list
+			const aIsVisible = isVisible(a) ? 1 : 0.001;
+			const bIsVisible = isVisible(b) ? 1 : 0.001;
+			// sort biggest to smallest
+			return bDim * bIsVisible - aDim * aIsVisible;
+		});
+	return candidates[0];
 }
 
 async function getCssLogoImage() {
-    // const raw = getComputedStyle(document.body).getPropertyValue('--logo-image');
-    const headerEl = document.querySelector('#header');
-    const raw = headerEl && getComputedStyle(headerEl)?.backgroundImage;
-    const imageUrl = /url\(['"]?([^\'")]+)['"]?\)/i.exec(raw)?.[1];
-    if (!imageUrl) return undefined;
-    const img = new Image();
-    img.src = imageUrl;
-    await img.decode().catch(err => { });
-    return isLoaded(img) ? img : undefined;
+	// const raw = getComputedStyle(document.body).getPropertyValue('--logo-image');
+	const headerEl = document.querySelector("#header");
+	const raw = headerEl && getComputedStyle(headerEl)?.backgroundImage;
+	const imageUrl = /url\(['"]?([^\'")]+)['"]?\)/i.exec(raw)?.[1];
+	if (!imageUrl) return undefined;
+	const img = new Image();
+	img.src = imageUrl;
+	await img.decode().catch((err) => {});
+	return isLoaded(img) ? img : undefined;
 }
 
 async function createImage(src) {
-    const img = new Image();
-    img.src = src;
-    await img.decode().catch(err => { });
-    return isLoaded(img) ? img : undefined;
+	const img = new Image();
+	img.src = src;
+	await img.decode().catch((err) => {});
+	return isLoaded(img) ? img : undefined;
 }
 
 function getDefaultImage() {
-    const el = document.createElement('div');
-    el.innerHTML = defaultImage;
-    return el.firstElementChild;
+	const el = document.createElement("div");
+	el.innerHTML = defaultImage;
+	return el.firstElementChild;
 }
 
-async function getThemeElements(epubPrefix = 'epub-cover') {
-    let logo = document.querySelector(`.${epubPrefix}-image`);
-    if (!isLoaded(logo)) logo = (await getLogoImage()) || (await getDefaultImage());
-    let title = document.querySelector(`.${epubPrefix}-title`);
-    if (!title) {
-        title = document.querySelector('#page-title, .meta-title');
-        if (!isVisible(title)) title = document.querySelector('#page-content h1');
-        title ||= document.createElement('h1');
-    }
-    let author = document.querySelector(`.${epubPrefix}-author`);
-    author ||= document.createElement('h2');
-    return {
-        logo, title, author
-    };
+async function getThemeElements(epubPrefix = "epub-cover") {
+	let logo = document.querySelector(`.${epubPrefix}-image`);
+	if (!isLoaded(logo)) logo = (await getLogoImage()) || (await getDefaultImage());
+	let title = document.querySelector(`.${epubPrefix}-title`);
+	if (!title) {
+		title = document.querySelector("#page-title, .meta-title");
+		if (!isVisible(title)) title = document.querySelector("#page-content h1");
+		title ||= document.createElement("h1");
+	}
+	let author = document.querySelector(`.${epubPrefix}-author`);
+	author ||= document.createElement("h2");
+	return {
+		logo,
+		title,
+		author,
+	};
 }
 
 function makeFittyWrap(text) {
-    el = document.createElement('span');
-    el.innerText = text;
-    el.classList.add('fit');
-    return el;
+	el = document.createElement("span");
+	el.innerText = text;
+	el.classList.add("fit");
+	return el;
 }
 
 function testIsCentered(el) {
-    const p = el.parentElement;
-    const offset = el.offsetLeft - p.offsetLeft;
-    const margin = (p.offsetWidth - el.offsetWidth) / 2;
-    // ends up being the diff between left/right offset
-    const diff = Math.abs(margin - offset);
-    // closer to center than left
-    return diff < offset;
+	const p = el.parentElement;
+	const offset = el.offsetLeft - p.offsetLeft;
+	const margin = (p.offsetWidth - el.offsetWidth) / 2;
+	// ends up being the diff between left/right offset
+	const diff = Math.abs(margin - offset);
+	// closer to center than left
+	return diff < offset;
 }
 
 function checkIsCentered(titleEl) {
-    const span = titleEl.firstElementChild;
-    const content = span.innerHTML;
-    span.innerText = 'X';
-    const isCentered = testIsCentered(span);
-    span.innerHTML = content;
-    return isCentered;
+	const span = titleEl.firstElementChild;
+	const content = span.innerHTML;
+	span.innerText = "X";
+	const isCentered = testIsCentered(span);
+	span.innerHTML = content;
+	return isCentered;
 }
 
-async function makeCover({
-        title = 'page title',
-        author = 'page author',
-        image = 'theme',
-        keepHeaderBackground = false,
-        backgroundImage = undefined,
-        overrideCSS = ''
-    } = {}) {
-    elements = await getThemeElements();
-    
-    if (image === 'auto' || image === 'theme') {
-        // already dealt with
-    } else if (image === 'none') {
-        elements.logo = null;
-    } else if (image === 'default') {
-        elements.logo = getDefaultImage();
-    } else if (image) {
-        const passedImage = await createImage(image);
-        if (passedImage) {
-            elements.logo = passedImage;
-        } else {
-            console.warn(`Could not load image ${image}`);
-        }
-    }
+async function makeCover({ title = "page title", author = "page author", image = "theme", keepHeaderBackground = false, backgroundImage = undefined, overrideCSS = "" } = {}) {
+	elements = await getThemeElements();
 
-    if (elements.logo) {
-        elements.logo.id = 'image';
-        elements.logo.className = 'cover-image';
-    }
+	if (image === "auto" || image === "theme") {
+		// already dealt with
+	} else if (image === "none") {
+		elements.logo = null;
+	} else if (image === "default") {
+		elements.logo = getDefaultImage();
+	} else if (image) {
+		const passedImage = await createImage(image);
+		if (passedImage) {
+			elements.logo = passedImage;
+		} else {
+			console.warn(`Could not load image ${image}`);
+		}
+	}
 
-    document.body.innerHTML = `<div class="cover">
+	if (elements.logo) {
+		elements.logo.id = "image";
+		elements.logo.className = "cover-image";
+	}
+
+	document.body.innerHTML = `<div class="cover">
         <div class="cover-text">
             <div class="text-item">
                 <h1 id="page-title" class="top-text fit"><span>${title}</span></h1>
@@ -217,16 +367,16 @@ async function makeCover({
         <div id="image-container" class="cover-image-container"></div>
     </div><div id="extra-div-1"><span></span></div>
     <div id="extra-div-2"><span></span></div>`;
-    
-    const imgContainer = document.querySelector('#image-container');
-    const titleEl = document.querySelector('#page-title');
-    const authorEl = document.querySelector('#author');
-    if (elements.logo) imgContainer.appendChild(elements.logo);
-    
-    document.body.style.setProperty('--body-width-on-desktop', '100%');
 
-    var s = document.createElement('style');
-    s.innerText = `
+	const imgContainer = document.querySelector("#image-container");
+	const titleEl = document.querySelector("#page-title");
+	const authorEl = document.querySelector("#author");
+	if (elements.logo) imgContainer.appendChild(elements.logo);
+
+	document.body.style.setProperty("--body-width-on-desktop", "100%");
+
+	var s = document.createElement("style");
+	s.innerText = `
         :root {
             --header-background-image-size: 100% 100%;
             --header-height-on-mobile: 100%;
@@ -239,11 +389,13 @@ async function makeCover({
             width: 100vw;
             height: 100vh;
             overflow: hidden;
-            ${backgroundImage
-                ? `background-image: url('${backgroundImage}');
+            ${
+				backgroundImage
+					? `background-image: url('${backgroundImage}');
             background-position: center;
             background-size: cover;`
-                : ''}
+					: ""
+			}
             background-size: auto;
         }
         .cover-content {
@@ -346,38 +498,36 @@ async function makeCover({
             height: 100vh;
         }
 `;
-    document.head.appendChild(s);
-    await new Promise(done => setTimeout(done, 100));
-    
-    fitty('.top-text.fit', { minSize: document.documentElement.clientHeight * 0.06,  observeMutations: false });
-    await new Promise(done => setTimeout(done, 100));
-    fitty('.bottom-text.fit', { minSize: document.documentElement.clientHeight * 0.06,  observeMutations: false });
+	document.head.appendChild(s);
+	await new Promise((done) => setTimeout(done, 100));
 
-    await new Promise(done => setTimeout(done, 100));
+	fitty(".top-text.fit", { minSize: document.documentElement.clientHeight * 0.06, observeMutations: false });
+	await new Promise((done) => setTimeout(done, 100));
+	fitty(".bottom-text.fit", { minSize: document.documentElement.clientHeight * 0.06, observeMutations: false });
 
-    let titleEnd = titleEl.offsetTop + titleEl.offsetHeight;
-    var root = document.body.parentElement;
+	await new Promise((done) => setTimeout(done, 100));
 
-    for (let size of ['desktop', 'mobile']) {
-        root.style.setProperty(`--topbar-height-on-${size}`, '0rem');
-        root.style.setProperty(`--header-height-on-${size}`, `calc(${titleEnd}px + 2rem)`);
-        root.style.setProperty(
-            `--final-header-height-on-${size}`,
-            `calc(var(--topbar-height-on-${size}) + var(--header-height-on-${size})))`);
-    }
-    root.style.setProperty('--header-background-image-size', `100% ${titleEnd}px`);
+	let titleEnd = titleEl.offsetTop + titleEl.offsetHeight;
+	var root = document.body.parentElement;
 
-    if (overrideCSS) {
-        s = document.createElement('style');
-        s.innerText = overrideCSS;
-        document.head.appendChild(s);
-    }
+	for (let size of ["desktop", "mobile"]) {
+		root.style.setProperty(`--topbar-height-on-${size}`, "0rem");
+		root.style.setProperty(`--header-height-on-${size}`, `calc(${titleEnd}px + 2rem)`);
+		root.style.setProperty(`--final-header-height-on-${size}`, `calc(var(--topbar-height-on-${size}) + var(--header-height-on-${size})))`);
+	}
+	root.style.setProperty("--header-background-image-size", `100% ${titleEnd}px`);
 
-    // match author centering to title centering
-    const isCentered = checkIsCentered(titleEl);
-    if (isCentered) {
-        authorEl.style.justifyContent = 'center';
-    }
+	if (overrideCSS) {
+		s = document.createElement("style");
+		s.innerText = overrideCSS;
+		document.head.appendChild(s);
+	}
+
+	// match author centering to title centering
+	const isCentered = checkIsCentered(titleEl);
+	if (isCentered) {
+		authorEl.style.justifyContent = "center";
+	}
 }
 
 globalThis.makeCover = makeCover;

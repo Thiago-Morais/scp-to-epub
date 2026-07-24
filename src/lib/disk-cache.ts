@@ -1,11 +1,11 @@
-import fs from 'node:fs/promises';
-import path from 'node:path/posix';
-import pMap from 'p-map';
-import config from '../book-config.js';
-import {safeFilename, normalizePath, debug, getUrlObj} from './utils.js';
+import fs from "node:fs/promises";
+import path from "node:path/posix";
+import pMap from "p-map";
+import config from "../book-config.js";
+import { safeFilename, normalizePath, debug, getUrlObj } from "./utils.js";
 
 function isEmpty(arr) {
-	return !(arr && (typeof arr === 'object') && Object.keys(arr).length > 0);
+	return !(arr && typeof arr === "object" && Object.keys(arr).length > 0);
 }
 
 export default class DiskCache {
@@ -13,95 +13,98 @@ export default class DiskCache {
 		this.options = {
 			enable: true,
 			ignore: undefined,
-			path: './cache',
+			path: "./cache",
 			cacheInMemory: false,
-			concurrency: config.get('output.diskConcurrency', 3),
+			concurrency: config.get("output.diskConcurrency", 3),
 			// one month default cache time
 			maxAge: 30 * 24 * 60 * 60 * 1000,
-			...config.get('cache'),
-			...opts
+			...config.get("cache"),
+			...opts,
 		};
 	}
-    #init = undefined;
+	#init = undefined;
 	async initialize(force = false) {
-        if (!this.options.enable) {
-            console.log('Disk Cache disabled - will remote content each time');
-            return;
-        }
-        if (this.#init && !force) {
-            return this.#init;
-        }
+		if (!this.options.enable) {
+			console.log("Disk Cache disabled - will remote content each time");
+			return;
+		}
+		if (this.#init && !force) {
+			return this.#init;
+		}
 
-        this.#init = (async () => {
-            this._cache = new Map();
-            this._dirs = new Set(['.', this.options.path]);
-            try {
-                const baseDir = this.options.path;
-                // make sure directory exists
-                await fs.mkdir(baseDir, {recursive: true});
-                // QUESTION should we just use dedicated glob library?
-                const {files, dirs} = await this.#readDirectory(baseDir);
-                dirs.forEach(dir => this._dirs.add(dir));
+		this.#init = (async () => {
+			this._cache = new Map();
+			this._dirs = new Set([".", this.options.path]);
+			try {
+				const baseDir = this.options.path;
+				// make sure directory exists
+				await fs.mkdir(baseDir, { recursive: true });
+				// QUESTION should we just use dedicated glob library?
+				const { files, dirs } = await this.#readDirectory(baseDir);
+				dirs.forEach((dir) => this._dirs.add(dir));
 
-                files.forEach(file => {
-                    this._cache.set(file.id, file);
-                });
+				files.forEach((file) => {
+					this._cache.set(file.id, file);
+				});
 
-                debug(`Found ${this._cache.size} cached entries`);
-            } catch (err) {
-                console.warn('Unable to load stats cache', err);
-            }
-        })();
-        return this.#init;
+				debug(`Found ${this._cache.size} cached entries`);
+			} catch (err) {
+				console.warn("Unable to load stats cache", err);
+			}
+		})();
+		return this.#init;
 	}
-    /**
-     * 
-     * @param {string} baseDir 
-     * @returns {Promise<{files: Array<{id: string, path: string, modified: number, size: number}>, dirs: string[] }>}
-     */
-    #readDirectory = async (baseDir) => {
-        const files = [];
-        const dirs = [];
-        baseDir = path.normalize(baseDir).replaceAll('\\', '/');
+	/**
+	 *
+	 * @param {string} baseDir
+	 * @returns {Promise<{files: Array<{id: string, path: string, modified: number, size: number}>, dirs: string[] }>}
+	 */
+	#readDirectory = async (baseDir) => {
+		const files = [];
+		const dirs = [];
+		baseDir = path.normalize(baseDir).replaceAll("\\", "/");
 
-        const listing = await fs.readdir(baseDir, { withFileTypes: true, recursive: true });
-        await pMap(listing, async (entry) => {
-            const dir = entry.parentPath ?? entry.path;
-            const fullPath = path.join(dir, entry.name).replaceAll('\\', '/');
-            if (entry.isDirectory()) {
-                dirs.push(fullPath);
-                return;
-            }
-            if (!entry.isFile() || this._shouldIgnore(fullPath)) {
-                return;
-            }
-            const stats = await fs.stat(fullPath)
-                .catch(err => {
-                    console.warn(`Error reading info for cached file ${fullPath}`, err);
-                    return;
-                });
-            if (!stats) return;
-            const pageId = this.asCachePath(path.relative(baseDir, fullPath));
-            files.push({
-                id: pageId,
-                path: fullPath,
-                modified: stats.mtime,
-                size: stats.size
-            });
-        }, { concurrency: this.options.concurrency });
-        return {
-            files,
-            dirs
-        };
-    }
+		const listing = await fs.readdir(baseDir, { withFileTypes: true, recursive: true });
+		await pMap(
+			listing,
+			async (entry) => {
+				const dir = entry.parentPath ?? entry.path;
+				const fullPath = path.join(dir, entry.name).replaceAll("\\", "/");
+				if (entry.isDirectory()) {
+					dirs.push(fullPath);
+					return;
+				}
+				if (!entry.isFile() || this._shouldIgnore(fullPath)) {
+					return;
+				}
+				const stats = await fs.stat(fullPath).catch((err) => {
+					console.warn(`Error reading info for cached file ${fullPath}`, err);
+					return;
+				});
+				if (!stats) return;
+				const pageId = this.asCachePath(path.relative(baseDir, fullPath));
+				files.push({
+					id: pageId,
+					path: fullPath,
+					modified: stats.mtime,
+					size: stats.size,
+				});
+			},
+			{ concurrency: this.options.concurrency },
+		);
+		return {
+			files,
+			dirs,
+		};
+	};
 	asCachePath(uri) {
 		const UP_PATH_REGEXP = /(?:^|[\\/])\.\.(?:[\\/]|$)/g;
 		uri = this._normalizeUrl(uri);
 
-        // standardize path separators
-        uri = uri.replaceAll('\\', '/');
+		// standardize path separators
+		uri = uri.replaceAll("\\", "/");
 
-		let dir = path.basename(path.dirname(uri)).replace(UP_PATH_REGEXP, '');
+		let dir = path.basename(path.dirname(uri)).replace(UP_PATH_REGEXP, "");
 		let file = path.basename(uri);
 
 		return path.posix.join(safeFilename(dir), safeFilename(file, path.extname(file)));
@@ -117,7 +120,7 @@ export default class DiskCache {
 		if (!value) {
 			return;
 		}
-		const age = (new Date()).getTime() - (new Date(value.modified)).getTime();
+		const age = new Date().getTime() - new Date(value.modified).getTime();
 		// don't return if stale
 		if (age >= this.options.maxAge) {
 			return;
@@ -147,7 +150,7 @@ export default class DiskCache {
 			} else {
 				value = {
 					content,
-					...value
+					...value,
 				};
 			}
 			return value;
@@ -165,7 +168,7 @@ export default class DiskCache {
 		if (!entry) {
 			entry = {
 				id: pageId,
-				path: fullPath
+				path: fullPath,
 			};
 			this._cache.set(pageId, entry);
 		}
@@ -193,15 +196,15 @@ export default class DiskCache {
 		let pageName = `${url}`;
 
 		// canononical
-		if (pageName.startsWith('scp-wiki')) {
+		if (pageName.startsWith("scp-wiki")) {
 			pageName = `http://${pageName}`;
 		}
 		// absolute
-		if (pageName.startsWith('http')) {
+		if (pageName.startsWith("http")) {
 			pageName = getUrlObj(pageName).pathname;
 		}
 		// relative
-		if (pageName.startsWith('/')) {
+		if (pageName.startsWith("/")) {
 			pageName = pageName.slice(1);
 		}
 		return pageName;

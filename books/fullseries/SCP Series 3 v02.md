@@ -1,23 +1,22 @@
 ---
 title: SCP Series 3
-author: 'SCP Foundation'
+author: "SCP Foundation"
 #maxChapters: 1000
 cover:
-  theme: /theme:extra-black-highlighter-theme
-  themeImage: default
-  title: 'SCP Series Ⅲ'
-  author: 'Volume 2'
-  #backgroundImage:
+    theme: /theme:extra-black-highlighter-theme
+    themeImage: default
+    title: "SCP Series Ⅲ"
+    author: "Volume 2"
+    #backgroundImage:
 output:
-  images:
-    width: 320
-    height: 320
-    quality: 15
-    jpegIfSizeLargerThan: 51200
+    images:
+        width: 320
+        height: 320
+        quality: 15
+        jpegIfSizeLargerThan: 51200
 ---
 
 ## 2500 to 2599
-
 
 <ul>
 <li><a href="/scp-2500">SCP-2500</a> - A Higher Purpose</li>
@@ -123,7 +122,6 @@ output:
 </ul>
 
 ## 2500 to 2599 Tales
-
 
 <ul>
 <li><a href="/scp-2501">SCP-2501</a> - The Claw
@@ -252,9 +250,7 @@ output:
 <li><a href="/integrity-project">Integrity Project</a></li>
 </ul>
 
-
 ## 2600 to 2699
-
 
 <ul>
 <li><a href="/scp-2600">SCP-2600</a> - The Empty Box</li>
@@ -361,7 +357,6 @@ output:
 
 ## 2600 to 2699 Tales
 
-
 <ul>
 <li><a href="/scp-2615-j">SCP-2615</a> - If You Believe
 <ul>
@@ -461,9 +456,7 @@ output:
 <li><a href="/on-the-efficiency-of-various-postal-services">On The Efficiency Of Various Postal Services</a></li>
 </ul>
 
-
 ## 2700 to 2799
-
 
 <ul>
 <li><a href="/scp-2700">SCP-2700</a> - Teleforce</li>
@@ -569,7 +562,6 @@ output:
 </ul>
 
 ## 2700 to 2799 Tales
-
 
 <ul>
 <li><a href="/scp-2708">SCP-2708</a> - My Memetic Waifu
@@ -714,9 +706,7 @@ output:
 <li><a href="/someareborntoendlessnight">Some Are Born To Endless Night</a></li>
 </ul>
 
-
 ## 2800 to 2899
-
 
 <ul>
 <li><a href="/scp-2800">SCP-2800</a> - Cactusman</li>
@@ -822,7 +812,6 @@ output:
 </ul>
 
 ## 2800 to 2899 Tales
-
 
 <ul>
 <li><a href="/scp-2800">SCP-2800</a> - Cactusman
@@ -985,9 +974,7 @@ output:
 <li><a href="/the-bard-of-ambrose">The Bard of Ambrose</a></li>
 </ul>
 
-
 ## 2900 to 2999
-
 
 <ul>
 <li><a href="/scp-2900">SCP-2900</a> - Nobody gets left behind</li>
@@ -1093,7 +1080,6 @@ output:
 </ul>
 
 ## 2900 to 2999 Tales
-
 
 <ul>
 <li><a href="/scp-2906">SCP-2906</a> - &amp;
@@ -1247,4 +1233,3 @@ output:
 </li>
 <li><a href="/first-quarto">First Quarto</a> (Poetry)</li>
 </ul>
-

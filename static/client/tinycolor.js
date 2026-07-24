@@ -2,7 +2,6 @@
 // https://github.com/bgrins/TinyColor
 // Brian Grinstead, MIT License
 
-
 var trimLeft = /^\s+/,
 	trimRight = /\s+$/,
 	tinyCounter = 0,
@@ -11,10 +10,9 @@ var trimLeft = /^\s+/,
 	mathMax = Math.max,
 	mathRandom = Math.random;
 
-function tinycolor (color, opts) {
-
-	color = (color) ? color : '';
-	opts = opts || { };
+function tinycolor(color, opts) {
+	color = color ? color : "";
+	opts = opts || {};
 
 	// If input is already a tinycolor, return itself
 	if (color instanceof tinycolor) {
@@ -26,120 +24,132 @@ function tinycolor (color, opts) {
 	}
 
 	var rgb = inputToRGB(color);
-	this._originalInput = color,
-	this._r = rgb.r,
-	this._g = rgb.g,
-	this._b = rgb.b,
-	this._a = rgb.a,
-	this._roundA = mathRound(100*this._a) / 100,
-	this._format = opts.format || rgb.format;
+	((this._originalInput = color), (this._r = rgb.r), (this._g = rgb.g), (this._b = rgb.b), (this._a = rgb.a), (this._roundA = mathRound(100 * this._a) / 100), (this._format = opts.format || rgb.format));
 	this._gradientType = opts.gradientType;
 
 	// Don't let the range of [0,255] come back in [0,1].
 	// Potentially lose a little bit of precision here, but will fix issues where
 	// .5 gets interpreted as half of the total, instead of half of 1
 	// If it was supposed to be 128, this was already taken care of by `inputToRgb`
-	if (this._r < 1) { this._r = mathRound(this._r); }
-	if (this._g < 1) { this._g = mathRound(this._g); }
-	if (this._b < 1) { this._b = mathRound(this._b); }
+	if (this._r < 1) {
+		this._r = mathRound(this._r);
+	}
+	if (this._g < 1) {
+		this._g = mathRound(this._g);
+	}
+	if (this._b < 1) {
+		this._b = mathRound(this._b);
+	}
 
 	this._ok = rgb.ok;
 	this._tc_id = tinyCounter++;
 }
 
 tinycolor.prototype = {
-	isDark: function() {
+	isDark: function () {
 		return this.getBrightness() < 128;
 	},
-	isLight: function() {
+	isLight: function () {
 		return !this.isDark();
 	},
-	isValid: function() {
+	isValid: function () {
 		return this._ok;
 	},
-	getOriginalInput: function() {
+	getOriginalInput: function () {
 		return this._originalInput;
 	},
-	getFormat: function() {
+	getFormat: function () {
 		return this._format;
 	},
-	getAlpha: function() {
+	getAlpha: function () {
 		return this._a;
 	},
-	getBrightness: function() {
+	getBrightness: function () {
 		//http://www.w3.org/TR/AERT#color-contrast
 		var rgb = this.toRgb();
 		return (rgb.r * 299 + rgb.g * 587 + rgb.b * 114) / 1000;
 	},
-	getLuminance: function() {
+	getLuminance: function () {
 		//http://www.w3.org/TR/2008/REC-WCAG20-20081211/#relativeluminancedef
 		var rgb = this.toRgb();
 		var RsRGB, GsRGB, BsRGB, R, G, B;
-		RsRGB = rgb.r/255;
-		GsRGB = rgb.g/255;
-		BsRGB = rgb.b/255;
+		RsRGB = rgb.r / 255;
+		GsRGB = rgb.g / 255;
+		BsRGB = rgb.b / 255;
 
-		if (RsRGB <= 0.03928) {R = RsRGB / 12.92;} else {R = Math.pow(((RsRGB + 0.055) / 1.055), 2.4);}
-		if (GsRGB <= 0.03928) {G = GsRGB / 12.92;} else {G = Math.pow(((GsRGB + 0.055) / 1.055), 2.4);}
-		if (BsRGB <= 0.03928) {B = BsRGB / 12.92;} else {B = Math.pow(((BsRGB + 0.055) / 1.055), 2.4);}
-		return (0.2126 * R) + (0.7152 * G) + (0.0722 * B);
+		if (RsRGB <= 0.03928) {
+			R = RsRGB / 12.92;
+		} else {
+			R = Math.pow((RsRGB + 0.055) / 1.055, 2.4);
+		}
+		if (GsRGB <= 0.03928) {
+			G = GsRGB / 12.92;
+		} else {
+			G = Math.pow((GsRGB + 0.055) / 1.055, 2.4);
+		}
+		if (BsRGB <= 0.03928) {
+			B = BsRGB / 12.92;
+		} else {
+			B = Math.pow((BsRGB + 0.055) / 1.055, 2.4);
+		}
+		return 0.2126 * R + 0.7152 * G + 0.0722 * B;
 	},
-	setAlpha: function(value) {
+	setAlpha: function (value) {
 		this._a = boundAlpha(value);
-		this._roundA = mathRound(100*this._a) / 100;
+		this._roundA = mathRound(100 * this._a) / 100;
 		return this;
 	},
-	toHsv: function() {
+	toHsv: function () {
 		var hsv = rgbToHsv(this._r, this._g, this._b);
 		return { h: hsv.h * 360, s: hsv.s, v: hsv.v, a: this._a };
 	},
-	toHsvString: function() {
+	toHsvString: function () {
 		var hsv = rgbToHsv(this._r, this._g, this._b);
-		var h = mathRound(hsv.h * 360), s = mathRound(hsv.s * 100), v = mathRound(hsv.v * 100);
-		return (this._a == 1) ?
-			"hsv("  + h + ", " + s + "%, " + v + "%)" :
-			"hsva(" + h + ", " + s + "%, " + v + "%, "+ this._roundA + ")";
+		var h = mathRound(hsv.h * 360),
+			s = mathRound(hsv.s * 100),
+			v = mathRound(hsv.v * 100);
+		return this._a == 1 ? "hsv(" + h + ", " + s + "%, " + v + "%)" : "hsva(" + h + ", " + s + "%, " + v + "%, " + this._roundA + ")";
 	},
-	toHsl: function() {
+	toHsl: function () {
 		var hsl = rgbToHsl(this._r, this._g, this._b);
 		return { h: hsl.h * 360, s: hsl.s, l: hsl.l, a: this._a };
 	},
-	toHslString: function() {
+	toHslString: function () {
 		var hsl = rgbToHsl(this._r, this._g, this._b);
-		var h = mathRound(hsl.h * 360), s = mathRound(hsl.s * 100), l = mathRound(hsl.l * 100);
-		return (this._a == 1) ?
-			"hsl("  + h + ", " + s + "%, " + l + "%)" :
-			"hsla(" + h + ", " + s + "%, " + l + "%, "+ this._roundA + ")";
+		var h = mathRound(hsl.h * 360),
+			s = mathRound(hsl.s * 100),
+			l = mathRound(hsl.l * 100);
+		return this._a == 1 ? "hsl(" + h + ", " + s + "%, " + l + "%)" : "hsla(" + h + ", " + s + "%, " + l + "%, " + this._roundA + ")";
 	},
-	toHex: function(allow3Char) {
+	toHex: function (allow3Char) {
 		return rgbToHex(this._r, this._g, this._b, allow3Char);
 	},
-	toHexString: function(allow3Char) {
-		return '#' + this.toHex(allow3Char);
+	toHexString: function (allow3Char) {
+		return "#" + this.toHex(allow3Char);
 	},
-	toHex8: function(allow4Char) {
+	toHex8: function (allow4Char) {
 		return rgbaToHex(this._r, this._g, this._b, this._a, allow4Char);
 	},
-	toHex8String: function(allow4Char) {
-		return '#' + this.toHex8(allow4Char);
+	toHex8String: function (allow4Char) {
+		return "#" + this.toHex8(allow4Char);
 	},
-	toRgb: function() {
+	toRgb: function () {
 		return { r: mathRound(this._r), g: mathRound(this._g), b: mathRound(this._b), a: this._a };
 	},
-	toRgbString: function() {
-		return (this._a == 1) ?
-			"rgb("  + mathRound(this._r) + ", " + mathRound(this._g) + ", " + mathRound(this._b) + ")" :
-			"rgba(" + mathRound(this._r) + ", " + mathRound(this._g) + ", " + mathRound(this._b) + ", " + this._roundA + ")";
+	toRgbString: function () {
+		return this._a == 1
+			? "rgb(" + mathRound(this._r) + ", " + mathRound(this._g) + ", " + mathRound(this._b) + ")"
+			: "rgba(" + mathRound(this._r) + ", " + mathRound(this._g) + ", " + mathRound(this._b) + ", " + this._roundA + ")";
 	},
-	toPercentageRgb: function() {
+	toPercentageRgb: function () {
 		return { r: mathRound(bound01(this._r, 255) * 100) + "%", g: mathRound(bound01(this._g, 255) * 100) + "%", b: mathRound(bound01(this._b, 255) * 100) + "%", a: this._a };
 	},
-	toPercentageRgbString: function() {
-		return (this._a == 1) ?
-			"rgb("  + mathRound(bound01(this._r, 255) * 100) + "%, " + mathRound(bound01(this._g, 255) * 100) + "%, " + mathRound(bound01(this._b, 255) * 100) + "%)" :
-			"rgba(" + mathRound(bound01(this._r, 255) * 100) + "%, " + mathRound(bound01(this._g, 255) * 100) + "%, " + mathRound(bound01(this._b, 255) * 100) + "%, " + this._roundA + ")";
+	toPercentageRgbString: function () {
+		return this._a == 1
+			? "rgb(" + mathRound(bound01(this._r, 255) * 100) + "%, " + mathRound(bound01(this._g, 255) * 100) + "%, " + mathRound(bound01(this._b, 255) * 100) + "%)"
+			: "rgba(" + mathRound(bound01(this._r, 255) * 100) + "%, " + mathRound(bound01(this._g, 255) * 100) + "%, " + mathRound(bound01(this._b, 255) * 100) + "%, " + this._roundA + ")";
 	},
-	toName: function() {
+	toName: function () {
 		if (this._a === 0) {
 			return "transparent";
 		}
@@ -150,19 +160,19 @@ tinycolor.prototype = {
 
 		return hexNames[rgbToHex(this._r, this._g, this._b, true)] || false;
 	},
-	toFilter: function(secondColor) {
-		var hex8String = '#' + rgbaToArgbHex(this._r, this._g, this._b, this._a);
+	toFilter: function (secondColor) {
+		var hex8String = "#" + rgbaToArgbHex(this._r, this._g, this._b, this._a);
 		var secondHex8String = hex8String;
 		var gradientType = this._gradientType ? "GradientType = 1, " : "";
 
 		if (secondColor) {
 			var s = tinycolor(secondColor);
-			secondHex8String = '#' + rgbaToArgbHex(s._r, s._g, s._b, s._a);
+			secondHex8String = "#" + rgbaToArgbHex(s._r, s._g, s._b, s._a);
 		}
 
-		return "progid:DXImageTransform.Microsoft.gradient("+gradientType+"startColorstr="+hex8String+",endColorstr="+secondHex8String+")";
+		return "progid:DXImageTransform.Microsoft.gradient(" + gradientType + "startColorstr=" + hex8String + ",endColorstr=" + secondHex8String + ")";
 	},
-	toString: function(format) {
+	toString: function (format) {
 		var formatSet = !!format;
 		format = format || this._format;
 
@@ -208,11 +218,11 @@ tinycolor.prototype = {
 
 		return formattedString || this.toHexString();
 	},
-	clone: function() {
+	clone: function () {
 		return tinycolor(this.toString());
 	},
 
-	_applyModification: function(fn, args) {
+	_applyModification: function (fn, args) {
 		var color = fn.apply(null, [this].concat([].slice.call(args)));
 		this._r = color._r;
 		this._g = color._g;
@@ -220,62 +230,61 @@ tinycolor.prototype = {
 		this.setAlpha(color._a);
 		return this;
 	},
-	lighten: function() {
+	lighten: function () {
 		return this._applyModification(lighten, arguments);
 	},
-	brighten: function() {
+	brighten: function () {
 		return this._applyModification(brighten, arguments);
 	},
-	darken: function() {
+	darken: function () {
 		return this._applyModification(darken, arguments);
 	},
-	desaturate: function() {
+	desaturate: function () {
 		return this._applyModification(desaturate, arguments);
 	},
-	saturate: function() {
+	saturate: function () {
 		return this._applyModification(saturate, arguments);
 	},
-	greyscale: function() {
+	greyscale: function () {
 		return this._applyModification(greyscale, arguments);
 	},
-	spin: function() {
+	spin: function () {
 		return this._applyModification(spin, arguments);
 	},
 
-	_applyCombination: function(fn, args) {
+	_applyCombination: function (fn, args) {
 		return fn.apply(null, [this].concat([].slice.call(args)));
 	},
-	analogous: function() {
+	analogous: function () {
 		return this._applyCombination(analogous, arguments);
 	},
-	complement: function() {
+	complement: function () {
 		return this._applyCombination(complement, arguments);
 	},
-	monochromatic: function() {
+	monochromatic: function () {
 		return this._applyCombination(monochromatic, arguments);
 	},
-	splitcomplement: function() {
+	splitcomplement: function () {
 		return this._applyCombination(splitcomplement, arguments);
 	},
-	triad: function() {
+	triad: function () {
 		return this._applyCombination(triad, arguments);
 	},
-	tetrad: function() {
+	tetrad: function () {
 		return this._applyCombination(tetrad, arguments);
-	}
+	},
 };
 
 // If input is an object, force 1 into "1.0" to handle ratios properly
 // String input requires "1.0" as input, so 1 will be treated as 1
-tinycolor.fromRatio = function(color, opts) {
+tinycolor.fromRatio = function (color, opts) {
 	if (typeof color == "object") {
 		var newColor = {};
 		for (var i in color) {
 			if (color.hasOwnProperty(i)) {
 				if (i === "a") {
 					newColor[i] = color[i];
-				}
-				else {
+				} else {
 					newColor[i] = convertToPercentage(color[i]);
 				}
 			}
@@ -302,7 +311,6 @@ tinycolor.fromRatio = function(color, opts) {
 //     "hsv(0, 100%, 100%)" or "hsv 0 100% 100%"
 //
 function inputToRGB(color) {
-
 	var rgb = { r: 0, g: 0, b: 0 };
 	var a = 1;
 	var s = null;
@@ -320,15 +328,13 @@ function inputToRGB(color) {
 			rgb = rgbToRgb(color.r, color.g, color.b);
 			ok = true;
 			format = String(color.r).substr(-1) === "%" ? "prgb" : "rgb";
-		}
-		else if (isValidCSSUnit(color.h) && isValidCSSUnit(color.s) && isValidCSSUnit(color.v)) {
+		} else if (isValidCSSUnit(color.h) && isValidCSSUnit(color.s) && isValidCSSUnit(color.v)) {
 			s = convertToPercentage(color.s);
 			v = convertToPercentage(color.v);
 			rgb = hsvToRgb(color.h, s, v);
 			ok = true;
 			format = "hsv";
-		}
-		else if (isValidCSSUnit(color.h) && isValidCSSUnit(color.s) && isValidCSSUnit(color.l)) {
+		} else if (isValidCSSUnit(color.h) && isValidCSSUnit(color.s) && isValidCSSUnit(color.l)) {
 			s = convertToPercentage(color.s);
 			l = convertToPercentage(color.l);
 			rgb = hslToRgb(color.h, s, l);
@@ -349,10 +355,9 @@ function inputToRGB(color) {
 		r: mathMin(255, mathMax(rgb.r, 0)),
 		g: mathMin(255, mathMax(rgb.g, 0)),
 		b: mathMin(255, mathMax(rgb.b, 0)),
-		a: a
+		a: a,
 	};
 }
-
 
 // Conversion Functions
 // --------------------
@@ -365,11 +370,11 @@ function inputToRGB(color) {
 // <http://www.w3.org/TR/css3-color/>
 // *Assumes:* r, g, b in [0, 255] or [0, 1]
 // *Returns:* { r, g, b } in [0, 255]
-function rgbToRgb(r, g, b){
+function rgbToRgb(r, g, b) {
 	return {
 		r: bound01(r, 255) * 255,
 		g: bound01(g, 255) * 255,
-		b: bound01(b, 255) * 255
+		b: bound01(b, 255) * 255,
 	};
 }
 
@@ -378,24 +383,31 @@ function rgbToRgb(r, g, b){
 // *Assumes:* r, g, and b are contained in [0, 255] or [0, 1]
 // *Returns:* { h, s, l } in [0,1]
 function rgbToHsl(r, g, b) {
-
 	r = bound01(r, 255);
 	g = bound01(g, 255);
 	b = bound01(b, 255);
 
-	var max = mathMax(r, g, b), min = mathMin(r, g, b);
-	var h, s, l = (max + min) / 2;
+	var max = mathMax(r, g, b),
+		min = mathMin(r, g, b);
+	var h,
+		s,
+		l = (max + min) / 2;
 
-	if(max == min) {
+	if (max == min) {
 		h = s = 0; // achromatic
-	}
-	else {
+	} else {
 		var d = max - min;
 		s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-		switch(max) {
-			case r: h = (g - b) / d + (g < b ? 6 : 0); break;
-			case g: h = (b - r) / d + 2; break;
-			case b: h = (r - g) / d + 4; break;
+		switch (max) {
+			case r:
+				h = (g - b) / d + (g < b ? 6 : 0);
+				break;
+			case g:
+				h = (b - r) / d + 2;
+				break;
+			case b:
+				h = (r - g) / d + 4;
+				break;
 		}
 
 		h /= 6;
@@ -416,23 +428,22 @@ function hslToRgb(h, s, l) {
 	l = bound01(l, 100);
 
 	function hue2rgb(p, q, t) {
-		if(t < 0) t += 1;
-		if(t > 1) t -= 1;
-		if(t < 1/6) return p + (q - p) * 6 * t;
-		if(t < 1/2) return q;
-		if(t < 2/3) return p + (q - p) * (2/3 - t) * 6;
+		if (t < 0) t += 1;
+		if (t > 1) t -= 1;
+		if (t < 1 / 6) return p + (q - p) * 6 * t;
+		if (t < 1 / 2) return q;
+		if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
 		return p;
 	}
 
-	if(s === 0) {
+	if (s === 0) {
 		r = g = b = l; // achromatic
-	}
-	else {
+	} else {
 		var q = l < 0.5 ? l * (1 + s) : l + s - l * s;
 		var p = 2 * l - q;
-		r = hue2rgb(p, q, h + 1/3);
+		r = hue2rgb(p, q, h + 1 / 3);
 		g = hue2rgb(p, q, h);
-		b = hue2rgb(p, q, h - 1/3);
+		b = hue2rgb(p, q, h - 1 / 3);
 	}
 
 	return { r: r * 255, g: g * 255, b: b * 255 };
@@ -443,25 +454,32 @@ function hslToRgb(h, s, l) {
 // *Assumes:* r, g, and b are contained in the set [0, 255] or [0, 1]
 // *Returns:* { h, s, v } in [0,1]
 function rgbToHsv(r, g, b) {
-
 	r = bound01(r, 255);
 	g = bound01(g, 255);
 	b = bound01(b, 255);
 
-	var max = mathMax(r, g, b), min = mathMin(r, g, b);
-	var h, s, v = max;
+	var max = mathMax(r, g, b),
+		min = mathMin(r, g, b);
+	var h,
+		s,
+		v = max;
 
 	var d = max - min;
 	s = max === 0 ? 0 : d / max;
 
-	if(max == min) {
+	if (max == min) {
 		h = 0; // achromatic
-	}
-	else {
-		switch(max) {
-			case r: h = (g - b) / d + (g < b ? 6 : 0); break;
-			case g: h = (b - r) / d + 2; break;
-			case b: h = (r - g) / d + 4; break;
+	} else {
+		switch (max) {
+			case r:
+				h = (g - b) / d + (g < b ? 6 : 0);
+				break;
+			case g:
+				h = (b - r) / d + 2;
+				break;
+			case b:
+				h = (r - g) / d + 4;
+				break;
 		}
 		h /= 6;
 	}
@@ -472,8 +490,7 @@ function rgbToHsv(r, g, b) {
 // Converts an HSV color value to RGB.
 // *Assumes:* h is contained in [0, 1] or [0, 360] and s and v are contained in [0, 1] or [0, 100]
 // *Returns:* { r, g, b } in the set [0, 255]
-	function hsvToRgb(h, s, v) {
-
+function hsvToRgb(h, s, v) {
 	h = bound01(h, 360) * 6;
 	s = bound01(s, 100);
 	v = bound01(v, 100);
@@ -496,12 +513,7 @@ function rgbToHsv(r, g, b) {
 // Assumes r, g, and b are contained in the set [0, 255]
 // Returns a 3 or 6 character hex
 function rgbToHex(r, g, b, allow3Char) {
-
-	var hex = [
-		pad2(mathRound(r).toString(16)),
-		pad2(mathRound(g).toString(16)),
-		pad2(mathRound(b).toString(16))
-	];
+	var hex = [pad2(mathRound(r).toString(16)), pad2(mathRound(g).toString(16)), pad2(mathRound(b).toString(16))];
 
 	// Return a 3 character hex if possible
 	if (allow3Char && hex[0].charAt(0) == hex[0].charAt(1) && hex[1].charAt(0) == hex[1].charAt(1) && hex[2].charAt(0) == hex[2].charAt(1)) {
@@ -516,13 +528,7 @@ function rgbToHex(r, g, b, allow3Char) {
 // Assumes r, g, b are contained in the set [0, 255] and
 // a in [0, 1]. Returns a 4 or 8 character rgba hex
 function rgbaToHex(r, g, b, a, allow4Char) {
-
-	var hex = [
-		pad2(mathRound(r).toString(16)),
-		pad2(mathRound(g).toString(16)),
-		pad2(mathRound(b).toString(16)),
-		pad2(convertDecimalToHex(a))
-	];
+	var hex = [pad2(mathRound(r).toString(16)), pad2(mathRound(g).toString(16)), pad2(mathRound(b).toString(16)), pad2(convertDecimalToHex(a))];
 
 	// Return a 4 character hex if possible
 	if (allow4Char && hex[0].charAt(0) == hex[0].charAt(1) && hex[1].charAt(0) == hex[1].charAt(1) && hex[2].charAt(0) == hex[2].charAt(1) && hex[3].charAt(0) == hex[3].charAt(1)) {
@@ -536,13 +542,7 @@ function rgbaToHex(r, g, b, a, allow4Char) {
 // Converts an RGBA color to an ARGB Hex8 string
 // Rarely used, but required for "toFilter()"
 function rgbaToArgbHex(r, g, b, a) {
-
-	var hex = [
-		pad2(convertDecimalToHex(a)),
-		pad2(mathRound(r).toString(16)),
-		pad2(mathRound(g).toString(16)),
-		pad2(mathRound(b).toString(16))
-	];
+	var hex = [pad2(convertDecimalToHex(a)), pad2(mathRound(r).toString(16)), pad2(mathRound(g).toString(16)), pad2(mathRound(b).toString(16))];
 
 	return hex.join("");
 }
@@ -550,18 +550,19 @@ function rgbaToArgbHex(r, g, b, a) {
 // `equals`
 // Can be called with any tinycolor input
 tinycolor.equals = function (color1, color2) {
-	if (!color1 || !color2) { return false; }
+	if (!color1 || !color2) {
+		return false;
+	}
 	return tinycolor(color1).toRgbString() == tinycolor(color2).toRgbString();
 };
 
-tinycolor.random = function() {
+tinycolor.random = function () {
 	return tinycolor.fromRatio({
 		r: mathRandom(),
 		g: mathRandom(),
-		b: mathRandom()
+		b: mathRandom(),
 	});
 };
-
 
 // Modification Functions
 // ----------------------
@@ -569,7 +570,7 @@ tinycolor.random = function() {
 // <https://github.com/cloudhead/less.js/blob/master/lib/less/functions.js>
 
 function desaturate(color, amount) {
-	amount = (amount === 0) ? 0 : (amount || 10);
+	amount = amount === 0 ? 0 : amount || 10;
 	var hsl = tinycolor(color).toHsl();
 	hsl.s -= amount / 100;
 	hsl.s = clamp01(hsl.s);
@@ -577,7 +578,7 @@ function desaturate(color, amount) {
 }
 
 function saturate(color, amount) {
-	amount = (amount === 0) ? 0 : (amount || 10);
+	amount = amount === 0 ? 0 : amount || 10;
 	var hsl = tinycolor(color).toHsl();
 	hsl.s += amount / 100;
 	hsl.s = clamp01(hsl.s);
@@ -588,8 +589,8 @@ function greyscale(color) {
 	return tinycolor(color).desaturate(100);
 }
 
-function lighten (color, amount) {
-	amount = (amount === 0) ? 0 : (amount || 10);
+function lighten(color, amount) {
+	amount = amount === 0 ? 0 : amount || 10;
 	var hsl = tinycolor(color).toHsl();
 	hsl.l += amount / 100;
 	hsl.l = clamp01(hsl.l);
@@ -597,16 +598,16 @@ function lighten (color, amount) {
 }
 
 function brighten(color, amount) {
-	amount = (amount === 0) ? 0 : (amount || 10);
+	amount = amount === 0 ? 0 : amount || 10;
 	var rgb = tinycolor(color).toRgb();
-	rgb.r = mathMax(0, mathMin(255, rgb.r - mathRound(255 * - (amount / 100))));
-	rgb.g = mathMax(0, mathMin(255, rgb.g - mathRound(255 * - (amount / 100))));
-	rgb.b = mathMax(0, mathMin(255, rgb.b - mathRound(255 * - (amount / 100))));
+	rgb.r = mathMax(0, mathMin(255, rgb.r - mathRound(255 * -(amount / 100))));
+	rgb.g = mathMax(0, mathMin(255, rgb.g - mathRound(255 * -(amount / 100))));
+	rgb.b = mathMax(0, mathMin(255, rgb.b - mathRound(255 * -(amount / 100))));
 	return tinycolor(rgb);
 }
 
-function darken (color, amount) {
-	amount = (amount === 0) ? 0 : (amount || 10);
+function darken(color, amount) {
+	amount = amount === 0 ? 0 : amount || 10;
 	var hsl = tinycolor(color).toHsl();
 	hsl.l -= amount / 100;
 	hsl.l = clamp01(hsl.l);
@@ -636,32 +637,19 @@ function complement(color) {
 function triad(color) {
 	var hsl = tinycolor(color).toHsl();
 	var h = hsl.h;
-	return [
-		tinycolor(color),
-		tinycolor({ h: (h + 120) % 360, s: hsl.s, l: hsl.l }),
-		tinycolor({ h: (h + 240) % 360, s: hsl.s, l: hsl.l })
-	];
+	return [tinycolor(color), tinycolor({ h: (h + 120) % 360, s: hsl.s, l: hsl.l }), tinycolor({ h: (h + 240) % 360, s: hsl.s, l: hsl.l })];
 }
 
 function tetrad(color) {
 	var hsl = tinycolor(color).toHsl();
 	var h = hsl.h;
-	return [
-		tinycolor(color),
-		tinycolor({ h: (h + 90) % 360, s: hsl.s, l: hsl.l }),
-		tinycolor({ h: (h + 180) % 360, s: hsl.s, l: hsl.l }),
-		tinycolor({ h: (h + 270) % 360, s: hsl.s, l: hsl.l })
-	];
+	return [tinycolor(color), tinycolor({ h: (h + 90) % 360, s: hsl.s, l: hsl.l }), tinycolor({ h: (h + 180) % 360, s: hsl.s, l: hsl.l }), tinycolor({ h: (h + 270) % 360, s: hsl.s, l: hsl.l })];
 }
 
 function splitcomplement(color) {
 	var hsl = tinycolor(color).toHsl();
 	var h = hsl.h;
-	return [
-		tinycolor(color),
-		tinycolor({ h: (h + 72) % 360, s: hsl.s, l: hsl.l}),
-		tinycolor({ h: (h + 216) % 360, s: hsl.s, l: hsl.l})
-	];
+	return [tinycolor(color), tinycolor({ h: (h + 72) % 360, s: hsl.s, l: hsl.l }), tinycolor({ h: (h + 216) % 360, s: hsl.s, l: hsl.l })];
 }
 
 function analogous(color, results, slices) {
@@ -672,7 +660,7 @@ function analogous(color, results, slices) {
 	var part = 360 / slices;
 	var ret = [tinycolor(color)];
 
-	for (hsl.h = ((hsl.h - (part * results >> 1)) + 720) % 360; --results; ) {
+	for (hsl.h = (hsl.h - ((part * results) >> 1) + 720) % 360; --results;) {
 		hsl.h = (hsl.h + part) % 360;
 		ret.push(tinycolor(hsl));
 	}
@@ -682,12 +670,14 @@ function analogous(color, results, slices) {
 function monochromatic(color, results) {
 	results = results || 6;
 	var hsv = tinycolor(color).toHsv();
-	var h = hsv.h, s = hsv.s, v = hsv.v;
+	var h = hsv.h,
+		s = hsv.s,
+		v = hsv.v;
 	var ret = [];
 	var modification = 1 / results;
 
 	while (results--) {
-		ret.push(tinycolor({ h: h, s: s, v: v}));
+		ret.push(tinycolor({ h: h, s: s, v: v }));
 		v = (v + modification) % 1;
 	}
 
@@ -697,8 +687,8 @@ function monochromatic(color, results) {
 // Utility Functions
 // ---------------------
 
-tinycolor.mix = function(color1, color2, amount) {
-	amount = (amount === 0) ? 0 : (amount || 50);
+tinycolor.mix = function (color1, color2, amount) {
+	amount = amount === 0 ? 0 : amount || 50;
 
 	var rgb1 = tinycolor(color1).toRgb();
 	var rgb2 = tinycolor(color2).toRgb();
@@ -706,15 +696,14 @@ tinycolor.mix = function(color1, color2, amount) {
 	var p = amount / 100;
 
 	var rgba = {
-		r: ((rgb2.r - rgb1.r) * p) + rgb1.r,
-		g: ((rgb2.g - rgb1.g) * p) + rgb1.g,
-		b: ((rgb2.b - rgb1.b) * p) + rgb1.b,
-		a: ((rgb2.a - rgb1.a) * p) + rgb1.a
+		r: (rgb2.r - rgb1.r) * p + rgb1.r,
+		g: (rgb2.g - rgb1.g) * p + rgb1.g,
+		b: (rgb2.b - rgb1.b) * p + rgb1.b,
+		a: (rgb2.a - rgb1.a) * p + rgb1.a,
 	};
 
 	return tinycolor(rgba);
 };
-
 
 // Readability Functions
 // ---------------------
@@ -722,10 +711,10 @@ tinycolor.mix = function(color1, color2, amount) {
 
 // `contrast`
 // Analyze the 2 colors and returns the color contrast defined by (WCAG Version 2)
-tinycolor.readability = function(color1, color2) {
+tinycolor.readability = function (color1, color2) {
 	var c1 = tinycolor(color1);
 	var c2 = tinycolor(color2);
-	return (Math.max(c1.getLuminance(),c2.getLuminance())+0.05) / (Math.min(c1.getLuminance(),c2.getLuminance())+0.05);
+	return (Math.max(c1.getLuminance(), c2.getLuminance()) + 0.05) / (Math.min(c1.getLuminance(), c2.getLuminance()) + 0.05);
 };
 
 // `isReadable`
@@ -738,7 +727,7 @@ tinycolor.readability = function(color1, color2) {
 // *Example*
 //    tinycolor.isReadable("#000", "#111") => false
 //    tinycolor.isReadable("#000", "#111",{level:"AA",size:"large"}) => false
-tinycolor.isReadable = function(color1, color2, wcag2) {
+tinycolor.isReadable = function (color1, color2, wcag2) {
 	var readability = tinycolor.readability(color1, color2);
 	var wcag2Parms, out;
 
@@ -758,7 +747,6 @@ tinycolor.isReadable = function(color1, color2, wcag2) {
 			break;
 	}
 	return out;
-
 };
 
 // `mostReadable`
@@ -770,17 +758,17 @@ tinycolor.isReadable = function(color1, color2, wcag2) {
 //    tinycolor.mostReadable(tinycolor.mostReadable("#123", ["#124", "#125"],{includeFallbackColors:true}).toHexString();  // "#ffffff"
 //    tinycolor.mostReadable("#a8015a", ["#faf3f3"],{includeFallbackColors:true,level:"AAA",size:"large"}).toHexString(); // "#faf3f3"
 //    tinycolor.mostReadable("#a8015a", ["#faf3f3"],{includeFallbackColors:true,level:"AAA",size:"small"}).toHexString(); // "#ffffff"
-tinycolor.mostReadable = function(baseColor, colorList, args) {
+tinycolor.mostReadable = function (baseColor, colorList, args) {
 	var bestColor = null;
 	var bestScore = 0;
 	var readability;
-	var includeFallbackColors, level, size ;
+	var includeFallbackColors, level, size;
 	args = args || {};
-	includeFallbackColors = args.includeFallbackColors ;
+	includeFallbackColors = args.includeFallbackColors;
 	level = args.level;
 	size = args.size;
 
-	for (var i= 0; i < colorList.length ; i++) {
+	for (var i = 0; i < colorList.length; i++) {
 		readability = tinycolor.readability(baseColor, colorList[i]);
 		if (readability > bestScore) {
 			bestScore = readability;
@@ -788,20 +776,18 @@ tinycolor.mostReadable = function(baseColor, colorList, args) {
 		}
 	}
 
-	if (tinycolor.isReadable(baseColor, bestColor, {"level":level,"size":size}) || !includeFallbackColors) {
+	if (tinycolor.isReadable(baseColor, bestColor, { level: level, size: size }) || !includeFallbackColors) {
 		return bestColor;
-	}
-	else {
-		args.includeFallbackColors=false;
-		return tinycolor.mostReadable(baseColor,["#fff", "#000"],args);
+	} else {
+		args.includeFallbackColors = false;
+		return tinycolor.mostReadable(baseColor, ["#fff", "#000"], args);
 	}
 };
-
 
 // Big List of Colors
 // ------------------
 // <http://www.w3.org/TR/css3-color/#svg-color>
-var names = tinycolor.names = {
+var names = (tinycolor.names = {
 	aliceblue: "f0f8ff",
 	antiquewhite: "faebd7",
 	aqua: "0ff",
@@ -950,19 +936,18 @@ var names = tinycolor.names = {
 	white: "fff",
 	whitesmoke: "f5f5f5",
 	yellow: "ff0",
-	yellowgreen: "9acd32"
-};
+	yellowgreen: "9acd32",
+});
 
 // Make it easy to access colors via `hexNames[hex]`
-var hexNames = tinycolor.hexNames = flip(names);
-
+var hexNames = (tinycolor.hexNames = flip(names));
 
 // Utilities
 // ---------
 
 // `{ 'name1': 'val1' }` becomes `{ 'val1': 'name1' }`
 function flip(o) {
-	var flipped = { };
+	var flipped = {};
 	for (var i in o) {
 		if (o.hasOwnProperty(i)) {
 			flipped[o[i]] = i;
@@ -984,7 +969,9 @@ function boundAlpha(a) {
 
 // Take input from [0, n] and return it as [0, 1]
 function bound01(n, max) {
-	if (isOnePointZero(n)) { n = "100%"; }
+	if (isOnePointZero(n)) {
+		n = "100%";
+	}
 
 	var processPercent = isPercentage(n);
 	n = mathMin(max, mathMax(0, parseFloat(n)));
@@ -995,7 +982,7 @@ function bound01(n, max) {
 	}
 
 	// Handle floating point rounding errors
-	if ((Math.abs(n - max) < 0.000001)) {
+	if (Math.abs(n - max) < 0.000001) {
 		return 1;
 	}
 
@@ -1016,23 +1003,23 @@ function parseIntFromHex(val) {
 // Need to handle 1.0 as 100%, since once it is a number, there is no difference between it and 1
 // <http://stackoverflow.com/questions/7422072/javascript-how-to-detect-number-as-a-decimal-including-1-0>
 function isOnePointZero(n) {
-	return typeof n == "string" && n.indexOf('.') != -1 && parseFloat(n) === 1;
+	return typeof n == "string" && n.indexOf(".") != -1 && parseFloat(n) === 1;
 }
 
 // Check to see if string passed in is a percentage
 function isPercentage(n) {
-	return typeof n === "string" && n.indexOf('%') != -1;
+	return typeof n === "string" && n.indexOf("%") != -1;
 }
 
 // Force a hex value to have 2 characters
 function pad2(c) {
-	return c.length == 1 ? '0' + c : '' + c;
+	return c.length == 1 ? "0" + c : "" + c;
 }
 
 // Replace a decimal with it's percentage value
 function convertToPercentage(n) {
 	if (n <= 1) {
-		n = (n * 100) + "%";
+		n = n * 100 + "%";
 	}
 
 	return n;
@@ -1044,11 +1031,10 @@ function convertDecimalToHex(d) {
 }
 // Converts a hex value to a decimal
 function convertHexToDecimal(h) {
-	return (parseIntFromHex(h) / 255);
+	return parseIntFromHex(h) / 255;
 }
 
-var matchers = (function() {
-
+var matchers = (function () {
 	// <http://www.w3.org/TR/css3-values/#integers>
 	var CSS_INTEGER = "[-\\+]?\\d+%?";
 
@@ -1075,7 +1061,7 @@ var matchers = (function() {
 		hex3: /^#?([0-9a-fA-F]{1})([0-9a-fA-F]{1})([0-9a-fA-F]{1})$/,
 		hex6: /^#?([0-9a-fA-F]{2})([0-9a-fA-F]{2})([0-9a-fA-F]{2})$/,
 		hex4: /^#?([0-9a-fA-F]{1})([0-9a-fA-F]{1})([0-9a-fA-F]{1})([0-9a-fA-F]{1})$/,
-		hex8: /^#?([0-9a-fA-F]{2})([0-9a-fA-F]{2})([0-9a-fA-F]{2})([0-9a-fA-F]{2})$/
+		hex8: /^#?([0-9a-fA-F]{2})([0-9a-fA-F]{2})([0-9a-fA-F]{2})([0-9a-fA-F]{2})$/,
 	};
 })();
 
@@ -1090,14 +1076,12 @@ function isValidCSSUnit(color) {
 // Permissive string parsing.  Take in a number of formats, and output an object
 // based on detected format.  Returns `{ r, g, b }` or `{ h, s, l }` or `{ h, s, v}`
 function stringInputToObject(color) {
-
-	color = color.replace(trimLeft,'').replace(trimRight, '').toLowerCase();
+	color = color.replace(trimLeft, "").replace(trimRight, "").toLowerCase();
 	var named = false;
 	if (names[color]) {
 		color = names[color];
 		named = true;
-	}
-	else if (color == 'transparent') {
+	} else if (color == "transparent") {
 		return { r: 0, g: 0, b: 0, a: 0, format: "name" };
 	}
 
@@ -1130,7 +1114,7 @@ function stringInputToObject(color) {
 			g: parseIntFromHex(match[2]),
 			b: parseIntFromHex(match[3]),
 			a: convertHexToDecimal(match[4]),
-			format: named ? "name" : "hex8"
+			format: named ? "name" : "hex8",
 		};
 	}
 	if ((match = matchers.hex6.exec(color))) {
@@ -1138,24 +1122,24 @@ function stringInputToObject(color) {
 			r: parseIntFromHex(match[1]),
 			g: parseIntFromHex(match[2]),
 			b: parseIntFromHex(match[3]),
-			format: named ? "name" : "hex"
+			format: named ? "name" : "hex",
 		};
 	}
 	if ((match = matchers.hex4.exec(color))) {
 		return {
-			r: parseIntFromHex(match[1] + '' + match[1]),
-			g: parseIntFromHex(match[2] + '' + match[2]),
-			b: parseIntFromHex(match[3] + '' + match[3]),
-			a: convertHexToDecimal(match[4] + '' + match[4]),
-			format: named ? "name" : "hex8"
+			r: parseIntFromHex(match[1] + "" + match[1]),
+			g: parseIntFromHex(match[2] + "" + match[2]),
+			b: parseIntFromHex(match[3] + "" + match[3]),
+			a: convertHexToDecimal(match[4] + "" + match[4]),
+			format: named ? "name" : "hex8",
 		};
 	}
 	if ((match = matchers.hex3.exec(color))) {
 		return {
-			r: parseIntFromHex(match[1] + '' + match[1]),
-			g: parseIntFromHex(match[2] + '' + match[2]),
-			b: parseIntFromHex(match[3] + '' + match[3]),
-			format: named ? "name" : "hex"
+			r: parseIntFromHex(match[1] + "" + match[1]),
+			g: parseIntFromHex(match[2] + "" + match[2]),
+			b: parseIntFromHex(match[3] + "" + match[3]),
+			format: named ? "name" : "hex",
 		};
 	}
 
@@ -1166,7 +1150,7 @@ function validateWCAG2Parms(parms) {
 	// return valid WCAG2 parms for isReadable.
 	// If input parms are invalid, return {"level":"AA", "size":"small"}
 	var level, size;
-	parms = parms || {"level":"AA", "size":"small"};
+	parms = parms || { level: "AA", size: "small" };
 	level = (parms.level || "AA").toUpperCase();
 	size = (parms.size || "small").toLowerCase();
 	if (level !== "AA" && level !== "AAA") {
@@ -1175,7 +1159,7 @@ function validateWCAG2Parms(parms) {
 	if (size !== "small" && size !== "large") {
 		size = "small";
 	}
-	return {"level":level, "size":size};
+	return { level: level, size: size };
 }
 
 export default tinycolor;

@@ -1,30 +1,29 @@
 ---
 title: SCP Series V Volume 2
-author: 'SCP Foundation'
+author: "SCP Foundation"
 maxChapters: 850
 cover:
-  title: 'SCP Series V'
-  author: 'Volume 2'
-  theme: https://scp-wiki.wikidot.com/scp4000contesthub
-  themeImage: none
-  backgroundImage: https://scp-wiki.wdfiles.com/local--files/scp4000contesthub/Zhange4000labelled.jpg
-  overrideCSS: '#title { color: #bbbbbb; } #author { color: #ad6640; }'
+    title: "SCP Series V"
+    author: "Volume 2"
+    theme: https://scp-wiki.wikidot.com/scp4000contesthub
+    themeImage: none
+    backgroundImage: https://scp-wiki.wdfiles.com/local--files/scp4000contesthub/Zhange4000labelled.jpg
+    overrideCSS: "#title { color: #bbbbbb; } #author { color: #ad6640; }"
 output:
-  images:
-    width: 320
-    height: 320
-    quality: 15
-    jpegIfSizeLargerThan: 51200
+    images:
+        width: 320
+        height: 320
+        quality: 15
+        jpegIfSizeLargerThan: 51200
 preface: |
-  > Our wiki's been around 10 long years. But the Foundation, the GOIs, anomalies, and the world have been around a hell of a lot longer than that. How did things look 20 years ago? 200? 2,000? 20,000? We look forward to you guys telling us.
+    > Our wiki's been around 10 long years. But the Foundation, the GOIs, anomalies, and the world have been around a hell of a lot longer than that. How did things look 20 years ago? 200? 2,000? 20,000? We look forward to you guys telling us.
 
-  - *from [SCP-4000 Contest Hub](https://scp-wiki.wikidot.com/scp4000contesthub)*
+    - *from [SCP-4000 Contest Hub](https://scp-wiki.wikidot.com/scp4000contesthub)*
 
-  Cover Art by <a href="http://scp-wiki.wikidot.com/zhange-artwork" rel="nofollow">Zhange</a>
+    Cover Art by <a href="http://scp-wiki.wikidot.com/zhange-artwork" rel="nofollow">Zhange</a>
 ---
 
 ## 4500 to 4599
-
 
 <ul>
 <li><a href="/scp-4500">SCP-4500</a> - Socratic Containment Procedures</li>
@@ -130,7 +129,6 @@ preface: |
 </ul>
 
 ## 4500 to 4599 Tales
-
 
 <ul>
 <li><a href="/scp-4500">SCP-4500</a> - Socratic Containment Procedures
@@ -256,9 +254,7 @@ preface: |
 <li><a href="/keeping-it-chill">Keeping it Chill With Your Homies Down at The SCP Foundation</a></li>
 </ul>
 
-
 ## 4600 to 4699
-
 
 <ul>
 <li><a href="/scp-4600">SCP-4600</a> - Debt</li>
@@ -365,7 +361,6 @@ preface: |
 
 ## 4600 to 4699 Tales
 
-
 <ul>
 <li><a href="/scp-4601">SCP-4601</a> - Revenge of the <span style="color: red">REDD MENACE!</span>
 <ul>
@@ -443,9 +438,7 @@ preface: |
 <li><a href="/scp-0166">SCP-166</a> - I Was a Teenage Succubus</li>
 </ul>
 
-
 ## 4700 to 4799
-
 
 <ul>
 <li><a href="/scp-4700">SCP-4700</a> - Orkney Rising</li>
@@ -551,7 +544,6 @@ preface: |
 </ul>
 
 ## 4700 to 4799 Tales
-
 
 <ul>
 <li><a href="/scp-4700">SCP-4700</a> - Orkney Rising
@@ -706,9 +698,7 @@ preface: |
 <li><a href="/spock-the-rock-doc-ock-and-hulk-hogan">The Ultimate Showdown of Ultimate DEETstiny</a></li>
 </ul>
 
-
 ## 4800 to 4899
-
 
 <ul>
 <li><a href="/scp-4800">SCP-4800</a> - Midnight</li>
@@ -815,7 +805,6 @@ preface: |
 
 ## 4800 to 4899 Tales
 
-
 <ul>
 <li><a href="/scp-4800">SCP-4800</a> - Midnight
 <ul>
@@ -878,9 +867,7 @@ preface: |
 <li><a href="/ad-astra-per-aspera-hub">Ad Astra Per Aspera Hub</a> (Series Hub)</li>
 </ul>
 
-
 ## 4900 to 4999
-
 
 <ul>
 <li><a href="/scp-4900">SCP-4900</a> - A Critique of Man</li>
@@ -986,7 +973,6 @@ preface: |
 </ul>
 
 ## 4900 to 4999 Tales
-
 
 <ul>
 <li><a href="/scp-4910">SCP-4910</a> - "The Grinner"
@@ -1094,4 +1080,3 @@ preface: |
 <li><a href="/no-one-dies-alone">No One Dies Alone</a></li>
 <li><a href="http://scp-int.wikidot.com/ende-des-einsamen-wanderers">End of the Lonely Wanderer</a></li>
 </ul>
-

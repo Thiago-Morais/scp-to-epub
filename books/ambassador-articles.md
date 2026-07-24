@@ -1,6 +1,7 @@
 ---
 title: Ambassador Articles
 ---
+
 Get to know the Foundation with these lists for new or returning users! Interested parties should also check out the SCPDeclassified Hub, which has in-depth essays on individual SCPs and different facets of SCPverse lore. Readers may also be interested in Heritage Collection, a small list of early, well-known SCPs.
 
 ## _Mario's SCP Starter Pack_
@@ -8,7 +9,6 @@ Get to know the Foundation with these lists for new or returning users! Interest
 The SCPs I'm gonna link require minimal to no earlier knowledge and are pretty well written, so I think they'll be good for new users.
 
 (Some people forget to do this, but remember to read the various Incident Logs and other Addenda in the article, that's where the "meat" of the article is).
-
 
 [SCP-093](/scp-093) Red Sea Object by far2, rewritten by NekoChris
 
@@ -64,7 +64,7 @@ Drawn from this discussion page. A wide-swath of content from all corners of the
 
 > yeah so it's not a true tale. Who cares. In my opinion, it's the best proposal on the site and one of the best series I've read here, ever. There is so much fridge horror here the TV Tropes page should just link to it.
 
-* * *
+---
 
 <a href="http://www.wikidot.com/user:info/shaggydredlocks)" rel="nofollow">Shaggydredlocks</a>
 
@@ -76,17 +76,17 @@ Drawn from this discussion page. A wide-swath of content from all corners of the
 
 It's the introduction to what is one of the best series this site has. An incredible high-concept with mind-boggling twists and turns; a thrilling series I'd be happy to have representing the kind of place the SCP wiki is.
 
-* * *
+---
 
 <a href="http://www.wikidot.com/user:info/weryllium)" rel="nofollow">Weryllium</a>
 
 [SCP-2380](/scp-2380) "The Left Kidney of Junior Researcher Østergaard" by BIDZ180
 
 > I highly recommend this article to any aspiring author or curious reader. There's several things it has going for it. It's a very unique and creative concept, first of all. It's a kidney, rather than the common eyeballs, fingers, hearts, etc. we see here and elsewhere. It uses the often-maligned compulsion effect and gets away with it due to the fun imagery it creates, showing that even the most commonly-spouted slogans can be overruled with enough skill.
-> 
+>
 > It's a short article, which is always nice, and tells a lot in that small space while leaving a lot to the imagination (But not too much). It has no convoluted backstory, GOI/canon linkage, or superfluous interview logs, because it doesn't need any of those to hold its concept up for it. In my opinion, it's a shining example of what an SCP is at its most fundamental. An entertainingly weird thing, what it does, and how the Foundation deals with it.
 
-* * *
+---
 
 <a href="http://www.wikidot.com/user:info/psul)" rel="nofollow">psul</a>
 
@@ -98,7 +98,7 @@ It's the introduction to what is one of the best series this site has. An incred
 
 > For me, this was a no-brainer. It perfectly sets out the Foundation world without the need for any background knowledge, providing an understanding of the shared universe, rather than assuming it (as most tales do). Even SCP-017 is neatly explained in-text. It highlights the human element, setting up characters the reader can invest in. And it creates a marvelous atmosphere of high tension which should leave the reader wanting more. It's really great - you should read it!
 
-* * *
+---
 
 <a href="http://www.wikidot.com/user:info/mlister)" rel="nofollow">mlister</a>
 
@@ -114,7 +114,7 @@ It's the introduction to what is one of the best series this site has. An incred
 
 > The Serpent's Hand, being one of the more recognizable GoI's, makes for a perfect introduction to the GoI Format concept. That aside, the article does a good mix of worldbuilding while telling a story, and it ultimately shows another creative way to break the format.
 
-* * *
+---
 
 <a href="http://www.wikidot.com/user:info/scorpion451)" rel="nofollow">Scorpion451</a>
 
@@ -130,7 +130,7 @@ It's the introduction to what is one of the best series this site has. An incred
 
 > A great little article that perfectly sums up the UIU: an organization of competent agents doing their best to uphold the law on both sides of the masquerade… armed with a shoestring budget and an unflappably deadpan approach to the insanity of the SCPverse.
 
-* * *
+---
 
 <a href="http://www.wikidot.com/user:info/leveritas)" rel="nofollow">Leveritas</a>
 
@@ -142,7 +142,7 @@ It's the introduction to what is one of the best series this site has. An incred
 
 > Because of the interesting perspective from different GOI's and simply because of the sheer writing quality.
 
-* * *
+---
 
 <a href="http://www.wikidot.com/user:info/modern-erasmus)" rel="nofollow">Modern_Erasmus</a>
 
@@ -158,7 +158,7 @@ It's the introduction to what is one of the best series this site has. An incred
 
 > Fantastic article that combines a varied and entertaining plot, great worldbuilding, and a very interesting and threatening concept. Very underrated
 
-* * *
+---
 
 <a href="http://www.wikidot.com/user:info/natvoltaic)" rel="nofollow">NatVoltaic</a>
 
@@ -166,7 +166,7 @@ It's the introduction to what is one of the best series this site has. An incred
 
 > This SCP is the longest on the site, and is a great example of how to write a good story. This references many other SCPs so it wouldn't be the best first SCP to read. However, I would put it on the list of stuff for new members to read. It does a good job at establishing atmosphere, has fun action, and comes with many memorable moments. I would go into more detail about what this does right, but I'd rather not spoil it. You can take away a lot from what this does right in telling an effective narrative without becoming stale, and reading this would help with that.
 
-* * *
+---
 
 <a href="http://www.wikidot.com/user:info/the-great-hippo)" rel="nofollow">The Great Hippo</a>
 
@@ -178,7 +178,7 @@ It's the introduction to what is one of the best series this site has. An incred
 
 > I mean, c'mon. It actually manages to make SCP-106 legit scary. Seriously though, the reason I bring this up as a tale to show new readers is because it does what some of the best tales always do — takes an old idea, dusts it off, and injects some new life into it. Obviously, not all tales should seek to do this — you can only re-imagine an SCP so many times before it starts to get tedious. But you should show readers at least one tale that re-imagines an SCP… and if you're gonna show 'em one, this is a pretty great one to go with. Plus, it introduces them to SCP-106 and SCP-3001 — two for one shot!.
 
-* * *
+---
 
 <a href="http://www.wikidot.com/user:info/wrongjohnsilver)" rel="nofollow">WrongJohnSilver</a>
 
@@ -190,7 +190,7 @@ It's the introduction to what is one of the best series this site has. An incred
 
 > What I like about this is that it takes advantage of the online format to tell its story, while at the same time remains literary in nature. It relies on words to tell its story and the formatting elements are simply there for immersion and context. The reader is introduced to the concept of many different ways of viewing the world beyond one's personal experience, leaving the reader more mindful of, well, just about everything.
 
-* * *
+---
 
 <a href="http://www.wikidot.com/user:info/petrograd)" rel="nofollow">Petrograd</a>
 
@@ -202,7 +202,7 @@ It's the introduction to what is one of the best series this site has. An incred
 
 I'm recommending this one for two reasons. First, I think it was one of the first articles that really showed me that there were different perspectives on what the Foundation could be, and it was up to me to pick exactly what I wanted to believe. Secondly, it's just so goddamn fun.
 
-* * *
+---
 
 <a href="http://www.wikidot.com/user:info/roget)" rel="nofollow">Roget</a>
 
@@ -218,23 +218,23 @@ I'm recommending this one for two reasons. First, I think it was one of the firs
 
 > This is one of the more unique and original goi format articles through its attempt to strike out new characterization for the Factory. It's a little controversial but anything that broadens an old group's horizons is a great thing.
 
-* * *
+---
 
 <a href="http://www.wikidot.com/user:info/communism-will-win)" rel="nofollow">Communism will win</a>
 
 [SCP-1981](/scp-1981) "RONALD REAGAN CUT UP WHILE TALKING" by Digiwizzard
 
 > One of the most popular articles on the site for a reason — it's fucking spooky, it has good pictures, and the writing is entertaining. Plenty of articles are like that, but this makes a good introductory article for a few reasons. Mechanically, it's simple: it's a tape with content that varies between playbacks, but is generally similar, and then something weird happens to cap it off. This overarching structure is very common on the site, and 1981 exemplifies it without being terribly long. The writing style and clinical tone is very typical for modern SCPs, and apart from leading off with its recovery story, doesn't really do anything atypical.
-> 
+>
 > The article itself doesn't divulge much about the Foundation beyond that which is inherent to the format. There are Sites where the Foundation keeps things, information is hidden behind censor bars or REDACTED, they administer 'amnesiacs', there are Level 3 psychiatric evaluations and Level 4 supervisors and O5 clearance and blah blah blah. None of that should be terribly difficult to swallow, especially because it all could have come from the Men In Black movies, but it does establish what sort of organization the Foundation is and how they operate.
 
 [Log of Anomalous Items](/log-of-anomalous-items) (collaboration - various users)
 
 > SCP-1981 covered 'scary' and 'mysterious', and once a new user has familiarized themselves with the basic premise of the Foundation, the Log will cover 'weird' and 'mundane' (w/r/t the Foundationverse and the Foundation, respectively), along with a dose of humor. and a little bit of everything else, too. The better parts will demonstrate that brevity is the soul of wit, and that a shitload of brevity is the soul of an addictive read (and also like, Experiment Logs and whatnot, whose pacing the Log represents really well).
-> 
+>
 > If their foray into SCPs hasn't conveyed the idea yet, the Log will really nail down the Foundation's nature as pack rats, bureaucrats, and pragmatists with a global reach and great intel.
 
-* * *
+---
 
 <a href="http://www.wikidot.com/user:info/trennerdios)" rel="nofollow">trennerdios</a>
 
@@ -250,7 +250,7 @@ I'm recommending this one for two reasons. First, I think it was one of the firs
 
 A list of SCPs hand-picked by their authors as being among their best work. Each author is alotted one lifetime selection to represent their body of work, so be prepared: This is our A game.
 
-* * *
+---
 
 #1: <a href="http://www.wikidot.com/user:info/djkaktus)" rel="nofollow">SCP-001: The Way It Ends](/djkaktus-s-proposal-iii) by [djkaktus</a>
 

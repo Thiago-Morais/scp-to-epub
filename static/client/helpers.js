@@ -1,12 +1,12 @@
 export function $(el, sel) {
-	if (typeof el === 'string') {
+	if (typeof el === "string") {
 		[el, sel] = [document.body, el];
 	}
 	!el && (el = document.body);
 	return el.querySelector(sel);
 }
 export function $$(el, sel) {
-	if (typeof el === 'string') {
+	if (typeof el === "string") {
 		[el, sel] = [document.body, el];
 	}
 	!el && (el = document.body);
@@ -19,7 +19,7 @@ export function switchTag(el, newTag, copyAttrs = true) {
 	const newEl = document.createElement(newTag);
 	newEl.innerHTML = el.innerHTML;
 	if (copyAttrs) {
-		[...el.attributes].forEach(attr => {
+		[...el.attributes].forEach((attr) => {
 			newEl.setAttributeNode(attr.cloneNode());
 		});
 	}
@@ -28,12 +28,12 @@ export function switchTag(el, newTag, copyAttrs = true) {
 }
 export function remove(el, scope = document.body) {
 	try {
-		if (typeof el === 'string') {
+		if (typeof el === "string") {
 			el = helpers.$$(scope, el);
 		}
 
-		if (Array.isArray(el) || (el instanceof NodeList) || el.forEach) {
-			el.forEach(el => el.remove());
+		if (Array.isArray(el) || el instanceof NodeList || el.forEach) {
+			el.forEach((el) => el.remove());
 		} else if (el) {
 			el.remove();
 		}
@@ -44,12 +44,16 @@ export function remove(el, scope = document.body) {
 }
 
 export function escape(unsafe) {
-	return unsafe.replace(/[&<"']/g, function(x) {
+	return unsafe.replace(/[&<"']/g, function (x) {
 		switch (x) {
-		case '&': return '&amp;';
-		case '<': return '&lt;';
-		case '"': return '&quot;';
-		default: return '&#039;';
+			case "&":
+				return "&amp;";
+			case "<":
+				return "&lt;";
+			case '"':
+				return "&quot;";
+			default:
+				return "&#039;";
 		}
 	});
 }
@@ -62,7 +66,7 @@ export function append(target, children) {
 			const n = children.length;
 			while (children.length > 0 && i++ <= n) {
 				const c = children.shift();
-				target.insertAdjacentElement('beforeend', c);
+				target.insertAdjacentElement("beforeend", c);
 			}
 		},
 		(target, children) => {
@@ -76,10 +80,10 @@ export function append(target, children) {
 			}
 		},
 		(target, children) => {
-			const html = children.map(el => el.outerHTML || el.textContent).join('\n');
-			target.insertAdjacentHTML('beforeend', html);
-			children.forEach(el => el.parentNode && el.remove());
-		}
+			const html = children.map((el) => el.outerHTML || el.textContent).join("\n");
+			target.insertAdjacentHTML("beforeend", html);
+			children.forEach((el) => el.parentNode && el.remove());
+		},
 	];
 	if (children instanceof NodeList) {
 		children = [...children];
@@ -91,27 +95,26 @@ export function append(target, children) {
 	const preTargetLength = target.children.length;
 	for (let method of methods) {
 		try {
-			console.debug('attempting', method);
+			console.debug("attempting", method);
 			method(target, children);
 			if (preTargetLength + n !== target.children.length) {
-				console.warn('Length mismatch in appending', target, children, preTargetLength, n);
+				console.warn("Length mismatch in appending", target, children, preTargetLength, n);
 			}
 			return target;
 		} catch (err) {
-			console.debug('Unable to append, trying alternate method', err);
+			console.debug("Unable to append, trying alternate method", err);
 			// something on page blocked it
 		}
 	}
 	return target;
 }
 
-
 const helpers = {
 	$,
 	$$,
 	rand,
 	switchTag,
-	remove
+	remove,
 };
 
 export default helpers;

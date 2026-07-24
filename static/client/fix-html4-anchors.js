@@ -1,6 +1,6 @@
 export default async function () {
-	document.querySelectorAll('a[name]:not([href])').forEach(el => {
-		const id = el.getAttribute('name');
+	document.querySelectorAll("a[name]:not([href])").forEach((el) => {
+		const id = el.getAttribute("name");
 		// already exists anchor
 		if (document.getElementById(id)) {
 			return;
@@ -16,20 +16,16 @@ export default async function () {
 		}
 
 		if (el.innerHTML) {
-			targetNode = document.createElement('div');
+			targetNode = document.createElement("div");
 			targetNode.innerHTML = el.innerHTML;
 		} else {
-			targetNode = document.createElement('span');
+			targetNode = document.createElement("span");
 		}
 		targetNode.id = id;
-		targetNode.className = 'anchor';
+		targetNode.className = "anchor";
 
 		// p doesn't want hr as child, and sometimes wikidot will create a <p><a /></p> situation. so just replace the <p> instead of child </a>
-		if (
-			el.parentElement &&
-			el.parentElement.matches('p') &&
-			el.parentElement.children.length === 1
-		) {
+		if (el.parentElement && el.parentElement.matches("p") && el.parentElement.children.length === 1) {
 			el = el.parentElement;
 		}
 		el.replaceWith(targetNode);

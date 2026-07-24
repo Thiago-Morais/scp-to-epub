@@ -1,27 +1,29 @@
 ---
 title: SCP-001
-author: 'SCP Foundation'
+author: "SCP Foundation"
 maxChapters: 350
 cover:
-  title: SCP Foundation
-  author: SCP-001
-  width: 960
-  height: 1280
-  theme: /theme:turbo-vision-dark
-  #themeImage: auto
-  #backgroundImage:
+    title: SCP Foundation
+    author: SCP-001
+    width: 960
+    height: 1280
+    theme: /theme:turbo-vision-dark
+    #themeImage: auto
+    #backgroundImage:
 output:
-  images:
-    width: 320
-    height: 320
-    quality: 15
-    jpegIfSizeLargerThan: 51200
+    images:
+        width: 320
+        height: 320
+        quality: 15
+        jpegIfSizeLargerThan: 51200
 ---
 
 ## SCP-001
 
 ### THE FOLLOWING FILES HAVE BEEN CLASSIFIED
+
 # TOP SECRET
+
 ### BY ORDER OF THE ADMINISTRATOR
 
 **GENERAL NOTICE 001-Alpha:** In order to prevent knowledge of SCP-001 from being leaked, several/no false SCP-001 files have been created alongside the true file/files. All files concerning the nature of SCP-001, including the decoy/decoys, are protected by a memetic kill agent designed to immediately cause cardiac arrest in any nonauthorized personnel attempting to access the file. Revealing the true nature/natures of SCP-001 to the general public is cause for execution, except as required under ████-███-██████.
@@ -61,7 +63,6 @@ ANY NON-AUTHORIZED PERSONNEL ACCESSING THIS FILE WILL BE IMMEDIATELY TERMINATED 
   <li><a href="/scp-001-o5">CODE NAME: Bright</a> - The Factory</li>
   <li><a href="/dr-manns-proposal">CODE NAME: Dr. Mann</a> - The Spiral Path</li></ul>
 
-
 ## Series Ⅱ
 
 <ul>
@@ -69,7 +70,6 @@ ANY NON-AUTHORIZED PERSONNEL ACCESSING THIS FILE WILL BE IMMEDIATELY TERMINATED 
   <li><a href="/sandrewswann-s-proposal">CODE NAME: S. Andrew Swann</a> - The Database</li>
   <li><a href="/scantron-s-proposal">CODE NAME: Scantron</a> - The Foundation</li>
   <li><a href="/djoric-dmatix-proposal">CODE NAME: Djoric/Dmatix</a> - Thirty-Six</li></ul>
-
 
 ## Series Ⅲ
 
@@ -79,14 +79,12 @@ ANY NON-AUTHORIZED PERSONNEL ACCESSING THIS FILE WILL BE IMMEDIATELY TERMINATED 
   <li><a href="/kalinins-proposal">CODE NAME: Kalinin</a> - Past and Future</li>
   <li><a href="/wrong-proposal">CODE NAME: Wrong</a> - The Consensus</li></ul>
 
-
 ## Series Ⅳ
 
 <ul>
   <li><a href="/shaggydredlocks-proposal">CODE NAME: S. D. Locke</a> - When Day Breaks</li>
   <li><a href="/spikebrennan-s-proposal">CODE NAME: Spike Brennan</a> - God's Blind Spot</li>
   <li><a href="/wjs-proposal">CODE NAME: WJS</a> - Normalcy</li></ul>
-
 
 ## Series Ⅴ
 
@@ -106,7 +104,6 @@ ANY NON-AUTHORIZED PERSONNEL ACCESSING THIS FILE WILL BE IMMEDIATELY TERMINATED 
   <li><a href="/jack-ike-s-proposal-i">CODE NAME: Meta Ike</a> - The Solution</li>
   <li><a href="/jack-ike-s-proposal-ii">CODE NAME: Noir Box</a> - Tindalos Trinity</li></ul>
 
-
 ## Series Ⅵ
 
 <ul>
@@ -118,14 +115,12 @@ ANY NON-AUTHORIZED PERSONNEL ACCESSING THIS FILE WILL BE IMMEDIATELY TERMINATED 
   <li><a href="/manymeats-proposal">CODE NAME: Dr. Eates</a> - A Test of Character</li>
   <li><a style="display: inline-block;width: 194px;height: 16px;font-size: 0;background: url(https://scp-wiki.wdfiles.com/local--files/scp-001/sdl-ihp-001.gif) no-repeat;vertical-align: text-bottom;background-size: 192px;" href="/keter-duty">CODE NAME: I. H. Pickman/S. D. Locke</a> - Keter Duty</li></ul>
 
-
 ## Series Ⅶ
 
 <ul>
   <li><a href="/pickman-blank-proposal">CODE NAME: Pickman/Blank</a> - The Frontispiece</li>
   <li><a href="/rounderhouse-gold-proposal">CODE NAME: ROUNDERHOUSE's Gold Proposal</a> - AMONI-RAM</li>
   <li><a href="/ralliston-s-proposal">CODE NAME: Ralliston</a> - The Queen's Gambit</li></ul>
-
 
 ## Series Ⅷ
 
@@ -139,7 +134,6 @@ ANY NON-AUTHORIZED PERSONNEL ACCESSING THIS FILE WILL BE IMMEDIATELY TERMINATED 
   <li><a href="/nico-proposal">CODE NAME: Nico's Proposal</a> - The Throne of God</li>
   <li><a href="/dr-cimmerian-s-proposal">CODE NAME: Dr Cimmerian's Proposal</a> - Ethical considerations with regards to the former inhabitants of 81 Galatine Two and Secace Epsilon Seven, colloquially known as the Sword Stars.</li></ul>
 
-
 ## Series Ⅸ
 
 <ul>
@@ -148,7 +142,6 @@ ANY NON-AUTHORIZED PERSONNEL ACCESSING THIS FILE WILL BE IMMEDIATELY TERMINATED 
   <li><a href="/nicos-proposal-ii">CODE NAME: Nico's Proposal II</a> - Exit Stage Left</li>
   <li><a href="/dr-frueh-s-proposal">CODE NAME: DarkStuff's Proposal</a> - Atychiphobia (Family Life)</li></ul>
 
-  
 ## 001 Proposal Tales
 
 #### <a href="/scp-001">SCP-001</a>
@@ -163,7 +156,6 @@ ANY NON-AUTHORIZED PERSONNEL ACCESSING THIS FILE WILL BE IMMEDIATELY TERMINATED 
 </li>
 </ul>
 
-
 #### <a href="/jonathan-ball-s-proposal">CODE NAME: Jonathan Ball</a>
 
 <ul>
@@ -173,7 +165,6 @@ ANY NON-AUTHORIZED PERSONNEL ACCESSING THIS FILE WILL BE IMMEDIATELY TERMINATED 
 <li><a href="/damnatio-memoriae">Damnatio Memoriae</a></li>
 </ul>
 
-
 #### <a href="/dr-gears-s-proposal">CODE NAME: Dr. Gears</a>
 
 <ul>
@@ -181,7 +172,6 @@ ANY NON-AUTHORIZED PERSONNEL ACCESSING THIS FILE WILL BE IMMEDIATELY TERMINATED 
 <li><a href="/scp-001-d">SCP-001-D</a></li>
 <li><a href="/clef-excerpts">Excerpts From "How To Survive When Reality Doesn't", by Alto Clef</a></li>
 </ul>
-
 
 #### <a href="/dr-clef-s-proposal">CODE NAME: Dr. Clef</a>
 
@@ -201,7 +191,6 @@ ANY NON-AUTHORIZED PERSONNEL ACCESSING THIS FILE WILL BE IMMEDIATELY TERMINATED 
 <li><a href="/to-end-all-endings">To End All Endings</a></li>
 </ul>
 
-
 #### <a href="/qntm-s-proposal">CODE NAME: qntm</a>
 
 <ul>
@@ -210,7 +199,6 @@ ANY NON-AUTHORIZED PERSONNEL ACCESSING THIS FILE WILL BE IMMEDIATELY TERMINATED 
 <li><a href="/competitive-eschatology-hub">Competitive Eschatology Hub</a> (Series Hub)</li>
 <li><a href="/numerus">Numerus</a></li>
 </ul>
-
 
 #### <a href="/scp-001-o5">CODE NAME: Bright</a>
 
@@ -227,7 +215,6 @@ ANY NON-AUTHORIZED PERSONNEL ACCESSING THIS FILE WILL BE IMMEDIATELY TERMINATED 
 <li><a href="/clef-excerpts">Excerpts From "How To Survive When Reality Doesn't", by Alto Clef</a></li>
 </ul>
 
-
 #### <a href="/dr-manns-proposal">CODE NAME: Dr. Mann</a>
 
 <ul>
@@ -238,13 +225,11 @@ ANY NON-AUTHORIZED PERSONNEL ACCESSING THIS FILE WILL BE IMMEDIATELY TERMINATED 
 <li><a href="/damnatio-memoriae">Damnatio Memoriae</a></li>
 </ul>
 
-
 #### <a href="/mackenzie-s-proposal">CODE NAME: Dr. Mackenzie</a>
 
 <ul>
 <li><a href="/corvus">Corvus</a></li>
 </ul>
-
 
 #### <a href="/sandrewswann-s-proposal">CODE NAME: S. Andrew Swann</a>
 
@@ -256,13 +241,11 @@ ANY NON-AUTHORIZED PERSONNEL ACCESSING THIS FILE WILL BE IMMEDIATELY TERMINATED 
 <li><a href="/your-very-last-scp">Your Very Last SCP!</a></li>
 </ul>
 
-
 #### <a href="/scantron-s-proposal">CODE NAME: Scantron</a>
 
 <ul>
 <li><a href="/visium">Visium</a></li>
 </ul>
-
 
 #### <a href="/djoric-dmatix-proposal">CODE NAME: Djoric/Dmatix</a>
 
@@ -272,13 +255,11 @@ ANY NON-AUTHORIZED PERSONNEL ACCESSING THIS FILE WILL BE IMMEDIATELY TERMINATED 
 <li><a href="/the-real-adventures-in-capitalism">The Real Adventures in Capitalism</a></li>
 </ul>
 
-
 #### <a href="/keter-duty">CODE NAME: Ihp/Locke</a>
 
 <ul>
 <li><a href="/project-isorropia">Project Isorropía</a></li>
 </ul>
-
 
 #### <a href="/djkaktus-s-proposal">CODE NAME: djkaktus I</a>
 
@@ -286,13 +267,11 @@ ANY NON-AUTHORIZED PERSONNEL ACCESSING THIS FILE WILL BE IMMEDIATELY TERMINATED 
 <li><a href="/paradigm-shift">Paradigm Shift</a></li>
 </ul>
 
-
 #### <a href="/kate-mctiriss-s-proposal">CODE NAME: Kate McTiriss</a>
 
 <ul>
 <li><a href="/an-overview-of-foundation-journals-published-in-may-2017">An Overview of Foundation Journals Published in May 2017, So You Can Remember How Fucking Lucky We Were Then</a></li>
 </ul>
-
 
 #### <a href="/twistedgears-kaktus-proposal">CODE NAME: TwistedGears/Kaktus</a>
 
@@ -303,20 +282,17 @@ ANY NON-AUTHORIZED PERSONNEL ACCESSING THIS FILE WILL BE IMMEDIATELY TERMINATED 
 <li><a href="/clef-excerpts">Excerpts From "How To Survive When Reality Doesn't", by Alto Clef</a></li>
 </ul>
 
-
 #### <a href="/kalinins-proposal">CODE NAME: Kalinin</a>
 
 <ul>
 <li><a href="/ronald-reagan-cut-up-while-rapping">RONALD REAGAN CUT UP WHILE RAPPING</a></li>
 </ul>
 
-
 #### <a href="/wrong-proposal">CODE NAME: Wrong</a>
 
 <ul>
 <li><a href="/a-side-step-forward">A Side Step Forward</a></li>
 </ul>
-
 
 #### <a href="/shaggydredlocks-proposal">CODE NAME: S. D. Locke</a>
 
@@ -340,20 +316,17 @@ ANY NON-AUTHORIZED PERSONNEL ACCESSING THIS FILE WILL BE IMMEDIATELY TERMINATED 
 <li><a href="/this-broken-sky">This Broken Sky</a></li>
 </ul>
 
-
 #### <a href="/spikebrennan-s-proposal">CODE NAME: Spike Brennan</a>
 
 <ul>
 <li><a href="/analysis-of-the-plokamisuchus">Analysis of the Plokamisuchus</a></li>
 </ul>
 
-
 #### <a href="/wjs-proposal">CODE NAME: WJS</a>
 
 <ul>
 <li><a href="/a-side-step-forward">A Side Step Forward</a></li>
 </ul>
-
 
 #### <a href="/billiths-proposal">CODE NAME: BILLITH</a>
 
@@ -362,14 +335,12 @@ ANY NON-AUTHORIZED PERSONNEL ACCESSING THIS FILE WILL BE IMMEDIATELY TERMINATED 
 <li><a href="/illac">Illac</a></li>
 </ul>
 
-
 #### <a href="/tanhony-s-proposal">CODE NAME: Tanhony</a>
 
 <ul>
 <li><a href="/obituary-for-the-immortal">Obituary for the Immortal</a></li>
 <li><a href="/omega-k">ΩK</a></li>
 </ul>
-
 
 #### <a href="/lily-s-proposal">CODE NAME: Lily</a>
 
@@ -383,7 +354,6 @@ ANY NON-AUTHORIZED PERSONNEL ACCESSING THIS FILE WILL BE IMMEDIATELY TERMINATED 
 <li><a href="/mr-prologue">Mr. Prologue</a></li>
 </ul>
 
-
 #### <a href="/tuftos-proposal">CODE NAME: Tufto</a>
 
 <ul>
@@ -392,7 +362,6 @@ ANY NON-AUTHORIZED PERSONNEL ACCESSING THIS FILE WILL BE IMMEDIATELY TERMINATED 
 <li>All articles tagged with <a href="http://www.scp-wiki.net/system:page-tags/tag/scarlet-king#pages">scarlet-king</a></li>
 </ul>
 
-
 #### <a href="/djkaktus-s-proposal-ii">CODE NAME: djkaktus II</a>
 
 <ul>
@@ -400,13 +369,11 @@ ANY NON-AUTHORIZED PERSONNEL ACCESSING THIS FILE WILL BE IMMEDIATELY TERMINATED 
 <li><a href="/dimensions">Dimensions 2, 3, and Onward</a></li>
 </ul>
 
-
 #### <a href="/liz-the-gm-s-proposal">CODE NAME: Liz The GM</a>
 
 <ul>
 <li><a href="http://www.scp-wiki.net/system:page-tags/tag/isabel-v#pages">And here</a></li>
 </ul>
-
 
 #### <a href="/i-h-p-proposal">CODE NAME: I.H. Pickman</a>
 
@@ -414,13 +381,11 @@ ANY NON-AUTHORIZED PERSONNEL ACCESSING THIS FILE WILL BE IMMEDIATELY TERMINATED 
 <li><a href="/the-s-c-plastics-hub">S &amp; C Plastics Hub</a> (Series Hub)</li>
 </ul>
 
-
 #### <a href="/scp-001-ex">CODE NAME: The Great Hippo (feat. Peppersghost)</a>
 
 <ul>
 <li><a href="/dog-days">Dog Days</a></li>
 </ul>
-
 
 #### <a href="/wmdd-s-proposal">CODE NAME: weizhong|thedeadlymoose|Drewbear|Dexanote</a>
 
@@ -428,13 +393,11 @@ ANY NON-AUTHORIZED PERSONNEL ACCESSING THIS FILE WILL BE IMMEDIATELY TERMINATED 
 <li><a href="/project-palisade">Project Palisade Hub</a> (Series Hub)</li>
 </ul>
 
-
 #### <a href="/djkaktus-s-proposal-iii">CODE NAME: djkaktus III</a>
 
 <ul>
 <li><a href="/deer-and-the-overseers">Deer and the Overseers</a></li>
 </ul>
-
 
 #### <a href="/captain-kirby-s-proposal">CODE NAME: Captain Kirby</a>
 
@@ -442,13 +405,11 @@ ANY NON-AUTHORIZED PERSONNEL ACCESSING THIS FILE WILL BE IMMEDIATELY TERMINATED 
 <li><a href="/capitis">Capitis</a></li>
 </ul>
 
-
 #### <a href="/mcdoctorate-s-proposal">CODE NAME: McDoctorate</a>
 
 <ul>
 <li><a href="/abridged-retirement-proposals">Abridged Retirement Proposals</a></li>
 </ul>
-
 
 #### <a href="/pickman-blank-proposal">CODE NAME: Pickman/Blank</a>
 
@@ -456,7 +417,6 @@ ANY NON-AUTHORIZED PERSONNEL ACCESSING THIS FILE WILL BE IMMEDIATELY TERMINATED 
 <li><a href="/scp-fronts">SCP Fronts</a></li>
 <li><a href="/la-foi-de-la-paix-circa-2011">La Foi de La Paix, Circa 2011</a></li>
 </ul>
-
 
 #### <a href="/rounderhouse-gold-proposal">CODE NAME: ROUNDERHOUSE's Gold Proposal</a>
 

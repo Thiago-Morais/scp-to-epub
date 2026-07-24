@@ -1,9 +1,6 @@
-import {$, $$, switchTag} from '../client/helpers.js';
+import { $, $$, switchTag } from "../client/helpers.js";
 
 export default {
-	beforeParse() {
-	},
-	afterParse() {
-
-	}
-}
+	beforeParse() {},
+	afterParse() {},
+};

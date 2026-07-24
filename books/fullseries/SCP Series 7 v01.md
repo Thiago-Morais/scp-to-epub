@@ -1,34 +1,31 @@
 ---
 title: SCP Series Ⅶ Volume 2
-author: 'SCP Foundation'
+author: "SCP Foundation"
 maxChapters: 650
 cover:
-  theme: '/theme:unusual-cargo'
-  overrideCSS: '#author { color: #9d9d9d; } #title { color: #222222} '
-  themeImage: none
-  backgroundImage: https://scp-wiki.wdfiles.com/local--files/scp6000contesthub/nature.jpg
-  title: SCP Series Ⅶ
-  author: Volume 1
+    theme: "/theme:unusual-cargo"
+    overrideCSS: "#author { color: #9d9d9d; } #title { color: #222222} "
+    themeImage: none
+    backgroundImage: https://scp-wiki.wdfiles.com/local--files/scp6000contesthub/nature.jpg
+    title: SCP Series Ⅶ
+    author: Volume 1
 output:
-  images:
-    width: 320
-    height: 320
-    quality: 15
-    jpegIfSizeLargerThan: 51200
+    images:
+        width: 320
+        height: 320
+        quality: 15
+        jpegIfSizeLargerThan: 51200
 preface: |
-  # SCP-6000 Contest: Nature!
+    # SCP-6000 Contest: Nature!
 
-  > Nature! From the basics of life on earth, animals, plants, to the large scale components, ecosystems, extinctions, the atmosphere, this site has a rich history of articles that touch on, or are inspired by, the natural world. And beyond that, on a fundamental level, it’s a violation of the proverbial laws of nature that makes an SCP an SCP, isn’t it? There’s quite a lot to do with this one, and I look forward to seeing what you guys come up with!
+    > Nature! From the basics of life on earth, animals, plants, to the large scale components, ecosystems, extinctions, the atmosphere, this site has a rich history of articles that touch on, or are inspired by, the natural world. And beyond that, on a fundamental level, it’s a violation of the proverbial laws of nature that makes an SCP an SCP, isn’t it? There’s quite a lot to do with this one, and I look forward to seeing what you guys come up with!
 
-  - *from <a href="https://scp-wiki.wikidot.com/scp6000contesthub" rel="nofollow">SCP-6000 Contest Page</a>
+    - *from <a href="https://scp-wiki.wikidot.com/scp6000contesthub" rel="nofollow">SCP-6000 Contest Page</a>
 
-  Cover image by <a href="http://www.scpwiki.com/uncertaintycrossing-s-art-page" rel="nofollow">UncertaintyCrossing</a>
+    Cover image by <a href="http://www.scpwiki.com/uncertaintycrossing-s-art-page" rel="nofollow">UncertaintyCrossing</a>
 ---
 
-
-
 ## 6000 to 6099
-
 
 <ul>
 <li><a href="/scp-6000">SCP-6000</a> - The Serpent, the Moose, and the Wanderer's Library</li>
@@ -135,7 +132,6 @@ preface: |
 
 ## 6000 to 6099 Tales
 
-
 <ul>
 <li><a href="/scp-6005">SCP-6005</a> - Cascadia
 <ul>
@@ -163,9 +159,7 @@ preface: |
 <li><a href="/brasilic-folklore-and-mythology">Brasilic Folklore and Mythology</a></li>
 </ul>
 
-
 ## 6100 to 6199
-
 
 <ul>
 <li><a href="/scp-6100">SCP-6100</a> - On Golden Skies</li>
@@ -272,7 +266,6 @@ preface: |
 
 ## 6100 to 6199 Tales
 
-
 <ul>
 <li><a href="/scp-6109">SCP-6109</a> - Melitzah [3:13.30:33.14:43.20:30.97:19]
 <ul>
@@ -302,9 +295,7 @@ preface: |
 <li><a href="/hayloft">Hayloft</a></li>
 </ul>
 
-
 ## 6200 to 6299
-
 
 <ul>
 <li><a href="/scp-6200">SCP-6200</a> - INSOMNIUM</li>
@@ -411,7 +402,6 @@ preface: |
 
 ## 6200 to 6299 Tales
 
-
 <ul>
 <li><a href="/scp-6246">SCP-6246</a> - Seeing the Sunset
 <ul>
@@ -427,9 +417,7 @@ preface: |
 <li><a href="/the-phlegmfont">The Phlegmfont</a></li>
 </ul>
 
-
 ## 6300 to 6399
-
 
 <ul>
 <li><a href="/scp-6300">SCP-6300</a> - Prophecies</li>
@@ -536,7 +524,6 @@ preface: |
 
 ## 6300 to 6399 Tales
 
-
 <ul>
 <li><a href="/scp-6303">SCP-6303</a> - A Reason To Live
 <ul>
@@ -572,9 +559,7 @@ preface: |
 <li><a href="/garfield-timeline">Garfield Timeline</a></li>
 </ul>
 
-
 ## 6400 to 6499
-
 
 <ul>
 <li><a href="/scp-6400">SCP-6400</a> - Out There</li>
@@ -681,7 +666,6 @@ preface: |
 
 ## 6400 to 6499 Tales
 
-
 <ul>
 <li><a href="/scp-6401">SCP-6401</a> - Court of the Feallen
 <ul>
@@ -708,4 +692,3 @@ preface: |
 </li>
 <li><a href="/thereven-germination">THEREVEN: GERMINATION</a></li>
 </ul>
-

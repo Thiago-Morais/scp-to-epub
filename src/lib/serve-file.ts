@@ -1,19 +1,14 @@
-import path from 'node:path';
-import fs from 'node:fs/promises';
-import mime from 'mime';
-import { baseDir } from '../book-config.js';
-import { getAssetPath } from './path-utils.js';
+import path from "node:path";
+import fs from "node:fs/promises";
+import mime from "mime";
+import { baseDir } from "../book-config.js";
+import { getAssetPath } from "./path-utils.js";
 
-const UP_PATH_REGEXP = /(?:^|[\\/])\.\.(?:[\\/]|$)/
+const UP_PATH_REGEXP = /(?:^|[\\/])\.\.(?:[\\/]|$)/;
 
 export default class StaticServer {
 	constructor(options = {}) {
-		const {
-			prefix = '__epub__',
-			root = path.join(baseDir, '../../static'),
-			cache = false,
-			enabled = true
-		} = options;
+		const { prefix = "__epub__", root = path.join(baseDir, "../../static"), cache = false, enabled = true } = options;
 
 		this.enabled = !!enabled;
 		this.prefix = prefix;
@@ -26,14 +21,14 @@ export default class StaticServer {
 	 * @param {string} filepath
 	 * @param {string | URL | import("url").UrlObject} baseUrl
 	 */
-	async getUrlForFile(filepath, baseUrl = '') {
+	async getUrlForFile(filepath, baseUrl = "") {
 		filepath = path.posix.normalize(`./${filepath}`);
 
-		if (typeof baseUrl === 'object') {
+		if (typeof baseUrl === "object") {
 			// @ts-ignore
 			baseUrl = `${baseUrl.protocol}${baseUrl.origin || `//${baseUrl.host}`}`;
 		}
-		if (baseUrl.endsWith('/')) {
+		if (baseUrl.endsWith("/")) {
 			baseUrl = baseUrl.slice(0, -1);
 		}
 		return `${baseUrl}/${this.prefix}/${filepath}`;
@@ -43,15 +38,11 @@ export default class StaticServer {
 			return;
 		}
 
-		if (typeof url === 'string' && URL.canParse?.(url)) {
+		if (typeof url === "string" && URL.canParse?.(url)) {
 			url = new URL(url);
 		}
 
-		if (
-			!url ||
-			(typeof url !== 'object') ||
-			!url.pathname
-		) {
+		if (!url || typeof url !== "object" || !url.pathname) {
 			return;
 		}
 
@@ -67,13 +58,9 @@ export default class StaticServer {
 		}
 
 		const payload = await this.getFile(pathname);
-		if (
-			payload &&
-			payload.status === 404 &&
-			/no404/.test(url.search)
-		) {
+		if (payload && payload.status === 404 && /no404/.test(url.search)) {
 			payload.status = 200;
-			payload.contentType = mime.getType(pathname)
+			payload.contentType = mime.getType(pathname);
 		}
 
 		return payload;
@@ -82,7 +69,7 @@ export default class StaticServer {
 		if (!this.enabled) {
 			return;
 		}
-		if (typeof pathname !== 'string') {
+		if (typeof pathname !== "string") {
 			return;
 		}
 		pathname = path.normalize(`./${pathname}`);
@@ -92,18 +79,18 @@ export default class StaticServer {
 			console.error(`malicious path attempt ${pathname}`);
 			return {
 				body: `malicious path attempt ${pathname}`,
-				status: 400
+				status: 400,
 			};
 		}
 
 		let filepath = await getAssetPath(pathname);
-        if (!filepath) {
-            // ignore - probably false anyways
-            if (pathname.includes('overrides')) return;
+		if (!filepath) {
+			// ignore - probably false anyways
+			if (pathname.includes("overrides")) return;
 
-            console.debug(`Cannot find requested path ${pathname}`);
-            filepath = path.normalize(path.join(this.root, pathname));
-        }
+			console.debug(`Cannot find requested path ${pathname}`);
+			filepath = path.normalize(path.join(this.root, pathname));
+		}
 
 		if (filepath in this.cache) {
 			return this.cache[filepath];
@@ -117,7 +104,7 @@ export default class StaticServer {
 			Object.assign(payload, {
 				body: file,
 				contentType: mime.getType(filepath),
-				status: 200
+				status: 200,
 			});
 
 			// slightly less efficient but I don't care
@@ -126,7 +113,7 @@ export default class StaticServer {
 			}
 		} catch (err) {
 			// no exist
-			if (err.code === 'ENOENT') {
+			if (err.code === "ENOENT") {
 				// always ignore missing files
 				payload.status = 404;
 			} else {

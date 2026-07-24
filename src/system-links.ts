@@ -79,20 +79,9 @@ export const systemLinks = [
 	"reviewers-spotlight-archive",
 	"144-hour-jam-contest",
 	"event-featured-archive",
-	"licensing-master-list"
+	"licensing-master-list",
 ];
 
-export const systemPrefixes = [
-	"featured-tale",
-	"featured-scp",
-	"featured-goi",
-	"tales-by",
-	"scp-series"
-];
+export const systemPrefixes = ["featured-tale", "featured-scp", "featured-goi", "tales-by", "scp-series"];
 
-export const metaTags = [
-	'artwork',
-	'author',
-	'hub',
-	'essay'
-];
+export const metaTags = ["artwork", "author", "hub", "essay"];

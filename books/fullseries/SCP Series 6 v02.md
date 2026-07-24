@@ -1,30 +1,29 @@
 ---
 title: SCP Series Ⅵ Volume 2
-author: 'SCP Foundation'
+author: "SCP Foundation"
 maxChapters: 650
 cover:
-  theme: https://scp-wiki.wikidot.com/scp5000contesthub
-  themeImage: none
-  backgroundImage: https://scp-wiki.wdfiles.com/local--files/scp5000contesthub/mystery.png
-  author: 'Volume 2'
-  title: 'SCP Series Ⅵ'
-  overrideCSS: '#title, #author { color: var(--color-red); }'
+    theme: https://scp-wiki.wikidot.com/scp5000contesthub
+    themeImage: none
+    backgroundImage: https://scp-wiki.wdfiles.com/local--files/scp5000contesthub/mystery.png
+    author: "Volume 2"
+    title: "SCP Series Ⅵ"
+    overrideCSS: "#title, #author { color: var(--color-red); }"
 output:
-  images:
-    width: 320
-    height: 320
-    quality: 15
-    jpegIfSizeLargerThan: 51200
+    images:
+        width: 320
+        height: 320
+        quality: 15
+        jpegIfSizeLargerThan: 51200
 preface: |
-  > At its core, the SCP Wiki has been an attempt to expand upon, and perhaps solve, the mysteries and riddles posed by SCP-173 on /x/ more than a decade ago. What is the Foundation? What are SCP objects, and where do they come from? What in the world is an 'HMCL supervisor'? As the fiction has expanded, the mysteries have only gotten more and more complex. Now, for SCP-5000, you shall be posing more. Perhaps you'll solve them as well. That's up to you.
+    > At its core, the SCP Wiki has been an attempt to expand upon, and perhaps solve, the mysteries and riddles posed by SCP-173 on /x/ more than a decade ago. What is the Foundation? What are SCP objects, and where do they come from? What in the world is an 'HMCL supervisor'? As the fiction has expanded, the mysteries have only gotten more and more complex. Now, for SCP-5000, you shall be posing more. Perhaps you'll solve them as well. That's up to you.
 
-  - *from [SCP-5000 Contest Hub](https://scp-wiki.wikidot.com/scp5000contesthub)*
+    - *from [SCP-5000 Contest Hub](https://scp-wiki.wikidot.com/scp5000contesthub)*
 
-  Cover Art by <a href="http://www.scp-wiki.net/the-radd-zone" rel="nofollow">Raddagher</a>
+    Cover Art by <a href="http://www.scp-wiki.net/the-radd-zone" rel="nofollow">Raddagher</a>
 ---
 
 ## 5500 to 5599
-
 
 <ul>
 <li><a href="/scp-5500">SCP-5500</a> - Death of the Authors</li>
@@ -131,7 +130,6 @@ preface: |
 
 ## 5500 to 5599 Tales
 
-
 <ul>
 <li><a href="/scp-5514">SCP-5514</a> - The Dragonslayer
 <ul>
@@ -155,9 +153,7 @@ preface: |
 <li><a href="/must-one-gumball-machine-put-out-every-fire">Must one gumball machine put out every fire?</a></li>
 </ul>
 
-
 ## 5600 to 5699
-
 
 <ul>
 <li><a href="/scp-5600">SCP-5600</a> - A December To Remember</li>
@@ -264,7 +260,6 @@ preface: |
 
 ## 5600 to 5699 Tales
 
-
 <ul>
 <li><a href="/scp-5601">SCP-5601</a> - Despite All My Rage, I'm Still Just A Bird In A Cage
 <ul>
@@ -310,9 +305,7 @@ preface: |
 <li><a href="/blue-roses">Blue Roses.</a></li>
 </ul>
 
-
 ## 5700 to 5799
-
 
 <ul>
 <li><a href="/scp-5700">SCP-5700</a> - So Says I</li>
@@ -419,7 +412,6 @@ preface: |
 
 ## 5700 to 5799 Tales
 
-
 <ul>
 <li><a href="/scp-5720">SCP-5720</a> - Astronomically-Inclined Crane
 <ul>
@@ -449,9 +441,7 @@ preface: |
 <li><a href="/bees-in-my-cognitoaffective-scp-it-s-more-likely-than-you-th">Bees? In My Cognitoaffective SCP? It's More Likely than You Think.</a></li>
 </ul>
 
-
 ## 5800 to 5899
-
 
 <ul>
 <li><a href="/scp-5800">SCP-5800</a> - The Fifth Gate</li>
@@ -558,7 +548,6 @@ preface: |
 
 ## 5800 to 5899 Tales
 
-
 <ul>
 <li><a href="/scp-5841">SCP-5841</a> - Digital Hydra
 <ul>
@@ -604,9 +593,7 @@ preface: |
 <li><a href="/vikander-kneed-technical-media-hub">Vikander-Kneed Technical Media Hub</a></li>
 </ul>
 
-
 ## 5900 to 5999
-
 
 <ul>
 <li><a href="/scp-5900">SCP-5900</a> - PITCHBLACK</li>
@@ -713,7 +700,6 @@ preface: |
 
 ## 5900 to 5999 Tales
 
-
 <ul>
 <li><a href="/scp-5943">SCP-5943</a> - A Solar Conversation
 <ul>
@@ -742,4 +728,3 @@ preface: |
 </li>
 <li><a href="/milkssiah">The Milkssiah</a></li>
 </ul>
-

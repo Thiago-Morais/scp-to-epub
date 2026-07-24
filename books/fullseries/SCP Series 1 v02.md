@@ -1,17 +1,17 @@
 ---
 title: SCP Series I Volume 2
-author: 'SCP Foundation'
+author: "SCP Foundation"
 maxChapters: 1000
 cover:
-  title: SCP Series I
-  author: Volume 2
-  theme: /theme:extra-black-highlighter-theme
+    title: SCP Series I
+    author: Volume 2
+    theme: /theme:extra-black-highlighter-theme
 output:
-  images:
-    width: 320
-    height: 320
-    quality: 15
-    jpegIfSizeLargerThan: 51200
+    images:
+        width: 320
+        height: 320
+        quality: 15
+        jpegIfSizeLargerThan: 51200
 ---
 
 # SCP Series Ⅰ - Volume 2
@@ -121,7 +121,6 @@ output:
 <li><a href="/scp-599">SCP-599</a> - Uncharted City</li>
   </ul>
 
-
 ## 500 to 599 Tales
 
 #### <a href="/scp-500">SCP-500</a>
@@ -134,7 +133,6 @@ output:
 <li><a href="/polishing-an-orange-mind">Orange Mind</a></li>
 </ul>
 
-
 #### <a href="/scp-504">SCP-504</a>
 
 <ul>
@@ -146,20 +144,17 @@ output:
 <li><a href="/novel-cultivars">Novel Cultivars</a></li>
 </ul>
 
-
 #### <a href="/scp-505">SCP-505</a>
 
 <ul>
 <li><a href="/ganymede">Ganymede</a></li>
 </ul>
 
-
 #### <a href="/scp-506">SCP-506</a>
 
 <ul>
 <li><a href="/into-that-good-night">Into That Good Night</a> (Poetry)</li>
 </ul>
-
 
 #### <a href="/scp-507">SCP-507</a>
 
@@ -176,13 +171,11 @@ output:
 <li><a href="/a-spin-around-the-library">A Spin Around The Library</a></li>
 </ul>
 
-
 #### <a href="/scp-517">SCP-517</a>
 
 <ul>
 <li><a href="/old-kansas-sector-part-4">Old Kansas Sector ~ 4: Grammie Knows</a></li>
 </ul>
-
 
 #### <a href="/scp-524">SCP-524</a>
 
@@ -190,7 +183,6 @@ output:
 <li><a href="/walter-the-omniversal-rabbit">Walter, the Omniversal Rabbit</a></li>
 <li><a href="/beware-walter-the-omniversal-rabbit">Beware! Walter, the Omniversal Rabbit</a></li>
 </ul>
-
 
 #### <a href="/scp-527">SCP-527</a>
 
@@ -201,7 +193,6 @@ output:
 <li><a href="/ooo-ooo-ooo-ooo-ooo-ooo-ooo">Ooo ooo ooo ooo, ooo ooo ooo</a></li>
 </ul>
 
-
 #### <a href="/scp-529">SCP-529</a>
 
 <ul>
@@ -209,20 +200,17 @@ output:
 <li><a href="/time">Time</a></li>
 </ul>
 
-
 #### <a href="/scp-530">SCP-530</a>
 
 <ul>
 <li><a href="/time">Time</a></li>
 </ul>
 
-
 #### <a href="/scp-540">SCP-540</a>
 
 <ul>
 <li><a class="newpage" href="/misnomer">Misnomer</a></li>
 </ul>
-
 
 #### <a href="/scp-542">SCP-542</a>
 
@@ -232,13 +220,11 @@ output:
 <li><a href="/run-away-forevurrr">RUN AWAY FOREVURRR</a></li>
 </ul>
 
-
 #### <a href="/scp-545">SCP-545</a>
 
 <ul>
 <li><a href="/time">Time</a></li>
 </ul>
-
 
 #### <a href="/scp-548">SCP-548</a>
 
@@ -246,13 +232,11 @@ output:
 <li><a href="/requiem-for-ice-spider">Requiem For Ice Spider</a></li>
 </ul>
 
-
 #### <a href="/scp-553">SCP-553</a>
 
 <ul>
 <li><a href="/reversed-engineering">Reversed Engineering</a></li>
 </ul>
-
 
 #### <a href="/scp-555">SCP-555</a>
 
@@ -260,20 +244,17 @@ output:
 <li><a href="/the-long-goodbye">The Long Goodbye</a></li>
 </ul>
 
-
 #### <a href="/scp-565">SCP-565</a>
 
 <ul>
 <li><a href="/i-was-not-magnificent">I Was Not Magnificent</a></li>
 </ul>
 
-
 #### <a href="/scp-567">SCP-567</a>
 
 <ul>
 <li><a href="/second-quarto">Second Quarto</a> (Poetry)</li>
 </ul>
-
 
 #### <a href="/scp-568">SCP-568</a>
 
@@ -282,20 +263,17 @@ output:
 <li><a href="/acquisitions1">Acquisitions - a Marshall, Carter &amp; Dark Tale Act I</a></li>
 </ul>
 
-
 #### <a href="/scp-571">SCP-571</a>
 
 <ul>
 <li><a href="/name-rank-serial-number">Name, Rank, Serial Number</a></li>
 </ul>
 
-
 #### <a href="/scp-572">SCP-572</a>
 
 <ul>
 <li><a href="/don-ferreiros-lie-katana">Don Ferreiro's Lie-Katana</a></li>
 </ul>
-
 
 #### <a href="/scp-573">SCP-573</a>
 
@@ -305,13 +283,11 @@ output:
 <li><a href="/won-t-you-be-my-neighbour">Won't You Be My Neighbour...</a></li>
 </ul>
 
-
 #### <a href="/scp-575">SCP-575</a>
 
 <ul>
 <li><a href="/odd-corners">Odd Corners</a></li>
 </ul>
-
 
 #### <a href="/scp-579">SCP-579</a>
 
@@ -323,13 +299,11 @@ output:
 <li><a href="/to-end-all-endings-vol-2">To End All Endings - Vol. 2</a> (Just Fragments)</li>
 </ul>
 
-
 #### <a href="/scp-580">SCP-580</a>
 
 <ul>
 <li><a href="/about-the-serpent">About the Serpent</a></li>
 </ul>
-
 
 #### <a href="/scp-582">SCP-582</a>
 
@@ -337,14 +311,12 @@ output:
 <li><a href="/the-written-god">The Written God</a></li>
 </ul>
 
-
 #### <a href="/scp-583">SCP-583</a>
 
 <ul>
 <li><a href="https://scp-wiki.wikidot.com/a-selection-of-media-referencing-the-anomalous">A Selection of Media Referencing the Anomalous</a></li>
 <li><a href="https://scp-wiki.wikidot.com/d-one">D-One</a></li>
 </ul>
-
 
 #### <a href="/scp-590">SCP-590</a>
 
@@ -355,13 +327,11 @@ output:
 <li><a href="/senescence-consumption-persecution">Senescence, Consumption, Persecution</a></li>
 </ul>
 
-
 #### <a href="/scp-591">SCP-591</a>
 
 <ul>
 <li><a href="/do-they-know-it-s-christmas-time-at-all">Do They Know It's Christmas Time At All?</a></li>
 </ul>
-
 
 #### <a href="/scp-593">SCP-593</a>
 
@@ -369,21 +339,17 @@ output:
 <li><a href="/incursion">Incursion</a></li>
 </ul>
 
-
 #### <a href="/scp-597">SCP-597</a>
 
 <ul>
 <li><a href="/the-real-adventures-in-capitalism">The Real Adventures in Capitalism</a></li>
 </ul>
 
-
 #### <a href="/scp-598">SCP-598</a>
 
 <ul>
 <li><a href="/the-medium">The Medium</a></li>
 </ul>
-
-
 
 ## 600 to 699
 
@@ -490,7 +456,6 @@ output:
 <li><a href="/scp-699">SCP-699</a> - Mystery Box</li>
   </ul>
 
-
 ## 600 to 699 Tales
 
 #### <a href="/scp-600">SCP-600</a>
@@ -499,20 +464,17 @@ output:
 <li><a href="/faceless">Faceless</a></li>
 </ul>
 
-
 #### <a href="/scp-603">SCP-603</a>
 
 <ul>
 <li><a href="/i-wrote-a-tale">I Wrote a Tale</a></li>
 </ul>
 
-
 #### <a href="/scp-604">SCP-604</a>
 
 <ul>
 <li><a href="/we-got-a-good-thing-here">We Got A Good Thing Here</a></li>
 </ul>
-
 
 #### <a href="/scp-610">SCP-610</a>
 
@@ -528,7 +490,6 @@ output:
 <li><a href="/the-real-adventures-in-capitalism">The Real Adventures in Capitalism</a></li>
 </ul>
 
-
 #### <a href="/scp-616">SCP-616</a>
 
 <ul>
@@ -538,14 +499,12 @@ output:
 <li><a href="/to-end-all-endings-vol-2">To End All Endings - Vol. 2</a> (Just Fragments)</li>
 </ul>
 
-
 #### <a href="/scp-627">SCP-627</a>
 
 <ul>
 <li><a href="/intheendrawhide">In the End: Rawhide</a></li>
 <li><a href="/the-orb-is-the-key">The Orb is the Key</a></li>
 </ul>
-
 
 #### <a href="/scp-629">SCP-629</a>
 
@@ -557,13 +516,11 @@ output:
 <li><a href="/transparent">Transparent</a></li>
 </ul>
 
-
 #### <a href="/scp-635">SCP-635</a>
 
 <ul>
 <li><a href="/broken-mind">The Broken Mind</a></li>
 </ul>
-
 
 #### <a href="/scp-641">SCP-641</a>
 
@@ -571,13 +528,11 @@ output:
 <li><a href="/exploded-diagram-of-a-young-woman">Exploded Diagram of a Young Woman</a></li>
 </ul>
 
-
 #### <a href="/scp-643">SCP-643</a>
 
 <ul>
 <li><a href="/christmas-dinner">Christmas Dinner</a></li>
 </ul>
-
 
 #### <a href="/scp-645">SCP-645</a>
 
@@ -585,20 +540,17 @@ output:
 <li><a href="/loyal-to-the-cause">Loyal to the Cause</a></li>
 </ul>
 
-
 #### <a href="/scp-649">SCP-649</a>
 
 <ul>
 <li><a href="/i-was-not-magnificent">I Was Not Magnificent</a></li>
 </ul>
 
-
 #### <a href="/scp-650">SCP-650</a>
 
 <ul>
 <li><a href="/incursion">Incursion</a></li>
 </ul>
-
 
 #### <a href="/scp-652">SCP-652</a>
 
@@ -607,13 +559,11 @@ output:
 <li><a href="/acquisitions3">Acquisitions - a Marshall, Carter &amp; Dark Tale Act III</a></li>
 </ul>
 
-
 #### <a href="/scp-659">SCP-659</a>
 
 <ul>
 <li><a href="/the-avian-and-the-amphibian">The Avian and The Amphibian</a></li>
 </ul>
-
 
 #### <a href="/scp-662">SCP-662</a>
 
@@ -624,7 +574,6 @@ output:
 <li><a href="/the-real-adventures-in-capitalism">The Real Adventures in Capitalism</a></li>
 </ul>
 
-
 #### <a href="/scp-668">SCP-668</a>
 
 <ul>
@@ -634,13 +583,11 @@ output:
 <li><a href="/we-hate-you">We Hate You</a></li>
 </ul>
 
-
 #### <a href="/scp-671">SCP-671</a>
 
 <ul>
 <li><a href="/making-a-scene">Making a Scene</a></li>
 </ul>
-
 
 #### <a href="/scp-682">SCP-682</a>
 
@@ -717,14 +664,11 @@ output:
 <li><a href="/therapy-for-the-lizerd">Therapy for the Lizerd</a></li>
 </ul>
 
-
 #### <a href="/scp-699">SCP-699</a>
 
 <ul>
 <li><a href="/inside-out">Inside-Out</a></li>
 </ul>
-
-
 
 ## 700 to 799
 
@@ -831,7 +775,6 @@ output:
 <li><a href="/scp-799">SCP-799</a> - Carnivorous Blanket</li>
   </ul>
 
-
 ## 700 to 799 Tales
 
 #### <a href="/scp-701">SCP-701</a>
@@ -844,13 +787,11 @@ output:
 <li><a href="/quintessence-of-dust">Quintessence Of Dust</a></li>
 </ul>
 
-
 #### <a href="/scp-703">SCP-703</a>
 
 <ul>
 <li><a href="/going-out">Going Out</a></li>
 </ul>
-
 
 #### <a href="/scp-705">SCP-705</a>
 
@@ -859,13 +800,11 @@ output:
 <li><a href="/the-easily-defeated-meets-the-completely-harmless">The Easily Defeated Meets the Completely Harmless</a></li>
 </ul>
 
-
 #### <a href="/scp-706">SCP-706</a>
 
 <ul>
 <li><a href="/habil-and-qabil">Habil and Qabil</a></li>
 </ul>
-
 
 #### <a href="/scp-715">SCP-715</a>
 
@@ -873,13 +812,11 @@ output:
 <li><a href="/leisure-time">Leisure Time</a></li>
 </ul>
 
-
 #### <a href="/scp-722">SCP-722</a>
 
 <ul>
 <li><a href="/the-thing-at-the-bottom-of-my-dreams">The Thing at the Bottom of My Dreams</a></li>
 </ul>
-
 
 #### <a href="/scp-732">SCP-732</a>
 
@@ -889,7 +826,6 @@ output:
 <li><a href="/incident-239-b-clef-kondraki">Incident 239-B - Clef-Kondraki</a></li>
 </ul>
 
-
 #### <a href="/scp-738">SCP-738</a>
 
 <ul>
@@ -898,20 +834,17 @@ output:
 <li><a href="https://scp-wiki.wikidot.com/a-drink-with-the-devil">A Drink With The Devil</a></li>
 </ul>
 
-
 #### <a href="/scp-745">SCP-745</a>
 
 <ul>
 <li><a href="/collected-data">Collected Data</a></li>
 </ul>
 
-
 #### <a href="/scp-747">SCP-747</a>
 
 <ul>
 <li><a href="/senescence-consumption-persecution">Senescence, Consumption, Persecution</a></li>
 </ul>
-
 
 #### <a href="/scp-749">SCP-749</a>
 
@@ -920,13 +853,11 @@ output:
 <li><a href="/exactly-what-happened">Exactly What Happened to Interdimensional SCP Death Battle Arena-13</a></li>
 </ul>
 
-
 #### <a href="/scp-753">SCP-753</a>
 
 <ul>
 <li><a href="/reservoir-skips">Reservoir Skips</a></li>
 </ul>
-
 
 #### <a href="/scp-765">SCP-765</a>
 
@@ -939,13 +870,11 @@ output:
 <li><a href="/a-thin-dangerous-line">A Thin Dangerous Line</a></li>
 </ul>
 
-
 #### <a href="/scp-769">SCP-769</a>
 
 <ul>
 <li><a href="/the-summer-king">The Summer King</a></li>
 </ul>
-
 
 #### <a href="/scp-776">SCP-776</a>
 
@@ -953,13 +882,11 @@ output:
 <li><a href="/into-that-good-night">Into That Good Night</a> (Poetry)</li>
 </ul>
 
-
 #### <a href="/scp-784">SCP-784</a>
 
 <ul>
 <li><a href="/someareborntoendlessnight">Some Are Born To Endless Night</a></li>
 </ul>
-
 
 #### <a href="/scp-785">SCP-785</a>
 
@@ -967,13 +894,11 @@ output:
 <li><a href="/facetious-fanatics">Facetious Fanatics</a></li>
 </ul>
 
-
 #### <a href="/scp-786">SCP-786</a>
 
 <ul>
 <li><a href="/workshop-of-the-telescopes">Workshop of the Telescopes; Or, Memos from the Damocles Working Group Regarding a Confection-Based Black Hole Feed System</a></li>
 </ul>
-
 
 ## 800 to 899
 
@@ -1080,8 +1005,6 @@ output:
 <li><a href="/scp-899">SCP-899</a> - Lost Children</li>
   </ul>
 
-
-
 ## 800 to 899 Tales
 
 #### <a href="/scp-804">SCP-804</a>
@@ -1091,7 +1014,6 @@ output:
 <li><a href="/look-at-me-im-inventing-a-new-group-of-interest">Coming soon to a gallery near you!~</a></li>
 </ul>
 
-
 #### <a href="/scp-808">SCP-808</a>
 
 <ul>
@@ -1099,13 +1021,11 @@ output:
 <li><a href="/rough-beast">Rough Beast</a></li>
 </ul>
 
-
 #### <a href="/scp-820">SCP-820</a>
 
 <ul>
 <li><a href="/incursion">Incursion</a></li>
 </ul>
-
 
 #### <a href="/scp-821">SCP-821</a>
 
@@ -1114,20 +1034,17 @@ output:
 <li><a href="/cryogenchaos-comment-tales">CryogenChaos' Comment Tales</a></li>
 </ul>
 
-
 #### <a href="/scp-831">SCP-831</a>
 
 <ul>
 <li><a href="/making-a-scene">Making a Scene</a></li>
 </ul>
 
-
 #### <a href="/scp-833">SCP-833</a>
 
 <ul>
 <li><a href="/christmas-dinner">Christmas Dinner</a></li>
 </ul>
-
 
 #### <a href="/scp-841">SCP-841</a>
 
@@ -1139,13 +1056,11 @@ output:
 </li>
 </ul>
 
-
 #### <a href="/scp-844">SCP-844</a>
 
 <ul>
 <li><a href="/predation-and-containment-844-the-fungus-among-us">Predation and Containment 844 - The Fungus Among Us</a></li>
 </ul>
-
 
 #### <a href="/scp-845">SCP-845</a>
 
@@ -1158,7 +1073,6 @@ output:
 <li><a href="/nondescript-nose">Nondescript Nose</a></li>
 </ul>
 
-
 #### <a href="/scp-846">SCP-846</a>
 
 <ul>
@@ -1167,13 +1081,11 @@ output:
 <li><a href="/challenge-accepted">Challenge Accepted!</a></li>
 </ul>
 
-
 #### <a href="/scp-847">SCP-847</a>
 
 <ul>
 <li><a href="/wriggle-like-a-fucking-eel">Wriggle Like a Fucking Eel</a></li>
 </ul>
-
 
 #### <a href="/scp-850">SCP-850</a>
 
@@ -1181,20 +1093,17 @@ output:
 <li><a href="/animalia">Animalia</a></li>
 </ul>
 
-
 #### <a href="/scp-852">SCP-852</a>
 
 <ul>
 <li><a href="/i-dreamed-a-dream">I Dreamed A Dream</a></li>
 </ul>
 
-
 #### <a href="/scp-858">SCP-858</a>
 
 <ul>
 <li><a href="/incursion">Incursion</a></li>
 </ul>
-
 
 #### <a href="/scp-860">SCP-860</a>
 
@@ -1205,13 +1114,11 @@ output:
 <li><a href="/exactly-what-happened">Exactly What Happened to Interdimensional SCP Death Battle Arena-13</a></li>
 </ul>
 
-
 #### <a href="/scp-865">SCP-865</a>
 
 <ul>
 <li><a href="/half-of-a-plan">Half of a Plan</a></li>
 </ul>
-
 
 #### <a href="/scp-871">SCP-871</a>
 
@@ -1226,13 +1133,11 @@ output:
 <li><a href="/parts">Parts</a></li>
 </ul>
 
-
 #### <a href="/scp-877">SCP-877</a>
 
 <ul>
 <li><a href="/the-rise-and-fall-of-callus">The Rise and Fall of Callus</a></li>
 </ul>
-
 
 #### <a href="/scp-882">SCP-882</a>
 
@@ -1246,13 +1151,11 @@ output:
 <li><a href="/the-arcana-institute-of-xerophylla">The Arcana Institute Of Xerophylla</a></li>
 </ul>
 
-
 #### <a href="/scp-883">SCP-883</a>
 
 <ul>
 <li><a href="/animalia">Animalia</a></li>
 </ul>
-
 
 #### <a href="/scp-884">SCP-884</a>
 
@@ -1263,7 +1166,6 @@ output:
 <li><a href="/slate-thunder">Briefing on SLATE THUNDER (Chaos Insurgency Orientation)</a></li>
 </ul>
 
-
 #### <a href="/scp-890">SCP-890</a>
 
 <ul>
@@ -1271,20 +1173,17 @@ output:
 <li><a href="/incursion">Incursion</a></li>
 </ul>
 
-
 #### <a href="/scp-894">SCP-894</a>
 
 <ul>
 <li><a href="/intheendmonkeybusiness">In The End: Monkey Business</a></li>
 </ul>
 
-
 #### <a href="/scp-899">SCP-899</a>
 
 <ul>
 <li><a href="/internal-memo-regarding-a-theft">Interlude: An Internal Memo Regarding a Theft</a></li>
 </ul>
-
 
 ## 900 to 999
 
@@ -1391,7 +1290,6 @@ output:
 <li><a href="/scp-999">SCP-999</a> - The Tickle Monster</li>
   </ul>
 
-
 ## 900 to 999 Tales
 
 #### <a href="/scp-902">SCP-902</a>
@@ -1401,14 +1299,12 @@ output:
 <li><a href="/quiet-days">Quiet Days</a></li>
 </ul>
 
-
 #### <a href="/scp-905">SCP-905</a>
 
 <ul>
 <li><a href="/museum-of-idiots">Museum of Idiots</a></li>
 <li><a href="/transparent">Transparent</a></li>
 </ul>
-
 
 #### <a href="/scp-909">SCP-909</a>
 
@@ -1417,13 +1313,11 @@ output:
 <li><a href="/transparent">Transparent</a></li>
 </ul>
 
-
 #### <a href="/scp-910">SCP-910</a>
 
 <ul>
 <li><a href="/thirty-pieces-of-silver-plus-inflationary-costs">Thirty Pieces of Silver, Plus Inflationary Costs</a></li>
 </ul>
-
 
 #### <a href="/scp-913">SCP-913</a>
 
@@ -1431,7 +1325,6 @@ output:
 <li><a href="/museum-of-idiots">Museum of Idiots</a></li>
 <li><a href="/the-real-adventures-in-capitalism">The Real Adventures in Capitalism</a></li>
 </ul>
-
 
 #### <a href="/scp-914">SCP-914</a>
 
@@ -1455,7 +1348,6 @@ output:
 <li><a href="/someareborntoendlessnight">Some Are Born To Endless Night</a></li>
 </ul>
 
-
 #### <a href="/scp-917">SCP-917</a>
 
 <ul>
@@ -1465,13 +1357,11 @@ output:
 <li><a href="/timing">Timing</a></li>
 </ul>
 
-
 #### <a href="/scp-919">SCP-919</a>
 
 <ul>
 <li><a href="/incursion">Incursion</a></li>
 </ul>
-
 
 #### <a href="/scp-920">SCP-920</a>
 
@@ -1479,7 +1369,6 @@ output:
 <li><a href="/museum-of-idiots">Museum of Idiots</a></li>
 <li><a href="/scp-redd">SCP-REDD</a></li>
 </ul>
-
 
 #### <a href="/scp-921">SCP-921</a>
 
@@ -1490,13 +1379,11 @@ output:
 <li><a href="/mental-mazes">Mental Mazes</a></li>
 </ul>
 
-
 #### <a href="/scp-922">SCP-922</a>
 
 <ul>
 <li><a href="/gourmet">Gourmet</a></li>
 </ul>
-
 
 #### <a href="/scp-932">SCP-932</a>
 
@@ -1504,7 +1391,6 @@ output:
 <li><a href="/a-convincing-lyre">A Convincing Lyre</a></li>
 <li><a href="/counterpoint">Counterpoint</a></li>
 </ul>
-
 
 #### <a href="/scp-939">SCP-939</a>
 
@@ -1515,13 +1401,11 @@ output:
 <li><a href="/a-girl-that-died">A Girl that Died.</a></li>
 </ul>
 
-
 #### <a href="/scp-952">SCP-952</a>
 
 <ul>
 <li><a href="/wwydftltimd-hub">When Will You Die for the Last Time in My Dreams</a> (Series Hub)</li>
 </ul>
-
 
 #### <a href="/scp-953">SCP-953</a>
 
@@ -1536,20 +1420,17 @@ output:
 <li><a href="/scp-10101-j">SCP-10101</a></li>
 </ul>
 
-
 #### <a href="/scp-955">SCP-955</a>
 
 <ul>
 <li><a href="/interval-1">Interval 1</a></li>
 </ul>
 
-
 #### <a href="/scp-956">SCP-956</a>
 
 <ul>
 <li><a href="https://scp-wiki.wikidot.com/kte-0154-blackwood-bosch">KTE-0154-Blackwood-Gorgon</a></li>
 </ul>
-
 
 #### <a href="/scp-962">SCP-962</a>
 
@@ -1558,7 +1439,6 @@ output:
 <li><a href="/scripture">Scripture</a></li>
 <li><a href="/reservoir-skips">Reservoir Skips</a></li>
 </ul>
-
 
 #### <a href="/scp-963">SCP-963</a>
 
@@ -1575,13 +1455,11 @@ output:
 <li>All articles tagged <a href="http://www.scp-wiki.net/system:page-tags/tag/doctor-bright#pages">doctor-bright</a></li>
 </ul>
 
-
 #### <a href="/scp-965">SCP-965</a>
 
 <ul>
 <li><a href="/naptime">Naptime</a></li>
 </ul>
-
 
 #### <a href="/scp-966">SCP-966</a>
 
@@ -1589,13 +1467,11 @@ output:
 <li><a href="/running">Running</a></li>
 </ul>
 
-
 #### <a href="/scp-968">SCP-968</a>
 
 <ul>
 <li><a href="/incursion">Incursion</a></li>
 </ul>
-
 
 #### <a href="/scp-973">SCP-973</a>
 
@@ -1605,13 +1481,11 @@ output:
 <li><a href="/you-can-see-it-coming">Corrido of the Man with Eyes in the Back of His Head</a></li>
 </ul>
 
-
 #### <a href="/scp-978">SCP-978</a>
 
 <ul>
 <li><a href="/on-the-outskirts">On the Outskirts</a></li>
 </ul>
-
 
 #### <a href="/scp-984">SCP-984</a>
 
@@ -1619,13 +1493,11 @@ output:
 <li><a href="/reservoir-skips">Reservoir Skips</a></li>
 </ul>
 
-
 #### <a href="/scp-989">SCP-989</a>
 
 <ul>
 <li><a href="/acquisitions2">Acquisitions - a Marshall, Carter &amp; Dark Tale Act II</a></li>
 </ul>
-
 
 #### <a href="/scp-990">SCP-990</a>
 
@@ -1638,7 +1510,6 @@ output:
 <li><a href="/preliminaries">Preliminaries</a></li>
 <li><a href="/mission-statement">Mission Statement</a></li>
 </ul>
-
 
 #### <a href="/scp-993">SCP-993</a>
 
@@ -1656,7 +1527,6 @@ output:
 <li><a href="/exactly-what-happened">Exactly What Happened to Interdimensional SCP Death Battle Arena-13</a></li>
 </ul>
 
-
 #### <a href="/scp-999">SCP-999</a>
 
 <ul>
@@ -1666,4 +1536,3 @@ output:
 <li><a href="/a-special-holiday-message-from-scp-999">A Special Holiday Message From SCP-999</a></li>
 <li><a href="/art:art-mycotherapy-999-pix">Ignota's SCP-999 Pixel Fanart</a> (Artwork)</li>
 </ul>
-

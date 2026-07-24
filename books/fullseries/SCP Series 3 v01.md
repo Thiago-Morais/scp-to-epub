@@ -1,26 +1,24 @@
 ---
 title: SCP Series Ⅲ Volume 1
-author: 'SCP Foundation'
+author: "SCP Foundation"
 #maxChapters: 1100
 cover:
-  theme: /theme:extra-black-highlighter-theme
-  themeImage: default
-  title: 'SCP Series Ⅲ'
-  author: 'Volume 1'
-  #backgroundImage:
+    theme: /theme:extra-black-highlighter-theme
+    themeImage: default
+    title: "SCP Series Ⅲ"
+    author: "Volume 1"
+    #backgroundImage:
 output:
-  images:
-    width: 320
-    height: 320
-    quality: 15
-    jpegIfSizeLargerThan: 51200
+    images:
+        width: 320
+        height: 320
+        quality: 15
+        jpegIfSizeLargerThan: 51200
 exclude:
-  - /task-forces-complete-list
+    - /task-forces-complete-list
 ---
 
-
 ## 2000 to 2099
-
 
 <ul>
 <li><a href="/scp-2000">SCP-2000</a> - Deus Ex Machina</li>
@@ -126,7 +124,6 @@ exclude:
 </ul>
 
 ## 2000 to 2099 Tales
-
 
 <ul>
 <li><a href="/scp-2000">SCP-2000</a> - Deus Ex Machina
@@ -345,9 +342,7 @@ exclude:
 <li><a href="http://wanderers-library.wikidot.com/business-letter">Business Letter</a> (Wanderer's Library)</li>
 </ul>
 
-
 ## 2100 to 2199
-
 
 <ul>
 <li><a href="/scp-2100">SCP-2100</a> - Tripwire</li>
@@ -453,7 +448,6 @@ exclude:
 </ul>
 
 ## 2100 to 2199 Tales
-
 
 <ul>
 <li><a href="/scp-2100">SCP-2100</a> - Tripwire
@@ -642,9 +636,7 @@ exclude:
 <li><a href="/someareborntoendlessnight">Some Are Born To Endless Night</a></li>
 </ul>
 
-
 ## 2200 to 2299
-
 
 <ul>
 <li><a href="/scp-2200">SCP-2200</a> - Soulberg</li>
@@ -750,7 +742,6 @@ exclude:
 </ul>
 
 ## 2200 to 2299 Tales
-
 
 <ul>
 <li><a href="/scp-2201">SCP-2201</a> - Cross-Dimensional Barbershop
@@ -897,9 +888,7 @@ exclude:
 <li><a href="/reap-what-you-sew">Reap What You Sew</a></li>
 </ul>
 
-
 ## 2300 to 2399
-
 
 <ul>
 <li><a href="/scp-2300">SCP-2300</a> - Periodic Golems</li>
@@ -1005,7 +994,6 @@ exclude:
 </ul>
 
 ## 2300 to 2399 Tales
-
 
 <ul>
 <li><a href="/scp-2300">SCP-2300</a> - Periodic Golems
@@ -1200,9 +1188,7 @@ exclude:
 <li><a href="/the-last-man">The Last Man</a></li>
 </ul>
 
-
 ## 2400 to 2499
-
 
 <ul>
 <li><a href="/scp-2400">SCP-2400</a> - Temporal Dilation Facility</li>
@@ -1308,7 +1294,6 @@ exclude:
 </ul>
 
 ## 2400 to 2499 Tales
-
 
 <ul>
 <li><a href="/scp-2402">SCP-2402</a> - That Takes Me Back

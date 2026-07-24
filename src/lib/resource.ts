@@ -1,59 +1,58 @@
-
-import path from 'path';
-import crypto from 'crypto';
-import mime from 'mime';
-import sharp from 'sharp';
-import config from '../book-config.js';
-import { isProxiedUrl, fromMirrorUrl } from './kiwiki-cache.js';
-import { debug, getUrlObj } from './utils.js';
+import path from "path";
+import crypto from "crypto";
+import mime from "mime";
+import sharp from "sharp";
+import config from "../book-config.js";
+import { isProxiedUrl, fromMirrorUrl } from "./kiwiki-cache.js";
+import { debug, getUrlObj } from "./utils.js";
 
 // set the block untrusted env variable unless already explicitly set
 if (!process.env.VIPS_BLOCK_UNTRUSTED) {
-    process.env.VIPS_BLOCK_UNTRUSTED = "1";
+	process.env.VIPS_BLOCK_UNTRUSTED = "1";
 }
 
 let _baseOptions = undefined;
 function getCompressOptions() {
-    _baseOptions ||= config.util.extendDeep(
-        {
-            resizeOptions: {
-                fit: 'inside',
-                withoutEnlargement: true
-            },
-            jpegIfSizeLargerThan: 512000
-        },
-        config.get('output.images')
-    );
-    return _baseOptions;
+	_baseOptions ||= config.util.extendDeep(
+		{
+			resizeOptions: {
+				fit: "inside",
+				withoutEnlargement: true,
+			},
+			jpegIfSizeLargerThan: 512000,
+		},
+		config.get("output.images"),
+	);
+	return _baseOptions;
 }
 
 function uuid() {
-	return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
-		const r = (Math.random()*16)|0;
-		return (c === 'x' ? r : (r&0x3)|0x8).toString(16);
+	return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
+		const r = (Math.random() * 16) | 0;
+		return (c === "x" ? r : (r & 0x3) | 0x8).toString(16);
 	});
 }
 
 function md5(text) {
-	return 'x' + crypto.createHash('md5').update(text).digest('hex');
+	return "x" + crypto.createHash("md5").update(text).digest("hex");
 }
 
 function safeName(str) {
-	return str.replace(/[<>:"\/\\|?*\x00-\x1F]/g, '_');
+	return str.replace(/[<>:"\/\\|?*\x00-\x1F]/g, "_");
 }
 
-const folders = config.get('output.folders');
-const defaultOrigin = config.get('discovery.defaultOrigin', 'http://www.scpwiki.com');
+const folders = config.get("output.folders");
+const defaultOrigin = config.get("discovery.defaultOrigin", "http://www.scpwiki.com");
 const defaultUrlObj = new URL(defaultOrigin);
 
 /** @typedef {'local' | 'remote' | 'none' | 'maybe'} CacheType */
 
 /** @type {{local: 'local', remote: 'remote', none: 'none', maybe: 'maybe'}} */
 export const CacheEnum = {
-	local: 'local',
-	remote: 'remote',
-	none: 'none',
-	maybe: 'maybe'
+	local: "local",
+	remote: "remote",
+	none: "none",
+	maybe: "maybe",
 };
 
 /**
@@ -100,32 +99,19 @@ export default class Resource {
 		/** @type {CacheType} */
 		this.cache;
 
-		let {
-			url = '',
-			content,
-			id,
-			filename,
-			mimeType,
-			from = [],
-			cache = CacheEnum.none,
-			save = undefined,
-			remote = undefined,
-			excludeFromManifest = false,
-			depth = 0,
-			aliases = []
-		} = opts;
+		let { url = "", content, id, filename, mimeType, from = [], cache = CacheEnum.none, save = undefined, remote = undefined, excludeFromManifest = false, depth = 0, aliases = [] } = opts;
 
 		this.canononicalUrl = Resource.asCanononical(url);
 		this.id = id || md5(this.canononicalUrl);
-		this.mimeType = mimeType || mime.getType(url) || '';
+		this.mimeType = mimeType || mime.getType(url) || "";
 		// epub expects xhtml files
-		if (this.mimeType === 'text/html') {
-			this.mimeType = 'application/xhtml+xml';
+		if (this.mimeType === "text/html") {
+			this.mimeType = "application/xhtml+xml";
 		}
 
-		this.mimeType = this.mimeType.replace(/; charset=.*/, '');
+		this.mimeType = this.mimeType.replace(/; charset=.*/, "");
 
-		Object.assign(this, {url, content, excludeFromManifest, aliases, depth, cache});
+		Object.assign(this, { url, content, excludeFromManifest, aliases, depth, cache });
 		this.addBacklinks(...from);
 
 		// backwards compatibility just in case
@@ -137,14 +123,12 @@ export default class Resource {
 		}
 
 		// TODO wrap mime so it doesn't come up with stupid extensions
-		this.extension = (mime.getExtension(this.mimeType) || '')
-			.replace('jpeg', 'jpg')
-			.replace('mpga', 'mp3');
+		this.extension = (mime.getExtension(this.mimeType) || "").replace("jpeg", "jpg").replace("mpga", "mp3");
 
 		if (filename) {
 			filename = path.basename(filename, `.${this.extension}`);
 		}
-		this.filename = `${filename || this.id}${this.extension ? `.${this.extension}` : ''}`;
+		this.filename = `${filename || this.id}${this.extension ? `.${this.extension}` : ""}`;
 		if (!this.bookPath) {
 			this.bookPath = this._getBookPath();
 		}
@@ -154,31 +138,25 @@ export default class Resource {
 	 * @param {Resource} that
 	 */
 	merge(that) {
-		if (
-			(this.isPlaceholder && !that.isPlaceholder) ||
-			(!this.content && that.content)
-		) {
+		if ((this.isPlaceholder && !that.isPlaceholder) || (!this.content && that.content)) {
 			return that.merge(this);
 		}
 		// update content if that content is greater size
 		if (!that.content) {
 			// do nothing
-		} else if (
-			!this.content ||
-			this.content.length < that.content.length
-		) {
+		} else if (!this.content || this.content.length < that.content.length) {
 			this.content = that.content;
 		}
 
 		if (that.from.length > 0) {
-			this.from.push(...(that.from.filter(x => !this.from.includes(x))));
+			this.from.push(...that.from.filter((x) => !this.from.includes(x)));
 		}
 		if (that.aliases.length > 0) {
-			this.aliases.push(...(that.aliases.filter(x => !this.aliases.includes(x))));
+			this.aliases.push(...that.aliases.filter((x) => !this.aliases.includes(x)));
 		}
 		if (!this.mimeType && that.mimeType) {
-			const {id, mimeType, filename, extension, bookPath} = that;
-			Object.assign(this, {id, mimeType, filename, extension, bookPath});
+			const { id, mimeType, filename, extension, bookPath } = that;
+			Object.assign(this, { id, mimeType, filename, extension, bookPath });
 		}
 
 		this.depth = Math.min(this.depth, that.depth);
@@ -206,29 +184,29 @@ export default class Resource {
 			urls = urls[0];
 		}
 		const backlinks = urls
-			.filter(url => url && !url.startsWith('about') && !url.startsWith(':'))
-			.map(url => url && Resource.asCanononical(url))
-			.filter(url => !this.from.includes(url));
+			.filter((url) => url && !url.startsWith("about") && !url.startsWith(":"))
+			.map((url) => url && Resource.asCanononical(url))
+			.filter((url) => !this.from.includes(url));
 
 		this.from.push(...backlinks);
 	}
 	get isDataUrl() {
-		return this.url.startsWith('data:');
+		return this.url.startsWith("data:");
 	}
 	get isFont() {
-		return this.mimeType.startsWith('font');
+		return this.mimeType.startsWith("font");
 	}
 	get isCss() {
-		return this.extension === 'css';
+		return this.extension === "css";
 	}
 	get isImage() {
-		return this.mimeType.startsWith('image');
+		return this.mimeType.startsWith("image");
 	}
 	get isDoc() {
 		return /html|xml/.test(this.mimeType);
 	}
 	get shouldWrite() {
-		return (this.cache === CacheEnum.local) && !!this.content && !this.isDataUrl;
+		return this.cache === CacheEnum.local && !!this.content && !this.isDataUrl;
 	}
 	get shouldIncludeInManifest() {
 		return this.shouldWrite || this.cache === CacheEnum.remote;
@@ -280,18 +258,14 @@ export default class Resource {
 		}
 		this.cache = CacheEnum.remote;
 	}
-    setInvalid() {
-        this.cache = CacheEnum.none;
-    }
-	_getBookPath() {
-		const key = (this.isImage && 'images') ||
-			(this.isCss && 'css') ||
-			(this.isFont && 'fonts') ||
-			(this.isDoc && 'docs') ||
-			'default';
-		return path.posix.join(folders[key], this.filename).replace(/^\//, '');
+	setInvalid() {
+		this.cache = CacheEnum.none;
 	}
-    async compress(options = {}) {
+	_getBookPath() {
+		const key = (this.isImage && "images") || (this.isCss && "css") || (this.isFont && "fonts") || (this.isDoc && "docs") || "default";
+		return path.posix.join(folders[key], this.filename).replace(/^\//, "");
+	}
+	async compress(options = {}) {
 		const {
 			compress = true,
 			convertSVG = true,
@@ -300,12 +274,12 @@ export default class Resource {
 			quality = 70,
 			// 1mb
 			maxSize = 1024 * 1024,
-            jpegIfSizeLargerThan,
-			resizeOptions
+			jpegIfSizeLargerThan,
+			resizeOptions,
 		} = {
-            ...getCompressOptions(),
-			...options
-        };
+			...getCompressOptions(),
+			...options,
+		};
 
 		// skip compression if specified.
 		if (!compress) {
@@ -322,7 +296,7 @@ export default class Resource {
 		}
 
 		// don't compress the cover image
-		if (this.id === 'cover-image') {
+		if (this.id === "cover-image") {
 			return;
 		}
 
@@ -333,14 +307,14 @@ export default class Resource {
 
 		let shouldUsePng = /svg|gif|png|mng|apng|webp/i.test(this.extension);
 
-        if ((this.content.length || this.content.size) >= jpegIfSizeLargerThan) {
-            shouldUsePng = false;
-        }
+		if ((this.content.length || this.content.size) >= jpegIfSizeLargerThan) {
+			shouldUsePng = false;
+		}
 
 		await new Promise((resolve, reject) => {
 			sharp(this.content)
 				.resize(width, height, resizeOptions)
-				.jpeg({ quality, force: !shouldUsePng,  })
+				.jpeg({ quality, force: !shouldUsePng })
 				.png({ force: shouldUsePng })
 				.toBuffer((err, data, info) => {
 					if (err) {
@@ -350,33 +324,35 @@ export default class Resource {
 					this.content = data;
 					const oldExtension = this.extension;
 					this.mimeType = mime.getType(info.format);
-					this.extension = mime.getExtension(this.mimeType).replace('jpeg', 'jpg');
+					this.extension = mime.getExtension(this.mimeType).replace("jpeg", "jpg");
 					this.filename = `${path.basename(this.filename, `.${oldExtension}`)}.${this.extension}`;
 					resolve();
 				});
 		});
 	}
-    async tryDetectMimeType({defaultMimeType = 'application/octet-stream', timeoutMs = 15 * 1000, force = false } = {}) {
-        if (this.mimeType && !force) return this.mimeType;
+	async tryDetectMimeType({ defaultMimeType = "application/octet-stream", timeoutMs = 15 * 1000, force = false } = {}) {
+		if (this.mimeType && !force) return this.mimeType;
 
-        const controller = new AbortController();
-        const {signal} = controller;
-        let timer = setTimeout(() => { controller.abort(); }, timeoutMs);
-        try {
-            const response = await fetch(this.canononicalUrl, { method: 'head', signal });
-            const type = response.headers.get('content-type');
-            if (!response.ok || !type) {
-                this.mimeType = defaultMimeType;
-            } else {
-                this.mimeType = type.replace(/; charset=.*/, '');
-            }
-        } catch (error) {
-            this.mimeType = defaultMimeType;
-        } finally {
-            clearTimeout(timer);
-        }
-        return this.mimeType;
-    }
+		const controller = new AbortController();
+		const { signal } = controller;
+		let timer = setTimeout(() => {
+			controller.abort();
+		}, timeoutMs);
+		try {
+			const response = await fetch(this.canononicalUrl, { method: "head", signal });
+			const type = response.headers.get("content-type");
+			if (!response.ok || !type) {
+				this.mimeType = defaultMimeType;
+			} else {
+				this.mimeType = type.replace(/; charset=.*/, "");
+			}
+		} catch (error) {
+			this.mimeType = defaultMimeType;
+		} finally {
+			clearTimeout(timer);
+		}
+		return this.mimeType;
+	}
 	/**
 	 *
 	 * @param {import("puppeteer").HTTPResponse} response
@@ -384,19 +360,27 @@ export default class Resource {
 	static fromResponse(response) {
 		const opts = {
 			url: response.url(),
-			from: [(response.frame() || {url(){ return ''; }}).url()],
-			mimeType: response.headers()['content-type']
+			from: [
+				(
+					response.frame() || {
+						url() {
+							return "";
+						},
+					}
+				).url(),
+			],
+			mimeType: response.headers()["content-type"],
 		};
-		
+
 		// Quick fix for webp images returned as application/octet-stream
 		if (opts.url.endsWith(".webp")) {
-		    opts.mimeType = 'image/webp';
+			opts.mimeType = "image/webp";
 		}
 		// make sure original urls are asssociated with redirected versions
 		const request = response.request();
 		const redirectChain = request.redirectChain();
 		if (Array.isArray(redirectChain) && redirectChain.length > 0) {
-			opts.aliases = redirectChain.map(req => {
+			opts.aliases = redirectChain.map((req) => {
 				return Resource.asCanononical(req.url());
 			});
 		}
@@ -406,30 +390,30 @@ export default class Resource {
 		if (url instanceof Resource) {
 			return url.canononicalUrl;
 		}
-        if (isProxiedUrl(url)) {
-            url = fromMirrorUrl(url);
-        }
-        url = getUrlObj(url, defaultOrigin);
+		if (isProxiedUrl(url)) {
+			url = fromMirrorUrl(url);
+		}
+		url = getUrlObj(url, defaultOrigin);
 
-        // TODO FIXME HACK
+		// TODO FIXME HACK
 		// this is to normalize the URLs to the standard domain
 		if (url.host !== defaultUrlObj.host && /scp-wiki\.wikidot\.com|scpwiki\.com|scp-wiki\.net/.test(url.host)) {
 			url.host = defaultUrlObj.host;
 		}
 
-        if (!url.host) {
-            debug('Invalid URL in resource', url);
-        }
+		if (!url.host) {
+			debug("Invalid URL in resource", url);
+		}
 
-        // standardize wdfiles/scp as https
-        if (url.host?.endsWith('.wdfiles.com') || url.host?.endsWith('.wikidot.com') || url.host === defaultUrlObj.host) {
-            url.protocol = 'https:';
-        }
+		// standardize wdfiles/scp as https
+		if (url.host?.endsWith(".wdfiles.com") || url.host?.endsWith(".wikidot.com") || url.host === defaultUrlObj.host) {
+			url.protocol = "https:";
+		}
 
-		return `${url.protocol || 'http:'}//${url.host || ''}${url.pathname}`;
+		return `${url.protocol || "http:"}//${url.host || ""}${url.pathname}`;
 	}
 	get properties() {
-		return this.id === 'cover-image' ? ['cover-image'] : [];
+		return this.id === "cover-image" ? ["cover-image"] : [];
 	}
 	static get CacheEnum() {
 		return CacheEnum;

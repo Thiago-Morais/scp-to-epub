@@ -1,23 +1,20 @@
 export default {
 	async beforeParse() {
-		document.querySelector('.warning .bottom').remove();
-		document.querySelectorAll('span[style="font-size:120%;"]')
-			.forEach(el => {
-				if (
-					el.nextElementSibling &&
-					el.nextElementSibling.tagName === 'BR'
-				) {
-					el.nextElementSibling.remove();
-				}
-				el.outerHTML = `<h3>${el.innerHTML}</h3>`;
-			});
-		document.querySelectorAll('span[style="font-size:80%;"]')
-			.forEach(el => { el.outerHTML = `<p role="doc-subtitle">${el.innerHTML}</p>`; });
+		document.querySelector(".warning .bottom").remove();
+		document.querySelectorAll('span[style="font-size:120%;"]').forEach((el) => {
+			if (el.nextElementSibling && el.nextElementSibling.tagName === "BR") {
+				el.nextElementSibling.remove();
+			}
+			el.outerHTML = `<h3>${el.innerHTML}</h3>`;
+		});
+		document.querySelectorAll('span[style="font-size:80%;"]').forEach((el) => {
+			el.outerHTML = `<p role="doc-subtitle">${el.innerHTML}</p>`;
+		});
 	},
 	async afterParse() {
 		// HACK to manually add back some CSS. it's dumb
-		const el = document.createElement('style');
-		el.type = 'text/css';
+		const el = document.createElement("style");
+		el.type = "text/css";
 		el.innerHTML = `
 			.content-log {
 				display: inline-block;
@@ -40,6 +37,5 @@ export default {
 			}
 		`;
 		document.head.appendChild(el);
-
-	}
-}
+	},
+};

@@ -1,5 +1,3 @@
-
-
 <figure class="epub-figure scp-image-block">
 
 ![teambird2.jpg](http://scp-wiki.wdfiles.com/local--files/bird/teambird2.jpg)
@@ -13,9 +11,7 @@ Banner courtesy of the amazing <a href="http://www.wikidot.com/user:info/mendels
 Because somehow, Egyptian gods, the SPC universe, mysterious soul-vacuum devices, bad puns, and seagull scientists can all happily coexist in the same storyline. No wonder they called themselves Team Bird, the plot brainstorming must have been done while everyone was hella high.
 —<a href="http://www.wikidot.com/user:info/modulum" rel="nofollow">Modulum</a>, head honcho of [SCPDeclassified](/scpdeclassified)
 
-
 #### BE-Class "Migration" End-of-Consciousness Scenario
-
 
 <div style="text-align: justify; word-break: unset; font-style: italic;">
 
@@ -54,23 +50,19 @@ _Avian Division Head_
 
 ### REQUIRED READING
 
-* [SCP-3095 (Bird is the Word)](/scp-3095) by <a href="http://www.wikidot.com/user:info/not-a-seagull" rel="nofollow">not_a_seagull</a>
+- [SCP-3095 (Bird is the Word)](/scp-3095) by <a href="http://www.wikidot.com/user:info/not-a-seagull" rel="nofollow">not_a_seagull</a>
 
 ### PART ONE: Doomsday
-
 
 1. [SCP-3662 (The Doomsday Clock)](/scp-3662) by <a href="http://www.wikidot.com/user:info/ayers" rel="nofollow">Ayers</a>
 
 2. [SCP-3296 (The Drifter)](/scp-3296) by <a href="http://www.wikidot.com/user:info/not-a-seagull" rel="nofollow">not_a_seagull</a>
 
-
 3. Tale: [Join the Flock](/join-the-flock) by <a href="http://www.wikidot.com/user:info/not-a-seagull" rel="nofollow">not_a_seagull</a>Recommended: [SCP-2785](/scp-2785) by <a href="http://www.wikidot.com/user:info/not-a-seagull" rel="nofollow">not_a_seagull</a>
-
 
 4. Tale: [Tales of the Automaton: The Big Birdocalypse](/tales-of-the-automaton-the-big-birdocalypse) by <a href="http://www.wikidot.com/user:info/not-a-seagull" rel="nofollow">not_a_seagull</a>
 
 5. [SCP-3362 (A Forced Self-Insert)](/scp-3362) by <a href="http://www.wikidot.com/user:info/not-a-seagull" rel="nofollow">not_a_seagull</a></tbody>
-
 
 ### INTERLUDE
 
@@ -91,11 +83,11 @@ _Avian Division Head_
 
 #### Stories from the Team Bird Multiverse
 
-* GoI Format: [The Corncrake Of Destiny](/corncrake-of-destiny) by <a href="http://www.wikidot.com/user:info/uncle-nicolini" rel="nofollow">Uncle Nicolini</a>
+- GoI Format: [The Corncrake Of Destiny](/corncrake-of-destiny) by <a href="http://www.wikidot.com/user:info/uncle-nicolini" rel="nofollow">Uncle Nicolini</a>
 
-* [SCP-4688 (Manipulative Bike Helmets)](/scp-4688) by <a href="http://www.wikidot.com/user:info/not-a-seagull" rel="nofollow">not_a_seagull</a>
+- [SCP-4688 (Manipulative Bike Helmets)](/scp-4688) by <a href="http://www.wikidot.com/user:info/not-a-seagull" rel="nofollow">not_a_seagull</a>
 
-* Tale: [Eric's Journal](/erics-journal) by <a href="http://www.wikidot.com/user:info/not-a-seagull" rel="nofollow">not_a_seagull</a>
+- Tale: [Eric's Journal](/erics-journal) by <a href="http://www.wikidot.com/user:info/not-a-seagull" rel="nofollow">not_a_seagull</a>
 
 ## SEASON TWO
 
@@ -103,16 +95,15 @@ _Avian Division Head_
 
 #### A Team Bird Anthology
 
-* Tale: [The Scent of a Toaster](/the-scent-of-a-toaster) by <a href="http://www.wikidot.com/user:info/not-a-seagull" rel="nofollow">not_a_seagull</a>
+- Tale: [The Scent of a Toaster](/the-scent-of-a-toaster) by <a href="http://www.wikidot.com/user:info/not-a-seagull" rel="nofollow">not_a_seagull</a>
 
-* Tale: [My Empire of Birds](/my-empire-of-birds) by <a href="http://www.wikidot.com/user:info/not-a-seagull" rel="nofollow">not_a_seagull</a>
+- Tale: [My Empire of Birds](/my-empire-of-birds) by <a href="http://www.wikidot.com/user:info/not-a-seagull" rel="nofollow">not_a_seagull</a>
 
-* [SCP-4248 (Alphabet and Omega)](/scp-4248) by <a href="http://www.wikidot.com/user:info/not-a-seagull" rel="nofollow">not_a_seagull</a>
+- [SCP-4248 (Alphabet and Omega)](/scp-4248) by <a href="http://www.wikidot.com/user:info/not-a-seagull" rel="nofollow">not_a_seagull</a>
 
-* Tale: [Document recovered from a Parallel Universe](/document-recovered-from-a-parallel-universe) by <a href="http://www.wikidot.com/user:info/not-a-seagull" rel="nofollow">not_a_seagull</a>
+- Tale: [Document recovered from a Parallel Universe](/document-recovered-from-a-parallel-universe) by <a href="http://www.wikidot.com/user:info/not-a-seagull" rel="nofollow">not_a_seagull</a>
 
-* Prequel: [SCP-4795 (Feathered F(r)iends)](/scp-4795) by <a href="http://www.wikidot.com/user:info/floppyphoenix" rel="nofollow">FloppyPhoenix</a>
-
+- Prequel: [SCP-4795 (Feathered F(r)iends)](/scp-4795) by <a href="http://www.wikidot.com/user:info/floppyphoenix" rel="nofollow">FloppyPhoenix</a>
 
 <hr/>
 
@@ -127,6 +118,6 @@ EE-3570 will summarize the scenario for you, and the Avian Anthologies + Umbral 
 However, if you do have the time, we heavily recommend reading the rest of the material. It will give more context to this universe, and it's all really, _really_ good stuff!
 
 <sub>Hub created by <a href="http://www.wikidot.com/user:info/not-a-seagull" rel="nofollow">not_a_seagull</a>.</sub>  
-<sub>TEAM BIRD BEST TEAM</sub>  
+<sub>TEAM BIRD BEST TEAM</sub>
 
 </div>

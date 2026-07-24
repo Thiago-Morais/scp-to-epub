@@ -1,55 +1,53 @@
-import * as config from './config.js';
-import helpers from './helpers.js';
+import * as config from "./config.js";
+import helpers from "./helpers.js";
 
-function parseUrl(url) {
+function parseUrl(url) {}
 
-}
-
-const {ignorePaths, whitelist} = config.links;
+const { ignorePaths, whitelist } = config.links;
 
 function checkWhitelist(url) {
-	return whitelist.some(re => re.test(url.origin));
+	return whitelist.some((re) => re.test(url.origin));
 }
 
 export default async function () {
-    let {origin, pathname, href: pageUrl} = document.location;
+	let { origin, pathname, href: pageUrl } = document.location;
 
-    if (window.__epubCanonicalUrl) {
-        // console.debug('Using canonical url', window.__epubCanonicalUrl);
-        pageUrl = window.__epubCanonicalUrl;
-    }
+	if (window.__epubCanonicalUrl) {
+		// console.debug('Using canonical url', window.__epubCanonicalUrl);
+		pageUrl = window.__epubCanonicalUrl;
+	}
 
 	const links = new Map();
 
 	// get rid of interactive elements - should be gone already, but just in case
-	for (let el of helpers.$$('[onclick]')) {
-		el.removeAttribute('onclick');
+	for (let el of helpers.$$("[onclick]")) {
+		el.removeAttribute("onclick");
 	}
 
-	for (let el of helpers.$$('a:not([rel=nofollow])')) {
+	for (let el of helpers.$$("a:not([rel=nofollow])")) {
 		// no onclicks!
-		el.removeAttribute('onclick');
-		el.removeAttribute('target');
+		el.removeAttribute("onclick");
+		el.removeAttribute("target");
 
-		const href = el.getAttribute('href');
+		const href = el.getAttribute("href");
 		if (!href) {
-			console.log('Invalid anchor', el);
+			console.log("Invalid anchor", el);
 			if (el.hash) {
-				console.log('but does have hash, so update');
+				console.log("but does have hash, so update");
 				el.href = el.hash;
 			}
 			continue;
 		}
 
 		// invalid javascript link
-		if (href.startsWith('javascript')) {
-			const newEl = helpers.switchTag(el, 'span', false);
-			newEl.style.textDecoration = 'underline';
-			newEl.style.textDecorationStyle = 'dashed';
+		if (href.startsWith("javascript")) {
+			const newEl = helpers.switchTag(el, "span", false);
+			newEl.style.textDecoration = "underline";
+			newEl.style.textDecorationStyle = "dashed";
 			continue;
 		}
 
-		if (href.startsWith('fragment:')) {
+		if (href.startsWith("fragment:")) {
 			href = `/${href}`;
 		}
 
@@ -58,34 +56,34 @@ export default async function () {
 		let isExternal = !checkWhitelist(url);
 		// ignore externl links
 		if (isExternal) {
-			console.debug(`Skipped external link ${url}`)
+			console.debug(`Skipped external link ${url}`);
 			continue;
 		}
 
-		const isHash = url.hash && (url.pathname === pathname);
+		const isHash = url.hash && url.pathname === pathname;
 
 		// ignore hash
 		if (isHash) {
 			// normalize same page fragment links
-			if (!href.startsWith('#')) {
+			if (!href.startsWith("#")) {
 				// REVIEW this might cause bad drama later on
-				el.setAttribute('href', url.hash);
+				el.setAttribute("href", url.hash);
 			}
 			continue;
 		}
 
 		// don't include ignore links at all
-		const isIgnore = ignorePaths.some(prefix => url.pathname.startsWith(prefix));
+		const isIgnore = ignorePaths.some((prefix) => url.pathname.startsWith(prefix));
 		if (isIgnore) {
-			const newEl = helpers.switchTag(el, 'span');
-			newEl.removeAttribute('href');
-			newEl.style.textDecoration = 'underline';
+			const newEl = helpers.switchTag(el, "span");
+			newEl.removeAttribute("href");
+			newEl.style.textDecoration = "underline";
 			continue;
 		}
 
 		// if absolute url make relative
 		if (href.startsWith(url.origin)) {
-			el.setAttribute('href', `${url.pathname}${url.hash}`.replace(/^\//, ''));
+			el.setAttribute("href", `${url.pathname}${url.hash}`.replace(/^\//, ""));
 		}
 
 		links.set(url.toString(), url);
@@ -94,9 +92,9 @@ export default async function () {
 		if (window.registerLink) {
 			try {
 				await window.registerLink({
-					type: 'link',
+					type: "link",
 					title: el.textContent,
-					url
+					url,
 				});
 				// not doing here anymore
 				//el.setAttribute('href', resp);
@@ -104,10 +102,9 @@ export default async function () {
 				console.error(err);
 			}
 		}
-
 	}
-	for (let el of helpers.$$(document, 'iframe')) {
-		const {origin, href: pageHref} = document.location;
+	for (let el of helpers.$$(document, "iframe")) {
+		const { origin, href: pageHref } = document.location;
 		const url = new URL(el.src, pageHref);
 		const isExternal = !checkWhitelist(url);
 		if (isExternal) {
@@ -117,6 +114,6 @@ export default async function () {
 			return;
 		}
 	}
-	console.log('Found these links', [...links.values()].map(u => `${u.pathname}${u.hash}`).join(','));
+	console.log("Found these links", [...links.values()].map((u) => `${u.pathname}${u.hash}`).join(","));
 	return [...links.values()];
 }

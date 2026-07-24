@@ -1,9 +1,9 @@
 ---
 title: SCP Pixel Art Collab
 cover:
-  path: 'books/pixel-art-collab.png'
+    path: "books/pixel-art-collab.png"
 preface: |
-  This ebook is a compilation of the pixel art from the <a href="https://korrobka.github.io/scpcollab">SCP Pixel Art Collab</a> and their associated SCP articles. It's typeset using <a href="http://www.kreativekorp.com/software/fonts/fairfax.shtml">Fairfax</a> by Kreative Software (SIL Open Font License).
+    This ebook is a compilation of the pixel art from the <a href="https://korrobka.github.io/scpcollab">SCP Pixel Art Collab</a> and their associated SCP articles. It's typeset using <a href="http://www.kreativekorp.com/software/fonts/fairfax.shtml">Fairfax</a> by Kreative Software (SIL Open Font License).
 
 maxDepth: 0
 maxChapters: 500
@@ -17,157 +17,156 @@ output:
             withoutEnlargement: false
 
 additionalResources:
-  - url: https://raw.githubusercontent.com/kreativekorp/open-relay/master/Fairfax/Fairfax.ttf
-    filename: Fairfax.ttf
-  - url: https://raw.githubusercontent.com/kreativekorp/open-relay/master/Fairfax/FairfaxBold.ttf
-    filename: FairfaxBold.ttf
-  - url: https://raw.githubusercontent.com/kreativekorp/open-relay/master/Fairfax/FairfaxItalic.ttf
-    filename: FairfaxItalic.ttf
-  - url: https://raw.githubusercontent.com/kreativekorp/open-relay/master/Fairfax/FairfaxSerif.ttf
-    filename: FairfaxSerif.ttf
+    - url: https://raw.githubusercontent.com/kreativekorp/open-relay/master/Fairfax/Fairfax.ttf
+      filename: Fairfax.ttf
+    - url: https://raw.githubusercontent.com/kreativekorp/open-relay/master/Fairfax/FairfaxBold.ttf
+      filename: FairfaxBold.ttf
+    - url: https://raw.githubusercontent.com/kreativekorp/open-relay/master/Fairfax/FairfaxItalic.ttf
+      filename: FairfaxItalic.ttf
+    - url: https://raw.githubusercontent.com/kreativekorp/open-relay/master/Fairfax/FairfaxSerif.ttf
+      filename: FairfaxSerif.ttf
 customCSS: |
-  @font-face {
-    font-family: 'Fairfax Serif';
-    src: url('fonts/FairfaxSerif.ttf') format('truetype');
-    font-weight: 500;
-    font-style: normal;
-  }
-
-  @font-face {
+    @font-face {
       font-family: 'Fairfax Serif';
-      src: url('fonts/FairfaxItalic.ttf') format('truetype');
-      font-weight: 500;
-      font-style: italic;
-  }
-
-  @font-face {
-      font-family: 'Fairfax';
-      src: url('fonts/Fairfax.ttf') format('truetype');
+      src: url('fonts/FairfaxSerif.ttf') format('truetype');
       font-weight: 500;
       font-style: normal;
-  }
+    }
 
-  @font-face {
-      font-family: 'Fairfax';
-      src: url('fonts/FairfaxBold.ttf') format('truetype');
-      font-weight: bold;
-      font-style: normal;
-  }
+    @font-face {
+        font-family: 'Fairfax Serif';
+        src: url('fonts/FairfaxItalic.ttf') format('truetype');
+        font-weight: 500;
+        font-style: italic;
+    }
 
-  @font-face {
-      font-family: 'Fairfax';
-      src: url('fonts/FairfaxItalic.ttf') format('truetype');
-      font-weight: 500;
-      font-style: italic;
-  }
+    @font-face {
+        font-family: 'Fairfax';
+        src: url('fonts/Fairfax.ttf') format('truetype');
+        font-weight: 500;
+        font-style: normal;
+    }
 
-  body, p, strong, section, div {
-      font-family: 'Fairfax', monospace !important;
-  }
+    @font-face {
+        font-family: 'Fairfax';
+        src: url('fonts/FairfaxBold.ttf') format('truetype');
+        font-weight: bold;
+        font-style: normal;
+    }
 
-  h1, h2, h3, h4, h5, h6 {
-      font-family: 'Fairfax', monospace !important;
-      font-weight: bold;
-  }
+    @font-face {
+        font-family: 'Fairfax';
+        src: url('fonts/FairfaxItalic.ttf') format('truetype');
+        font-weight: 500;
+        font-style: italic;
+    }
 
-  mark, .redacted, s, ins, del {
-      font-family: 'Fairfax', monospace !important;
-  }
+    body, p, strong, section, div {
+        font-family: 'Fairfax', monospace !important;
+    }
 
-  pre, code, samp, kbd, var, .monospace {
-      font-family: 'Fairfax Serif', monospace !important;
-  }
-  blockquote p, .epub-collapse-header {
-      font-family: 'Fairfax', monospace !important;
-  }
+    h1, h2, h3, h4, h5, h6 {
+        font-family: 'Fairfax', monospace !important;
+        font-weight: bold;
+    }
 
-  img {
-      image-rendering: pixelated !important;
-  }
+    mark, .redacted, s, ins, del {
+        font-family: 'Fairfax', monospace !important;
+    }
 
-  .pixel-art-figure {
+    pre, code, samp, kbd, var, .monospace {
+        font-family: 'Fairfax Serif', monospace !important;
+    }
+    blockquote p, .epub-collapse-header {
+        font-family: 'Fairfax', monospace !important;
+    }
 
-  }
+    img {
+        image-rendering: pixelated !important;
+    }
 
-  .pixel-art-list {
-      text-align: center;
-  }
+    .pixel-art-figure {
 
-  .pixel-art-link {
-      width: 25%;
-      display: inline-block;
-      margin: 0;
-      padding: 0;
-      page-break-inside: avoid;
-      break-inside: avoid;
-  }
-  .pixel-art-link img {
-      width: 100%;
-  }
+    }
 
-  [role="doc-part"] [role="doc-subtitle"] {
-    display: none;
-  }
+    .pixel-art-list {
+        text-align: center;
+    }
 
-  @supports (display: grid) {
-      .pixel-art-list {
-          display: grid;
-          grid-template-columns: repeat(4, 1fr);
-      }
-      .pixel-art-link {
-          width: 100%;
-          display: block;
-          grid-column: span 2;
-      }
-      .pixel-art-link:nth-last-child(1):nth-child(odd) {
-          grid-column: 2 / span 2;
-      }
+    .pixel-art-link {
+        width: 25%;
+        display: inline-block;
+        margin: 0;
+        padding: 0;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+    .pixel-art-link img {
+        width: 100%;
+    }
 
-      .chapter-meta ul {
-          display: grid;
-          grid-template-columns: max-content;
-          justify-content: center;
-      }
+    [role="doc-part"] [role="doc-subtitle"] {
+      display: none;
+    }
 
-      .chapter-meta li {
-          width: 100%;
-      }
-  }
+    @supports (display: grid) {
+        .pixel-art-list {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+        }
+        .pixel-art-link {
+            width: 100%;
+            display: block;
+            grid-column: span 2;
+        }
+        .pixel-art-link:nth-last-child(1):nth-child(odd) {
+            grid-column: 2 / span 2;
+        }
+
+        .chapter-meta ul {
+            display: grid;
+            grid-template-columns: max-content;
+            justify-content: center;
+        }
+
+        .chapter-meta li {
+            width: 100%;
+        }
+    }
 
 hooks:
-  ### On every page load inject this javascript code before anything else
-  newDocument: 'window.pixelArtCollabCredits={"dr-clef-s-proposal":"@Snarfermans","shaggydredlocks-proposal":"@thxsprites","jonathan-ball-s-proposal":"@Dan13195022","church-of-the-broken-god-hub":"@LiterallyInsect","scp-002":"@Snarfermans","scp-008":"@fossilbro","scp-013":"@ElMetallico1","scp-014-j":"@theodote_","scp-015":"@Snarfermans","scp-017":"@Kiyohimefuck","scp-019":"@Kiyohimefuck","scp-027":"@George_the_Rat","scp-028":"@kartonnnyi","scp-031":"@SnugBoat11","scp-033":"@ElMetallico1","scp-035":"@Oroshibu","scp-041":"@ElMetallico1","scp-048":"@Zushi3DHero","scp-049":"@Kiyohimefuck","scp-055":"@Dan13195022","scp-058":"@Lord_SForcer","scp-060":"@Snarfermans","scp-079":"@thxsprites","scp-085":"@Snarfermans","scp-087":"@Snarfermans","scp-093":"@thxsprites","scp-095":"@FinlalDithering","scp-096":"@Oroshibu","scp-100":"@retardalliator","scp-106":"@Oroshibu","scp-117":"@FinlalDithering","scp-122":"@Kiyohimefuck","scp-127":"@SnugBoat11","scp-134":"@EssenceArtThing","scp-140":"@SnugBoat11","scp-169":"@QavardaQ","scp-173":"@SnugBoat11","scp-178":"@Zushi3DHero","scp-179":"@George_the_Rat","scp-191":"@George_the_Rat","scp-198":"@Dan13195022","scp-200":"Fridge","scp-205":"@Snarfermans","scp-217":"@Kiyohimefuck","scp-229":"@kartonnnyi","scp-231":"@Snarfermans","scp-258":"Fridge","scp-294":"@Snarfermans","scp-297":"@FinlalDithering","scp-306":"@pillbagz","scp-330":"@EssenceArtThing","scp-335":"@FinlalDithering","scp-339":"GooGroker","scp-348":"@SUSpixelart","scp-354":"@Snarfermans","scp-395":"@r_bitor","scp-407":"@George_the_Rat","scp-420":"Joyboy","scp-426":"@Snarfermans","scp-432":"@Snarfermans","scp-439":"@Kiyohimefuck","scp-478":"@itstherealzyph","scp-490":"Scary Lemon","scp-500":"@Ozzioniz","scp-507":"@George_the_Rat","scp-511":"@SnugBoat11","scp-513":"@Oroshibu","scp-525":"@Snarfermans","scp-527":"@khjappe","scp-529":"@FinlalDithering","scp-575":"@George_the_Rat","scp-597":"@EmfflesTWO","scp-603":"@Zushi3DHero","scp-610":"@Snarfermans","scp-633":"@Rafux1","scp-666":"@Rafux1","scp-666-j":"@Snarfermans","scp-679":"@pillbagz","scp-681":"@Lyim_pxl","scp-682":"@IdleTrashCan","scp-686":"@r_bitor","scp-701":"@SUSpixelart","scp-718":"@Kiyohimefuck","scp-745":"@Snarfermans","scp-774":"@SnugBoat11","scp-804":"@Snarfermans","scp-808":"@Snarfermans","scp-826":"@_Xalum","scp-835":"@Snarfermans","scp-862":"@_Xalum","scp-876":"@duckonaut","scp-882":"@SnugBoat11","scp-895":"@Kiyohimefuck","scp-939":"@fossilbro","scp-951":"@kartonnnyi","scp-965":"@Snarfermans","scp-966":"@Oroshibu","scp-983":"@Snarfermans","scp-999":"@DankShamwow","scp-1000":"Joyboy","scp-1004":"Scary Lemon","scp-1032":"@Ozzioniz","scp-1036":"@Snarfermans","scp-1038":"@Smallpryv","scp-1047":"@ElMetallico1","scp-1072":"@Zushi3DHero","scp-1077":"Joyboy","scp-1078":"@Zushi3DHero","scp-1123":"@aneckdope","scp-1150":"@Ozzioniz","scp-1155":"@Snarfermans","scp-1190":"Scary Lemon","scp-1247":"@zedoffrus","scp-1269":"@George_the_Rat","scp-1341":"@Snarfermans","scp-1350":"@Kiyohimefuck","scp-1356":"@duckonaut","scp-1423":"Shroombus","scp-1461":"@Snarfermans","scp-1471":"@thxsprites","scp-1499":"@Mottley_","scp-1507":"@SnugBoat11","scp-1528":"@fossilbro","scp-1616":"@SnugBoat11","scp-1631":"@kartonnnyi","scp-1657":"@zedoffrus","scp-1667":"@_Xalum","scp-1669":"@Fusionnist","scp-1678":"Tamaryn","scp-1686":"@Fusionnist","scp-1689":"@Snarfermans","scp-1762":"@_Xalum","scp-1782":"@SnugBoat11","scp-1867":"@QavardaQ","scp-1875":"@SnugBoat11","scp-1898":"@Snarfermans","scp-1961":"@Kiyohimefuck","scp-1981":"@SnugBoat11","scp-2006":"@Lyim_pxl","scp-2014":"weenus","scp-2020":"@Snarfermans","scp-2029":"@DankShamwow","scp-2059":"@Kiyohimefuck","scp-2076":"Scary Lemon","scp-2089":"@pillbagz","scp-2131":"@khjappe","scp-2137":"@Oskartio15","scp-2162":"GooGroker","scp-2172":"@Zushi3DHero","scp-2174":"@Zushi3DHero","scp-2194":"@Ozzioniz","scp-2200":"@SnugBoat11","scp-2206":"@SnugBoat11","scp-2212":"@Kiyohimefuck","scp-2219":"@kartonnnyi","scp-2262":"@Zushi3DHero","scp-2295":"@sissi636","scp-2316":"@Snarfermans","scp-2317":"@EmfflesTWO","scp-2399":"@Snarfermans","scp-2429":"@Kiyohimefuck","scp-2467":"@SnugBoat11","scp-2521":"@Snarfermans","scp-2589":"@SnugBoat11","scp-2614":"@LiterallyInsect","scp-2635":"@neibern__","scp-2649":"@neibern__","scp-2662":"GooGroker","scp-2669":"@Snarfermans","scp-2700":"@George_the_Rat","scp-2718":"@George_the_Rat","scp-2719":"@Snarfermans","scp-2740":"@SnugBoat11","scp-2782":"@SnugBoat11","scp-2864":"Scary Lemon","scp-2966":"@theonetruegarbo","scp-2980":"@AGenericPan","scp-3000":"@Snarfermans","scp-3001":"@SnugBoat11","scp-3008":"@Snarfermans","scp-3045":"@SnugBoat11","scp-3067":"@duckonaut","scp-3078":"@zedoffrus","scp-3125":"@kartonnnyi","scp-3137":"@Zushi3DHero","scp-3166":"@zedoffrus","scp-3199":"@thxsprites","scp-3211":"@duckonaut","scp-3242":"@Rafux1","scp-3338":"@SnugBoat11","scp-3349":"@Zushi3DHero","scp-3456":"@Snarfermans","scp-3512":"@SnugBoat11","scp-3515":"@SnugBoat11","scp-3521":"@khjappe","scp-3531":"@FinlalDithering","scp-3565":"@Rafux1","scp-3604":"Scary Lemon","scp-3671":"@DankShamwow","scp-3688":"@LiterallyInsect","scp-3760":"@Ozzioniz","scp-3792":"weenus","scp-3890":"@_Xalum","scp-3935":"@SnugBoat11","scp-4001":"weenus","scp-4010":"Scary Lemon","scp-4022":"@SnugBoat11","scp-4187":"@Zorochase","scp-4242":"@Snarfermans","scp-4319":"Scary Lemon","scp-4393":"@_Xalum","scp-4420":"Scary Lemon","scp-4443":"@aneckdope","scp-4885":"@Dan13195022","scp-4999":"@Snarfermans","scp-j":"@kartonnnyi"};'
-  ### after formatting the page run this code in the browser
-  afterFormat: |
-    (async function afterFormat () {
-        const pageName = WIKIREQUEST.info.pageUnixName;
-        // check if exists
-        const exists = await new Promise((resolve, reject) => {
-            const img = new Image();
-            img.addEventListener('error', evt => { resolve(false); });
-            img.addEventListener('load', () => {
-                resolve(!!img.naturalWidth);
+    ### On every page load inject this javascript code before anything else
+    newDocument: 'window.pixelArtCollabCredits={"dr-clef-s-proposal":"@Snarfermans","shaggydredlocks-proposal":"@thxsprites","jonathan-ball-s-proposal":"@Dan13195022","church-of-the-broken-god-hub":"@LiterallyInsect","scp-002":"@Snarfermans","scp-008":"@fossilbro","scp-013":"@ElMetallico1","scp-014-j":"@theodote_","scp-015":"@Snarfermans","scp-017":"@Kiyohimefuck","scp-019":"@Kiyohimefuck","scp-027":"@George_the_Rat","scp-028":"@kartonnnyi","scp-031":"@SnugBoat11","scp-033":"@ElMetallico1","scp-035":"@Oroshibu","scp-041":"@ElMetallico1","scp-048":"@Zushi3DHero","scp-049":"@Kiyohimefuck","scp-055":"@Dan13195022","scp-058":"@Lord_SForcer","scp-060":"@Snarfermans","scp-079":"@thxsprites","scp-085":"@Snarfermans","scp-087":"@Snarfermans","scp-093":"@thxsprites","scp-095":"@FinlalDithering","scp-096":"@Oroshibu","scp-100":"@retardalliator","scp-106":"@Oroshibu","scp-117":"@FinlalDithering","scp-122":"@Kiyohimefuck","scp-127":"@SnugBoat11","scp-134":"@EssenceArtThing","scp-140":"@SnugBoat11","scp-169":"@QavardaQ","scp-173":"@SnugBoat11","scp-178":"@Zushi3DHero","scp-179":"@George_the_Rat","scp-191":"@George_the_Rat","scp-198":"@Dan13195022","scp-200":"Fridge","scp-205":"@Snarfermans","scp-217":"@Kiyohimefuck","scp-229":"@kartonnnyi","scp-231":"@Snarfermans","scp-258":"Fridge","scp-294":"@Snarfermans","scp-297":"@FinlalDithering","scp-306":"@pillbagz","scp-330":"@EssenceArtThing","scp-335":"@FinlalDithering","scp-339":"GooGroker","scp-348":"@SUSpixelart","scp-354":"@Snarfermans","scp-395":"@r_bitor","scp-407":"@George_the_Rat","scp-420":"Joyboy","scp-426":"@Snarfermans","scp-432":"@Snarfermans","scp-439":"@Kiyohimefuck","scp-478":"@itstherealzyph","scp-490":"Scary Lemon","scp-500":"@Ozzioniz","scp-507":"@George_the_Rat","scp-511":"@SnugBoat11","scp-513":"@Oroshibu","scp-525":"@Snarfermans","scp-527":"@khjappe","scp-529":"@FinlalDithering","scp-575":"@George_the_Rat","scp-597":"@EmfflesTWO","scp-603":"@Zushi3DHero","scp-610":"@Snarfermans","scp-633":"@Rafux1","scp-666":"@Rafux1","scp-666-j":"@Snarfermans","scp-679":"@pillbagz","scp-681":"@Lyim_pxl","scp-682":"@IdleTrashCan","scp-686":"@r_bitor","scp-701":"@SUSpixelart","scp-718":"@Kiyohimefuck","scp-745":"@Snarfermans","scp-774":"@SnugBoat11","scp-804":"@Snarfermans","scp-808":"@Snarfermans","scp-826":"@_Xalum","scp-835":"@Snarfermans","scp-862":"@_Xalum","scp-876":"@duckonaut","scp-882":"@SnugBoat11","scp-895":"@Kiyohimefuck","scp-939":"@fossilbro","scp-951":"@kartonnnyi","scp-965":"@Snarfermans","scp-966":"@Oroshibu","scp-983":"@Snarfermans","scp-999":"@DankShamwow","scp-1000":"Joyboy","scp-1004":"Scary Lemon","scp-1032":"@Ozzioniz","scp-1036":"@Snarfermans","scp-1038":"@Smallpryv","scp-1047":"@ElMetallico1","scp-1072":"@Zushi3DHero","scp-1077":"Joyboy","scp-1078":"@Zushi3DHero","scp-1123":"@aneckdope","scp-1150":"@Ozzioniz","scp-1155":"@Snarfermans","scp-1190":"Scary Lemon","scp-1247":"@zedoffrus","scp-1269":"@George_the_Rat","scp-1341":"@Snarfermans","scp-1350":"@Kiyohimefuck","scp-1356":"@duckonaut","scp-1423":"Shroombus","scp-1461":"@Snarfermans","scp-1471":"@thxsprites","scp-1499":"@Mottley_","scp-1507":"@SnugBoat11","scp-1528":"@fossilbro","scp-1616":"@SnugBoat11","scp-1631":"@kartonnnyi","scp-1657":"@zedoffrus","scp-1667":"@_Xalum","scp-1669":"@Fusionnist","scp-1678":"Tamaryn","scp-1686":"@Fusionnist","scp-1689":"@Snarfermans","scp-1762":"@_Xalum","scp-1782":"@SnugBoat11","scp-1867":"@QavardaQ","scp-1875":"@SnugBoat11","scp-1898":"@Snarfermans","scp-1961":"@Kiyohimefuck","scp-1981":"@SnugBoat11","scp-2006":"@Lyim_pxl","scp-2014":"weenus","scp-2020":"@Snarfermans","scp-2029":"@DankShamwow","scp-2059":"@Kiyohimefuck","scp-2076":"Scary Lemon","scp-2089":"@pillbagz","scp-2131":"@khjappe","scp-2137":"@Oskartio15","scp-2162":"GooGroker","scp-2172":"@Zushi3DHero","scp-2174":"@Zushi3DHero","scp-2194":"@Ozzioniz","scp-2200":"@SnugBoat11","scp-2206":"@SnugBoat11","scp-2212":"@Kiyohimefuck","scp-2219":"@kartonnnyi","scp-2262":"@Zushi3DHero","scp-2295":"@sissi636","scp-2316":"@Snarfermans","scp-2317":"@EmfflesTWO","scp-2399":"@Snarfermans","scp-2429":"@Kiyohimefuck","scp-2467":"@SnugBoat11","scp-2521":"@Snarfermans","scp-2589":"@SnugBoat11","scp-2614":"@LiterallyInsect","scp-2635":"@neibern__","scp-2649":"@neibern__","scp-2662":"GooGroker","scp-2669":"@Snarfermans","scp-2700":"@George_the_Rat","scp-2718":"@George_the_Rat","scp-2719":"@Snarfermans","scp-2740":"@SnugBoat11","scp-2782":"@SnugBoat11","scp-2864":"Scary Lemon","scp-2966":"@theonetruegarbo","scp-2980":"@AGenericPan","scp-3000":"@Snarfermans","scp-3001":"@SnugBoat11","scp-3008":"@Snarfermans","scp-3045":"@SnugBoat11","scp-3067":"@duckonaut","scp-3078":"@zedoffrus","scp-3125":"@kartonnnyi","scp-3137":"@Zushi3DHero","scp-3166":"@zedoffrus","scp-3199":"@thxsprites","scp-3211":"@duckonaut","scp-3242":"@Rafux1","scp-3338":"@SnugBoat11","scp-3349":"@Zushi3DHero","scp-3456":"@Snarfermans","scp-3512":"@SnugBoat11","scp-3515":"@SnugBoat11","scp-3521":"@khjappe","scp-3531":"@FinlalDithering","scp-3565":"@Rafux1","scp-3604":"Scary Lemon","scp-3671":"@DankShamwow","scp-3688":"@LiterallyInsect","scp-3760":"@Ozzioniz","scp-3792":"weenus","scp-3890":"@_Xalum","scp-3935":"@SnugBoat11","scp-4001":"weenus","scp-4010":"Scary Lemon","scp-4022":"@SnugBoat11","scp-4187":"@Zorochase","scp-4242":"@Snarfermans","scp-4319":"Scary Lemon","scp-4393":"@_Xalum","scp-4420":"Scary Lemon","scp-4443":"@aneckdope","scp-4885":"@Dan13195022","scp-4999":"@Snarfermans","scp-j":"@kartonnnyi"};'
+    ### after formatting the page run this code in the browser
+    afterFormat: |
+        (async function afterFormat () {
+            const pageName = WIKIREQUEST.info.pageUnixName;
+            // check if exists
+            const exists = await new Promise((resolve, reject) => {
+                const img = new Image();
+                img.addEventListener('error', evt => { resolve(false); });
+                img.addEventListener('load', () => {
+                    resolve(!!img.naturalWidth);
+                });
+                img.src = `https://korrobka.github.io/scpcollab/img/scp/${pageName}.gif`;
             });
-            img.src = `https://korrobka.github.io/scpcollab/img/scp/${pageName}.gif`;
-        });
-        
-        if (!exists) {
-            return;
-        }
-        
-        const credit = window.pixelArtCollabCredits[pageName] || 'by SCP Pixel Art Collab';
-        const caption = `-- Pixel art by ${credit.startsWith('@') ?  `<a href="https://twitter.com/${credit}" rel="nofollow">${credit}</a>` : credit}`; 
-        
-        if (!credit) {
-            console.debug('Unknown pixel art');
-        }
-        
-        document.querySelector('#main-content').insertAdjacentHTML('afterbegin', `<figure class="epub-figure scp-image-block pixel-art-figure">
-            <img src="https://korrobka.github.io/scpcollab/img/scp/${pageName}.gif" alt="pixel art image of ${pageName}" class="image pixel-art-image" width="480" height="480" style="image-rendering: pixelated" />
-            <figcaption class="scp-image-caption">${caption}</figcaption>
-        </figure>`);
-    })()
-
+            
+            if (!exists) {
+                return;
+            }
+            
+            const credit = window.pixelArtCollabCredits[pageName] || 'by SCP Pixel Art Collab';
+            const caption = `-- Pixel art by ${credit.startsWith('@') ?  `<a href="https://twitter.com/${credit}" rel="nofollow">${credit}</a>` : credit}`; 
+            
+            if (!credit) {
+                console.debug('Unknown pixel art');
+            }
+            
+            document.querySelector('#main-content').insertAdjacentHTML('afterbegin', `<figure class="epub-figure scp-image-block pixel-art-figure">
+                <img src="https://korrobka.github.io/scpcollab/img/scp/${pageName}.gif" alt="pixel art image of ${pageName}" class="image pixel-art-image" width="480" height="480" style="image-rendering: pixelated" />
+                <figcaption class="scp-image-caption">${caption}</figcaption>
+            </figure>`);
+        })()
 ---
 
 ## SCP-001 PROPOSALS
@@ -417,55 +416,56 @@ hooks:
 </div>
 
 #### Credits
-*   [@aneckdope](https://twitter.com/aneckdope){rel=nofollow} ~ 1123; 4443.
-*   [@DankShamwow](https://twitter.com/DankShamwow){rel=nofollow} ~ 999; 2029; 3671.
-*   [@Zorochase](https://twitter.com/Zorochase){rel=nofollow} ~ 4187.
-*   [@pillbagz](https://twitter.com/pillbagz){rel=nofollow} ~ 306; 679; 2089.
-*   [@duckonaut](https://twitter.com/duckonaut){rel=nofollow} ~ 876; 1356; 3211; 3067.
-*   [@ElMetallico1](https://twitter.com/ElMetallico1){rel=nofollow} ~ 013; 033; 041; 1047.
-*   [@EmfflesTWO](https://twitter.com/EmfflesTWO){rel=nofollow} ~ 597; 2317.
-*   [@EssenceArtThing](https://twitter.com/EssenceArtThing){rel=nofollow} ~ 134; 330.
-*   [@kartonnnyi](https://twitter.com/kartonnnyi){rel=nofollow} ~ 028; 229; 951; 1631; 2219; 3125; _j.
-*   [@FinlalDithering](https://twitter.com/FinlalDithering){rel=nofollow} ~ 095; 117; 297; 335; 529; 3531.
-*   [@fossilbro](https://twitter.com/fossilbro){rel=nofollow} ~ 008; 939; 1528.
-*   Fridge ~ 200; 258.
-*   [@Fusionnist](https://twitter.com/Fusionnist){rel=nofollow} ~ 1669; 1686.
-*   [@theonetruegarbo](https://twitter.com/theonetruegarbo){rel=nofollow} ~ 2966.
-*   [@retardalliator](https://twitter.com/retardalliator){rel=nofollow} ~ 100.
-*   GooGroker ~ 339; 2162; 2662.
-*   [@khjappe](https://twitter.com/khjappe){rel=nofollow} ~ 527; 2131; 3521.
-*   [@IdleTrashCan](https://twitter.com/IdleTrashCan){rel=nofollow} ~ 682.
-*   [@LiterallyInsect](https://twitter.com/LiterallyInsect){rel=nofollow} ~ 2614; 3688; 001-Broken God.
-*   [@Oskartio15](https://twitter.com/Oskartio15){rel=nofollow} ~ 2137.
-*   Joyboy ~ 420; 1000; 1077.
-*   [@QavardaQ](https://twitter.com/QavardaQ){rel=nofollow} ~ 169; 1867.
-*   [@Kiyohimefuck](https://twitter.com/Kiyohimefuck){rel=nofollow} ~ 7; 017; 019; 049; 122; 217; 439; 718; 895; 1350; 1961; 2059; 2212; 2429.
-*   [@Rafux1](https://twitter.com/Rafux1){rel=nofollow} ~ 34; 633; 666; 3242; 3565.
-*   [@Lyim_pxl](https://twitter.com/Lyim_pxl){rel=nofollow} ~ 681; 2006.
-*   [@ManiHACKManfred](https://twitter.com/ManiHACKManfred){rel=nofollow} ~ 2980.
-*   [@AGenericPan](https://twitter.com/AGenericPan){rel=nofollow} ~ 2980.
-*   [@Mottley_](https://twitter.com/Mottley_){rel=nofollow} ~ 1499.
-*   [@Ozzioniz](https://twitter.com/Ozzioniz){rel=nofollow} ~ 500; 1032; 1150; 2194; 3760.
-*   [@neibern__](https://twitter.com/neibern__){rel=nofollow} ~ 2635; 2649.
-*   [@Oroshibu](https://twitter.com/Oroshibu){rel=nofollow} ~ 035; 096; 106; 513; 966.
-*   [@Dan13195022](https://twitter.com/Dan13195022){rel=nofollow} ~ 055; 198; 4885; 001-Papers.
-*   [@itstherealzyph](https://twitter.com/itstherealzyph){rel=nofollow} ~ 478.
-*   [@r_bitor](https://twitter.com/r_bitor){rel=nofollow} ~ 395; 686.
-*   Scary Lemon ~ 338; 490; 1004; 1190; 2076; 2864; 3604; 4010; 4319; 4364; 4420.
-*   Shroombus ~ 1423.
-*   [@sissi636](https://twitter.com/sissi636){rel=nofollow} ~ 2295.
-*   [@Smallpryv](https://twitter.com/Smallpryv){rel=nofollow} ~ 1038.
-*   [@Snarfermans](https://twitter.com/Snarfermans){rel=nofollow} ~ 002; 015; 060; 085; 087; 205; 231; 294; 354; 426; 432; 525; 610; 745; 804; 808; 835; 965; 983; 1036; 1155; 1341; 1461; 1689; 1898; 2020; 2020; 2316; 2399; 2521; 2669; 2719; 3000; 3008; 3456; 4242; 4999; 001-Gate Guardian; 666-j.
-*   [@SnugBoat11](https://twitter.com/SnugBoat11){rel=nofollow} ~ 031; 127; 140; 173; 511; 774; 882; 1507; 1616; 1782; 1875; 1981; 2200; 2206; 2467; 2589; 2740; 2782; 3001; 3045; 3338; 3512; 3515; 3935; 4022.
-*   [@SUSpixelart](https://twitter.com/SUSpixelart){rel=nofollow} ~ 348; 701; 2936.
-*   Tamaryn ~ 1678.
-*   [@Lord_SForcer](https://twitter.com/Lord_SForcer){rel=nofollow} ~ 058.
-*   [@theodote_](https://twitter.com/theodote_){rel=nofollow} ~ 014-j.
-*   [@thxsprites](https://twitter.com/thxsprites){rel=nofollow} ~ 079; 093; 1471; 3199; 8003; 001-Daybreak.
-*   [@George\_the\_Rat](https://twitter.com/George_the_Rat){rel=nofollow} ~ 027; 179; 191; 407; 507; 575; 1269; 2700; 2718.
-*   weenus ~ 2014; 3792; 4001.
-*   [@_Xalum](https://twitter.com/_Xalum){rel=nofollow} ~ 826; 862; 1667; 1762; 3890; 4393.
-*   [@zedoffrus](https://twitter.com/zedoffrus){rel=nofollow} ~ 1247; 1657; 3078; 3166.
-*   [@Zushi3DHero](https://twitter.com/Zushi3DHero){rel=nofollow} ~ 048; 178; 603; 1072; 1078; 2172; 2174; 2262; 3137; 3349.
+
+- [@aneckdope](https://twitter.com/aneckdope){rel=nofollow} ~ 1123; 4443.
+- [@DankShamwow](https://twitter.com/DankShamwow){rel=nofollow} ~ 999; 2029; 3671.
+- [@Zorochase](https://twitter.com/Zorochase){rel=nofollow} ~ 4187.
+- [@pillbagz](https://twitter.com/pillbagz){rel=nofollow} ~ 306; 679; 2089.
+- [@duckonaut](https://twitter.com/duckonaut){rel=nofollow} ~ 876; 1356; 3211; 3067.
+- [@ElMetallico1](https://twitter.com/ElMetallico1){rel=nofollow} ~ 013; 033; 041; 1047.
+- [@EmfflesTWO](https://twitter.com/EmfflesTWO){rel=nofollow} ~ 597; 2317.
+- [@EssenceArtThing](https://twitter.com/EssenceArtThing){rel=nofollow} ~ 134; 330.
+- [@kartonnnyi](https://twitter.com/kartonnnyi){rel=nofollow} ~ 028; 229; 951; 1631; 2219; 3125; _j.
+- [@FinlalDithering](https://twitter.com/FinlalDithering){rel=nofollow} ~ 095; 117; 297; 335; 529; 3531.
+- [@fossilbro](https://twitter.com/fossilbro){rel=nofollow} ~ 008; 939; 1528.
+- Fridge ~ 200; 258.
+- [@Fusionnist](https://twitter.com/Fusionnist){rel=nofollow} ~ 1669; 1686.
+- [@theonetruegarbo](https://twitter.com/theonetruegarbo){rel=nofollow} ~ 2966.
+- [@retardalliator](https://twitter.com/retardalliator){rel=nofollow} ~ 100.
+- GooGroker ~ 339; 2162; 2662.
+- [@khjappe](https://twitter.com/khjappe){rel=nofollow} ~ 527; 2131; 3521.
+- [@IdleTrashCan](https://twitter.com/IdleTrashCan){rel=nofollow} ~ 682.
+- [@LiterallyInsect](https://twitter.com/LiterallyInsect){rel=nofollow} ~ 2614; 3688; 001-Broken God.
+- [@Oskartio15](https://twitter.com/Oskartio15){rel=nofollow} ~ 2137.
+- Joyboy ~ 420; 1000; 1077.
+- [@QavardaQ](https://twitter.com/QavardaQ){rel=nofollow} ~ 169; 1867.
+- [@Kiyohimefuck](https://twitter.com/Kiyohimefuck){rel=nofollow} ~ 7; 017; 019; 049; 122; 217; 439; 718; 895; 1350; 1961; 2059; 2212; 2429.
+- [@Rafux1](https://twitter.com/Rafux1){rel=nofollow} ~ 34; 633; 666; 3242; 3565.
+- [@Lyim_pxl](https://twitter.com/Lyim_pxl){rel=nofollow} ~ 681; 2006.
+- [@ManiHACKManfred](https://twitter.com/ManiHACKManfred){rel=nofollow} ~ 2980.
+- [@AGenericPan](https://twitter.com/AGenericPan){rel=nofollow} ~ 2980.
+- [@Mottley_](https://twitter.com/Mottley_){rel=nofollow} ~ 1499.
+- [@Ozzioniz](https://twitter.com/Ozzioniz){rel=nofollow} ~ 500; 1032; 1150; 2194; 3760.
+- [@neibern__](https://twitter.com/neibern__){rel=nofollow} ~ 2635; 2649.
+- [@Oroshibu](https://twitter.com/Oroshibu){rel=nofollow} ~ 035; 096; 106; 513; 966.
+- [@Dan13195022](https://twitter.com/Dan13195022){rel=nofollow} ~ 055; 198; 4885; 001-Papers.
+- [@itstherealzyph](https://twitter.com/itstherealzyph){rel=nofollow} ~ 478.
+- [@r_bitor](https://twitter.com/r_bitor){rel=nofollow} ~ 395; 686.
+- Scary Lemon ~ 338; 490; 1004; 1190; 2076; 2864; 3604; 4010; 4319; 4364; 4420.
+- Shroombus ~ 1423.
+- [@sissi636](https://twitter.com/sissi636){rel=nofollow} ~ 2295.
+- [@Smallpryv](https://twitter.com/Smallpryv){rel=nofollow} ~ 1038.
+- [@Snarfermans](https://twitter.com/Snarfermans){rel=nofollow} ~ 002; 015; 060; 085; 087; 205; 231; 294; 354; 426; 432; 525; 610; 745; 804; 808; 835; 965; 983; 1036; 1155; 1341; 1461; 1689; 1898; 2020; 2020; 2316; 2399; 2521; 2669; 2719; 3000; 3008; 3456; 4242; 4999; 001-Gate Guardian; 666-j.
+- [@SnugBoat11](https://twitter.com/SnugBoat11){rel=nofollow} ~ 031; 127; 140; 173; 511; 774; 882; 1507; 1616; 1782; 1875; 1981; 2200; 2206; 2467; 2589; 2740; 2782; 3001; 3045; 3338; 3512; 3515; 3935; 4022.
+- [@SUSpixelart](https://twitter.com/SUSpixelart){rel=nofollow} ~ 348; 701; 2936.
+- Tamaryn ~ 1678.
+- [@Lord_SForcer](https://twitter.com/Lord_SForcer){rel=nofollow} ~ 058.
+- [@theodote_](https://twitter.com/theodote_){rel=nofollow} ~ 014-j.
+- [@thxsprites](https://twitter.com/thxsprites){rel=nofollow} ~ 079; 093; 1471; 3199; 8003; 001-Daybreak.
+- [@George\_the\_Rat](https://twitter.com/George_the_Rat){rel=nofollow} ~ 027; 179; 191; 407; 507; 575; 1269; 2700; 2718.
+- weenus ~ 2014; 3792; 4001.
+- [@_Xalum](https://twitter.com/_Xalum){rel=nofollow} ~ 826; 862; 1667; 1762; 3890; 4393.
+- [@zedoffrus](https://twitter.com/zedoffrus){rel=nofollow} ~ 1247; 1657; 3078; 3166.
+- [@Zushi3DHero](https://twitter.com/Zushi3DHero){rel=nofollow} ~ 048; 178; 603; 1072; 1078; 2172; 2174; 2262; 3137; 3349.
 
 Organized by [SnugBoat](https://twitter.com/SnugBoat11){rel=nofollow} and [Snarferman](https://twitter.com/Snarfermans){rel=nofollow}. Original page design by [![kartonnyi](https://korrobka.github.io/scpcollab/img/me.png)](https://twitter.com/kartonnnyi){rel=nofollow}

@@ -1,12 +1,13 @@
 ---
 title: Shaggy's Selects - Comedy
 preface: |
-  Get these chuckles under your buckle.
+    Get these chuckles under your buckle.
 
-  50 Comedic SCPs. Entries selected are based off community (here and off-site) input, as well as personal preference.
+    50 Comedic SCPs. Entries selected are based off community (here and off-site) input, as well as personal preference.
 appendixDepthCutoff: 1
 maxChapters: 100
 ---
+
 ## 1-25
 
 **1.** [SCP-2258](/scp-2258) The Great Escape by rockyred9
@@ -29,7 +30,7 @@ maxChapters: 100
 
 > "Yeah, you're totally going to hell for this. Play again?"
 
-* * *
+---
 
 **6.** [SCP-2662](/scp-2662) cthulhu f'UCK OFF! by SoullessSingularity
 
@@ -51,7 +52,7 @@ maxChapters: 100
 
 > Engage in nursing behavior with larval Bond iterations, providing sustenance through self-secreted jelly and Martinis.
 
-* * *
+---
 
 **11.** [SCP-2730](/scp-2730) Q U A C K - Q U A C K by A Random Day
 
@@ -73,7 +74,7 @@ maxChapters: 100
 
 > Oh, I'm sorry, I'm rambling again. I know you get sensitive when I interrupt your brooding. Go on, love.
 
-* * *
+---
 
 **16.** [SCP-2941](/scp-2941) Do Not Eat or Inspire by canaryfarmer
 
@@ -95,7 +96,7 @@ maxChapters: 100
 
 > During conversation, SCP-2598 will invariably attempt to redirect the conversation towards a sales pitch for, specifically, a helmet designed for moths.
 
-* * *
+---
 
 **21.** [SCP-2020](/scp-2020) Cliche, Right? by Communism will win
 
@@ -139,7 +140,7 @@ maxChapters: 100
 
 > SCP-1848 does not appear to be pursuing these attempts with malicious goals. Instead, it appears to find genuine amusement in its 'pranks' and believes others do as well.
 
-* * *
+---
 
 **31.** [SCP-3250](/scp-3250) Jesus Fried Chicken by LilyFlower and minmin
 
@@ -161,7 +162,7 @@ maxChapters: 100
 
 > Bedtime for Baby Beelzebub: Story depicts the infant incarnation of the Lord of Flies being prepared for slumber by a large, insectine creature. Story ends with Baby Beelzebub being covered up by a blanket made of damned human souls, and falling asleep to the screams of the stricken.
 
-* * *
+---
 
 **36.** [SCP-1731](/scp-1731) An Exercise in Futility by azzleflux
 
@@ -177,13 +178,13 @@ maxChapters: 100
 
 **39.** [SCP-2115](/scp-2115) Meet Other People by Tagliafierro
 
-> 6) NUMBER OF PERSONALITIES (this also includes the number of souls within your host body):
+> 6. NUMBER OF PERSONALITIES (this also includes the number of souls within your host body):
 
 **40.** [SCP-1781](/scp-1781) Moonlight Theater Presents: Hugo Weaving by djkaktus
 
 > While the type of film shown can vary wildly, the single constant throughout all observed showings is the presence of Australian/British film actor Hugo Weaving in some role previously filled by another actor, actress, or prop.
 
-* * *
+---
 
 **41.** [SCP-2803](/scp-2803) TotleighSoft - "Because COMPUTERS!"™ by daveyoufool
 
@@ -205,7 +206,7 @@ maxChapters: 100
 
 > However, the weapon has the unusual psychotropic quality of convincing any person who holds it of its "balance" and "cutting power", as well as conferring feelings of great strength and invincibility.
 
-* * *
+---
 
 **46.** [SCP-3883](/scp-3883) Dildos Have Dreams Too by Sly161 and Zyn
 
@@ -226,4 +227,3 @@ maxChapters: 100
 **50.** [SCP-2731](/scp-2731) When Hell Freezes Over by Silberescher
 
 > You know, I can sort of understand this. I was a fat kid, I have food issues. But this…
-

@@ -1,70 +1,69 @@
 ---
 title: SCP Series Ⅷ Volume 1
-author: 'SCP Foundation'
+author: "SCP Foundation"
 maxChapters: 600
 cover:
-  title: SCP Series Ⅷ
-  author: Volume 1
-  theme: /scp7000contesthub
-  themeImage: https://scp-wiki.wdfiles.com/local--files/scp7000contesthub/sevenanim.gif
-  overrideCSS: |
-    body {
-        background-color: #121221;
-        background-image: linear-gradient(90deg, rgba(18,18,33,0.15) 0%, rgba(18,18,33,0.5) 20%, rgba(18,18,33,0.875) 50%, rgba(18,18,33,0.5) 80%, rgba(18,18,33,0.15) 100%), url('https://scp-wiki.wdfiles.com/local--files/scp7000contesthub/starlight.png');
-        background-attachment: fixed;
-        background-size: cover;
-        background-position: center;
-    }
+    title: SCP Series Ⅷ
+    author: Volume 1
+    theme: /scp7000contesthub
+    themeImage: https://scp-wiki.wdfiles.com/local--files/scp7000contesthub/sevenanim.gif
+    overrideCSS: |
+        body {
+            background-color: #121221;
+            background-image: linear-gradient(90deg, rgba(18,18,33,0.15) 0%, rgba(18,18,33,0.5) 20%, rgba(18,18,33,0.875) 50%, rgba(18,18,33,0.5) 80%, rgba(18,18,33,0.15) 100%), url('https://scp-wiki.wdfiles.com/local--files/scp7000contesthub/starlight.png');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+        }
 
-    #title, #author {
-        text-align: center;
-        font-family: var(--header-font);
-        color: transparent;
-        border: none;
-        font-weight: bold;
-        font-size: 3.875em;
-        padding: 0;
-        margin-bottom: 0.325rem;
-        filter: drop-shadow(0 0 0.15em #e1e6b322) brightness(1.15);
-        background: linear-gradient(180deg, #e1e6b3 77%, #ab8054 88%, #8f4f3d 97%, #7a2e3c 100%);
-        -webkit-background-clip: text;
-        background-clip: text;
-    }
-    #author {
-        background: linear-gradient(180deg, #e1e6b3 32%, #ab8054 68%, #8f4f3d 89%);
-        background-clip: text;
-    }
-    #title::before {
-        content: "";
-        display: block;
-        height: 5.5rem;
-        background: linear-gradient(0deg, #e1e6b3 15%, #ab8054 35%, #8f4f3d 60%, #7a2e3c 100%);
-        -webkit-mask-image: var(--header-deco);
-        mask-image: var(--header-deco);
-        -webkit-mask-size: contain;
-        mask-size: contain;
-        -webkit-mask-repeat: no-repeat;
-        mask-repeat: no-repeat;
-        -webkit-mask-position: center;
-        mask-position: center;
-    }
-    #extra-div-1, #exta-div-2 { display: none; }
+        #title, #author {
+            text-align: center;
+            font-family: var(--header-font);
+            color: transparent;
+            border: none;
+            font-weight: bold;
+            font-size: 3.875em;
+            padding: 0;
+            margin-bottom: 0.325rem;
+            filter: drop-shadow(0 0 0.15em #e1e6b322) brightness(1.15);
+            background: linear-gradient(180deg, #e1e6b3 77%, #ab8054 88%, #8f4f3d 97%, #7a2e3c 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+        #author {
+            background: linear-gradient(180deg, #e1e6b3 32%, #ab8054 68%, #8f4f3d 89%);
+            background-clip: text;
+        }
+        #title::before {
+            content: "";
+            display: block;
+            height: 5.5rem;
+            background: linear-gradient(0deg, #e1e6b3 15%, #ab8054 35%, #8f4f3d 60%, #7a2e3c 100%);
+            -webkit-mask-image: var(--header-deco);
+            mask-image: var(--header-deco);
+            -webkit-mask-size: contain;
+            mask-size: contain;
+            -webkit-mask-repeat: no-repeat;
+            mask-repeat: no-repeat;
+            -webkit-mask-position: center;
+            mask-position: center;
+        }
+        #extra-div-1, #exta-div-2 { display: none; }
 output:
-  images:
-    width: 320
-    height: 320
-    quality: 15
-    jpegIfSizeLargerThan: 51200
+    images:
+        width: 320
+        height: 320
+        quality: 15
+        jpegIfSizeLargerThan: 51200
 preface: |
-  > The dictionary defines Luck as "a force that brings good fortune or adversity." We have had the good fortune of over a decade of wonderful articles, content, and camaraderie on this site! Whether you are here by chance or fate, just know that we are lucky to have you here at the SCP Foundation. Since life is already full of chances and risks, why not try your luck for the 7000 contest?
+    > The dictionary defines Luck as "a force that brings good fortune or adversity." We have had the good fortune of over a decade of wonderful articles, content, and camaraderie on this site! Whether you are here by chance or fate, just know that we are lucky to have you here at the SCP Foundation. Since life is already full of chances and risks, why not try your luck for the 7000 contest?
 
-  - from <a href="https://scp-wiki.wikidot.com/scp7000contesthub" rel="nofollow">Contest Page</a>
+    - from <a href="https://scp-wiki.wikidot.com/scp7000contesthub" rel="nofollow">Contest Page</a>
 
-  Cover Image by <a href="https://twitter.com/Aethris_Art" rel="nofollow">Aethris</a>
+    Cover Image by <a href="https://twitter.com/Aethris_Art" rel="nofollow">Aethris</a>
 ---
 
 ## 7000 to 7099
-
 
 <ul>
 <li><a href="/scp-7000">SCP-7000</a> - The Loser</li>
@@ -171,7 +170,6 @@ preface: |
 
 ## 7000 to 7099 Tales
 
-
 <ul>
 <li><a href="/scp-7000">SCP-7000</a> - The Loser
 <ul>
@@ -217,9 +215,7 @@ preface: |
 <li><a href="/the-vampire-of-all-hallows-eve">The Vampire of All Hallows' Eve</a></li>
 </ul>
 
-
 ## 7100 to 7199
-
 
 <ul>
 <li><a href="/scp-7100">SCP-7100</a> - At Rainbow's End</li>
@@ -326,7 +322,6 @@ preface: |
 
 ## 7100 to 7199 Tales
 
-
 <ul>
 <li><a href="/scp-7100">SCP-7100</a> - At Rainbow's End
 <ul>
@@ -348,9 +343,7 @@ preface: |
 <li>All pages tagged with <a href="/system:page-tags/tag/alex-thorley#pages">alex-thorley</a></li>
 </ul>
 
-
 ## 7200 to 7299
-
 
 <ul>
 <li><a href="/scp-7200">SCP-7200</a> - boats.</li>
@@ -457,7 +450,6 @@ preface: |
 
 ## 7200 to 7299 Tales
 
-
 <ul>
 <li><a href="/scp-7227">SCP-7227</a> - The Other Alex Thorley
 <ul>
@@ -467,9 +459,7 @@ preface: |
 <li>All pages tagged with <a href="/system:page-tags/tag/alex-thorley#pages">alex-thorley</a></li>
 </ul>
 
-
 ## 7300 to 7399
-
 
 <ul>
 <li><a href="/scp-7300">SCP-7300</a> - PLANKTON!!!</li>
@@ -576,7 +566,6 @@ preface: |
 
 ## 7300 to 7399 Tales
 
-
 <ul>
 <li><a href="/scp-7324">SCP-7324</a> - you're worth it, <span style="color: pink">i promise</span>
 <ul>
@@ -592,9 +581,7 @@ preface: |
 <li><a href="/feeling-blue">Feeling Blue</a></li>
 </ul>
 
-
 ## 7400 to 7499
-
 
 <ul>
 <li><a href="/scp-7400">SCP-7400</a> - Your Honor, League of Legends</li>
@@ -700,7 +687,6 @@ preface: |
 </ul>
 
 ## 7400 to 7499 Tales
-
 
 <ul>
 <li><a href="/scp-7498">Foundation Department of Miscommunications: Document Concerning Central Park, New York City</a>

@@ -1,27 +1,26 @@
 ---
 title: SCP Series Ⅱ Volume 2
-author: 'SCP Foundation'
+author: "SCP Foundation"
 # maxChapters: 1000
 cover:
-  #theme: /scp7000contesthub
-  #themeImage: auto
-  #backgroundImage:
-  title: SCP Series Ⅱ
-  author: Volume 2
-  theme: /theme:magazine
+    #theme: /scp7000contesthub
+    #themeImage: auto
+    #backgroundImage:
+    title: SCP Series Ⅱ
+    author: Volume 2
+    theme: /theme:magazine
 output:
-  images:
-    width: 320
-    height: 320
-    quality: 15
-    jpegIfSizeLargerThan: 51200
+    images:
+        width: 320
+        height: 320
+        quality: 15
+        jpegIfSizeLargerThan: 51200
 exclude:
-  # art page, adds a lot of KB
-  - /jerden-insignia
+    # art page, adds a lot of KB
+    - /jerden-insignia
 ---
 
 ## 1500 to 1599
-
 
 <ul>
 <li><a href="/scp-1500">SCP-1500</a> - Zachary Callahan</li>
@@ -127,7 +126,6 @@ exclude:
 </ul>
 
 ## 1500 to 1599 Tales
-
 
 <ul>
 <li><a href="/scp-1500">SCP-1500</a> - Zachary Callahan
@@ -306,9 +304,7 @@ exclude:
 <li><a href="/into-that-good-night">Into That Good Night</a> (Poetry)</li>
 </ul>
 
-
 ## 1600 to 1699
-
 
 <ul>
 <li><a href="/scp-1600">SCP-1600</a> - Philosopher's Cheese</li>
@@ -414,7 +410,6 @@ exclude:
 </ul>
 
 ## 1600 to 1699 Tales
-
 
 <ul>
 <li><a href="/scp-1606">SCP-1606</a> - Memory Loss
@@ -545,9 +540,7 @@ exclude:
 <li><a href="/former-assets">Former Assets</a></li>
 </ul>
 
-
 ## 1700 to 1799
-
 
 <ul>
 <li><a href="/scp-1700">SCP-1700</a> - Debtshop</li>
@@ -653,7 +646,6 @@ exclude:
 </ul>
 
 ## 1700 to 1799 Tales
-
 
 <ul>
 <li><a href="/scp-1716">SCP-1716</a> - Imperfect Life Extender
@@ -782,9 +774,7 @@ exclude:
 <li><a href="/we-live-in-a-society">WE LIVE IN A SOCIETY</a></li>
 </ul>
 
-
 ## 1800 to 1899
-
 
 <ul>
 <li><a href="/scp-1800">SCP-1800</a> - The Minotaur</li>
@@ -890,7 +880,6 @@ exclude:
 </ul>
 
 ## 1800 to 1899 Tales
-
 
 <ul>
 <li><a href="/scp-1802">SCP-1802</a> - "Skip"
@@ -1031,9 +1020,7 @@ exclude:
 <li><a href="/clock-is-ticking">Out of Time</a></li>
 </ul>
 
-
 ## 1900 to 1999
-
 
 <ul>
 <li><a href="/scp-1900">SCP-1900</a> - Dr. Bryshevskiy’s Book</li>
@@ -1139,7 +1126,6 @@ exclude:
 </ul>
 
 ## 1900 to 1999 Tales
-
 
 <ul>
 <li><a href="/scp-1903">SCP-1903</a> - Jackie's Secret
@@ -1283,4 +1269,3 @@ exclude:
 </li>
 <li><a href="/devils-advocate-hub">Devil's Advocate</a> (Series Hub)</li>
 </ul>
-

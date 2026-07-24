@@ -1,27 +1,25 @@
 ---
 title: SCP Series Ⅳ Volume 2
-author: 'SCP Foundation'
+author: "SCP Foundation"
 maxChapters: 800
 cover:
-  theme: /theme:isolated-terminal
-  title: SCP Series Ⅳ
-  author: Volume 1
-  themeImage: auto
+    theme: /theme:isolated-terminal
+    title: SCP Series Ⅳ
+    author: Volume 1
+    themeImage: auto
 output:
-  images:
-    width: 320
-    height: 320
-    quality: 15
-    jpegIfSizeLargerThan: 51200
+    images:
+        width: 320
+        height: 320
+        quality: 15
+        jpegIfSizeLargerThan: 51200
 preface: |
-  > You don't get to 3000 contained objects without encountering some unspeakable horrors.
+    > You don't get to 3000 contained objects without encountering some unspeakable horrors.
 
-  - *from the [SCP-3000 Contest Hub](https://scp-wiki.wikidot.com/scp3000contesthub)*
-
+    - *from the [SCP-3000 Contest Hub](https://scp-wiki.wikidot.com/scp3000contesthub)*
 ---
 
 ## 3500 to 3599
-
 
 <ul>
 <li><a href="/scp-3500">SCP-3500</a> - Instructions Unclear, Got Dick Stuck in Canon <span style="font-size:0%;">🍆➡️📕</span></li>
@@ -128,7 +126,6 @@ preface: |
 
 ## 3500 to 3599 Tales
 
-
 <ul>
 <li><a href="/scp-3502">SCP-3502</a> - The Kangaroo Sign
 <ul>
@@ -218,9 +215,7 @@ preface: |
 <li><a href="/project-palisade">Project Palisade Hub</a> (Series Hub)</li>
 </ul>
 
-
 ## 3600 to 3699
-
 
 <ul>
 <li><a href="/scp-3600">SCP-3600</a> - Documenting Doomsday</li>
@@ -327,7 +322,6 @@ preface: |
 
 ## 3600 to 3699 Tales
 
-
 <ul>
 <li><a href="/scp-3620">SCP-3620</a> - Data Expunged the Chicken
 <ul>
@@ -367,9 +361,7 @@ preface: |
 <li><a href="/you-can-leave-your-friends-behind">You Can Leave Your Friends Behind</a></li>
 </ul>
 
-
 ## 3700 to 3799
-
 
 <ul>
 <li><a href="/scp-3700">SCP-3700</a> - Tides Of War</li>
@@ -475,7 +467,6 @@ preface: |
 </ul>
 
 ## 3700 to 3799 Tales
-
 
 <ul>
 <li><a href="/scp-3700">SCP-3700</a> - Tides Of War
@@ -590,9 +581,7 @@ preface: |
 <li><a href="/to-never-again-see-the-light-of-day">To Never Again See The Light Of Day</a></li>
 </ul>
 
-
 ## 3800 to 3899
-
 
 <ul>
 <li><a href="/scp-3800">SCP-3800</a> - Many Grandparents Ago</li>
@@ -698,7 +687,6 @@ preface: |
 </ul>
 
 ## 3800 to 3899 Tales
-
 
 <ul>
 <li><a href="/scp-3803">SCP-3803</a> - Custom-Made Business Cards, On the Go!
@@ -815,9 +803,7 @@ preface: |
 <li><a href="/thrive">Thrive</a></li>
 </ul>
 
-
 ## 3900 to 3999
-
 
 <ul>
 <li><a href="/scp-3900">SCP-3900</a> - The Internet of Things That Are Wolves</li>
@@ -924,7 +910,6 @@ preface: |
 
 ## 3900 to 3999 Tales
 
-
 <ul>
 <li><a href="/scp-3916">SCP-3916</a> - Hungry Locusts
 <ul>
@@ -1016,4 +1001,3 @@ preface: |
 <li><a href="/clef-excerpts">Excerpts From "How To Survive When Reality Doesn't", by Alto Clef</a></li>
 <li><a href="/fond-memories">Fond Memories</a></li>
 </ul>
-

@@ -1,70 +1,69 @@
 ---
 title: SCP Series Ⅷ Volume 2
-author: 'SCP Foundation'
+author: "SCP Foundation"
 maxChapters: 600
 cover:
-  title: SCP Series Ⅷ
-  author: Volume 2
-  theme: /scp7000contesthub
-  themeImage: https://scp-wiki.wdfiles.com/local--files/scp7000contesthub/sevenanim.gif
-  overrideCSS: |
-    body {
-        background-color: #121221;
-        background-image: linear-gradient(90deg, rgba(18,18,33,0.15) 0%, rgba(18,18,33,0.5) 20%, rgba(18,18,33,0.875) 50%, rgba(18,18,33,0.5) 80%, rgba(18,18,33,0.15) 100%), url('https://scp-wiki.wdfiles.com/local--files/scp7000contesthub/starlight.png');
-        background-attachment: fixed;
-        background-size: cover;
-        background-position: center;
-    }
+    title: SCP Series Ⅷ
+    author: Volume 2
+    theme: /scp7000contesthub
+    themeImage: https://scp-wiki.wdfiles.com/local--files/scp7000contesthub/sevenanim.gif
+    overrideCSS: |
+        body {
+            background-color: #121221;
+            background-image: linear-gradient(90deg, rgba(18,18,33,0.15) 0%, rgba(18,18,33,0.5) 20%, rgba(18,18,33,0.875) 50%, rgba(18,18,33,0.5) 80%, rgba(18,18,33,0.15) 100%), url('https://scp-wiki.wdfiles.com/local--files/scp7000contesthub/starlight.png');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+        }
 
-    #title, #author {
-        text-align: center;
-        font-family: var(--header-font);
-        color: transparent;
-        border: none;
-        font-weight: bold;
-        font-size: 3.875em;
-        padding: 0;
-        margin-bottom: 0.325rem;
-        filter: drop-shadow(0 0 0.15em #e1e6b322) brightness(1.15);
-        background: linear-gradient(180deg, #e1e6b3 77%, #ab8054 88%, #8f4f3d 97%, #7a2e3c 100%);
-        -webkit-background-clip: text;
-        background-clip: text;
-    }
-    #author {
-        background: linear-gradient(180deg, #e1e6b3 32%, #ab8054 68%, #8f4f3d 89%);
-        background-clip: text;
-    }
-    #title::before {
-        content: "";
-        display: block;
-        height: 5.5rem;
-        background: linear-gradient(0deg, #e1e6b3 15%, #ab8054 35%, #8f4f3d 60%, #7a2e3c 100%);
-        -webkit-mask-image: var(--header-deco);
-        mask-image: var(--header-deco);
-        -webkit-mask-size: contain;
-        mask-size: contain;
-        -webkit-mask-repeat: no-repeat;
-        mask-repeat: no-repeat;
-        -webkit-mask-position: center;
-        mask-position: center;
-    }
-    #extra-div-1, #exta-div-2 { display: none; }
+        #title, #author {
+            text-align: center;
+            font-family: var(--header-font);
+            color: transparent;
+            border: none;
+            font-weight: bold;
+            font-size: 3.875em;
+            padding: 0;
+            margin-bottom: 0.325rem;
+            filter: drop-shadow(0 0 0.15em #e1e6b322) brightness(1.15);
+            background: linear-gradient(180deg, #e1e6b3 77%, #ab8054 88%, #8f4f3d 97%, #7a2e3c 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+        #author {
+            background: linear-gradient(180deg, #e1e6b3 32%, #ab8054 68%, #8f4f3d 89%);
+            background-clip: text;
+        }
+        #title::before {
+            content: "";
+            display: block;
+            height: 5.5rem;
+            background: linear-gradient(0deg, #e1e6b3 15%, #ab8054 35%, #8f4f3d 60%, #7a2e3c 100%);
+            -webkit-mask-image: var(--header-deco);
+            mask-image: var(--header-deco);
+            -webkit-mask-size: contain;
+            mask-size: contain;
+            -webkit-mask-repeat: no-repeat;
+            mask-repeat: no-repeat;
+            -webkit-mask-position: center;
+            mask-position: center;
+        }
+        #extra-div-1, #exta-div-2 { display: none; }
 output:
-  images:
-    width: 320
-    height: 320
-    quality: 15
-    jpegIfSizeLargerThan: 51200
+    images:
+        width: 320
+        height: 320
+        quality: 15
+        jpegIfSizeLargerThan: 51200
 preface: |
-  > The dictionary defines Luck as "a force that brings good fortune or adversity." We have had the good fortune of over a decade of wonderful articles, content, and camaraderie on this site! Whether you are here by chance or fate, just know that we are lucky to have you here at the SCP Foundation. Since life is already full of chances and risks, why not try your luck for the 7000 contest?
+    > The dictionary defines Luck as "a force that brings good fortune or adversity." We have had the good fortune of over a decade of wonderful articles, content, and camaraderie on this site! Whether you are here by chance or fate, just know that we are lucky to have you here at the SCP Foundation. Since life is already full of chances and risks, why not try your luck for the 7000 contest?
 
-  - from <a href="https://scp-wiki.wikidot.com/scp7000contesthub" rel="nofollow">Contest Page</a>
+    - from <a href="https://scp-wiki.wikidot.com/scp7000contesthub" rel="nofollow">Contest Page</a>
 
-  Cover Image by <a href="https://twitter.com/Aethris_Art" rel="nofollow">Aethris</a>
+    Cover Image by <a href="https://twitter.com/Aethris_Art" rel="nofollow">Aethris</a>
 ---
 
 ## 7500 to 7599
-
 
 <ul>
 <li><a href="/scp-7500">SCP-7500</a> - Luck of the Irish</li>
@@ -171,7 +170,6 @@ preface: |
 
 ## 7500 to 7599 Tales
 
-
 <ul>
 <li><a href="/scp-7550">SCP-7550</a>
 <ul>
@@ -181,9 +179,7 @@ preface: |
 <li><a href="https://scp-wiki.wikidot.com/roll-initiative">Roll Initiative; or, Dasher Crane Kicks Krampus Into Low Earth Orbit</a></li>
 </ul>
 
-
 ## 7600 to 7699
-
 
 <ul>
 <li><a href="/scp-7600">SCP-7600</a> - Six Feet Under</li>
@@ -290,7 +286,6 @@ preface: |
 
 ## 7600 to 7699 Tales
 
-
 <ul>
 <li><a href="/scp-7600">SCP-7600</a> - Six Feet Under
 <ul>
@@ -308,9 +303,7 @@ preface: |
 <li><a href="/whore-of-blood-hub">WHORE OF BLOOD</a></li>
 </ul>
 
-
 ## 7700 to 7799
-
 
 <ul>
 <li><a href="/scp-7700">SCP-7700</a> - Dr. Cimmerian Almost Goes Out On a Limb</li>
@@ -417,7 +410,6 @@ preface: |
 
 ## 7700 to 7799 Tales
 
-
 <ul>
 <li><a href="/scp-7777">SCP-7777</a> - Heptaphobia
 <ul>
@@ -427,9 +419,7 @@ preface: |
 <li><a href="/tactical-theology-disciplinary-meeting-diana-ribiero">Tactical Theology Disciplinary Meeting for Diana Ribiero</a></li>
 </ul>
 
-
 ## 7800 to 7899
-
 
 <ul>
 <li><a href="/scp-7800">SCP-7800</a> - Samsara</li>
@@ -536,7 +526,6 @@ preface: |
 
 ## 7800 to 7899 Tales
 
-
 <ul>
 <li><a href="/scp-7832">SCP-7832</a> - Just. Three. Words.
 <ul>
@@ -546,9 +535,7 @@ preface: |
 <li><a href="/day-life-mine">Day. Life. Mine.</a></li>
 </ul>
 
-
 ## 7900 to 7999
-
 
 <ul>
 <li><a href="/scp-7900">SCP-7900</a> - A Place to Drown in</li>
@@ -655,7 +642,6 @@ preface: |
 
 ## 7900 to 7999 Tales
 
-
 <ul>
 <li><a href="/scp-7999">SCP-7999</a> - Meet Me in the Stars
 <ul>
@@ -664,4 +650,3 @@ preface: |
 </li>
 <li><a href="/integration-program-hub">Integration Program Hub</a></li>
 </ul>
-

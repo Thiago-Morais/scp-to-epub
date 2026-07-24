@@ -1,16 +1,17 @@
 ---
 title: S & C Plastics Hub
 cover:
-  url: http://scp-wiki.wdfiles.com/local--files/the-s-c-plastics-hub/SCPlastics02Small.png
+    url: http://scp-wiki.wdfiles.com/local--files/the-s-c-plastics-hub/SCPlastics02Small.png
 language: en
-publisher: 'SCP Foundation'
-author: 'SCP Foundation'
+publisher: "SCP Foundation"
+author: "SCP Foundation"
 appendixDepthCutoff: 1
 maxDepth: 2
 maxChapters: 100
 defaultOrigin: http://www.scpwiki.com
 exclude: []
 ---
+
 ## S & C Plastics Hub
 
 [S & C Plastics Hub](/the-s-c-plastics-hub)
@@ -138,4 +139,3 @@ exclude: []
 Footnotes
 
 1. An absurd concept, as hodags give live birth; "hodag egg" is simply euphemism for "unidentified, preserved animal droppings".
-

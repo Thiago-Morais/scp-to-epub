@@ -1,31 +1,29 @@
 ---
 title: SCP Series V Volume 1
-author: 'SCP Foundation'
+author: "SCP Foundation"
 maxChapters: 850
 cover:
-  title: 'SCP Series V'
-  author: 'Volume 1'
-  theme: https://scp-wiki.wikidot.com/scp4000contesthub
-  themeImage: none
-  backgroundImage: https://scp-wiki.wdfiles.com/local--files/scp4000contesthub/Zhange4000labelled.jpg
-  overrideCSS: '#title { color: #bbbbbb; } #author { color: #ad6640; }'
+    title: "SCP Series V"
+    author: "Volume 1"
+    theme: https://scp-wiki.wikidot.com/scp4000contesthub
+    themeImage: none
+    backgroundImage: https://scp-wiki.wdfiles.com/local--files/scp4000contesthub/Zhange4000labelled.jpg
+    overrideCSS: "#title { color: #bbbbbb; } #author { color: #ad6640; }"
 output:
-  images:
-    width: 320
-    height: 320
-    quality: 15
-    jpegIfSizeLargerThan: 51200
+    images:
+        width: 320
+        height: 320
+        quality: 15
+        jpegIfSizeLargerThan: 51200
 preface: |
-  > Our wiki's been around 10 long years. But the Foundation, the GOIs, anomalies, and the world have been around a hell of a lot longer than that. How did things look 20 years ago? 200? 2,000? 20,000? We look forward to you guys telling us.
+    > Our wiki's been around 10 long years. But the Foundation, the GOIs, anomalies, and the world have been around a hell of a lot longer than that. How did things look 20 years ago? 200? 2,000? 20,000? We look forward to you guys telling us.
 
-  - *from [SCP-4000 Contest Hub](https://scp-wiki.wikidot.com/scp4000contesthub)*
+    - *from [SCP-4000 Contest Hub](https://scp-wiki.wikidot.com/scp4000contesthub)*
 
-  Cover Art by <a href="http://scp-wiki.wikidot.com/zhange-artwork" rel="nofollow">Zhange</a>
+    Cover Art by <a href="http://scp-wiki.wikidot.com/zhange-artwork" rel="nofollow">Zhange</a>
 ---
 
-
 ## 4000 to 4099
-
 
 <ul>
 <li><a href="/scp-4000">SCP-4000</a> - Taboo</li>
@@ -131,7 +129,6 @@ preface: |
 </ul>
 
 ## 4000 to 4099 Tales
-
 
 <ul>
 <li><span class="taboo"><a href="/scp-4000">Taboo</a></span> <span style="color: white">- Taboo</span>
@@ -327,9 +324,7 @@ preface: |
 <li><a href="/alto-clef-jr-ecce-farcio">The Hotel California Presents: Ecce Farcio</a></li>
 </ul>
 
-
 ## 4100 to 4199
-
 
 <ul>
 <li><a href="/scp-4100">SCP-4100</a> - Future Imperfect</li>
@@ -436,7 +431,6 @@ preface: |
 
 ## 4100 to 4199 Tales
 
-
 <ul>
 <li><a href="/scp-4104">SCP-4104</a> - <strong><code><span style="color: #004d00">He’s lying to you all.</span></code></strong>
 <ul>
@@ -518,9 +512,7 @@ preface: |
 <li><a href="/its-the-end-of-the-world-as-you-know-it">It's the End of the World as You Know It (And I Feel Fine)</a></li>
 </ul>
 
-
 ## 4200 to 4299
-
 
 <ul>
 <li><a href="/scp-4200">SCP-4200</a> - The World, Idealized</li>
@@ -627,7 +619,6 @@ preface: |
 
 ## 4200 to 4299 Tales
 
-
 <ul>
 <li><a href="/scp-4206">SCP-4206</a> - The Weighing of the Heart
 <ul>
@@ -697,9 +688,7 @@ preface: |
 <li><a href="/not-my-circus-not-my-monkeys">Not My Circus Not My Monkeys</a></li>
 </ul>
 
-
 ## 4300 to 4399
-
 
 <ul>
 <li><a href="/scp-4300">SCP-4300</a> - To Lose One's Soul</li>
@@ -806,7 +795,6 @@ preface: |
 
 ## 4300 to 4399 Tales
 
-
 <ul>
 <li><a href="/scp-4313">SCP-4313</a> - Stormy Seas in the Milky Way
 <ul>
@@ -846,9 +834,7 @@ preface: |
 <li><a href="/empty-ocean">Empty Ocean</a></li>
 </ul>
 
-
 ## 4400 to 4499
-
 
 <ul>
 <li><a href="/scp-4400">SCP-4400</a> - This Is Not A Place of Honor</li>
@@ -954,7 +940,6 @@ preface: |
 </ul>
 
 ## 4400 to 4499 Tales
-
 
 <ul>
 <li><a href="/scp-4406">SCP-4406</a> - SUDDEN THUNDER

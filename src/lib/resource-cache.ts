@@ -1,6 +1,6 @@
-import Resource from './resource.js';
-import Link from './link.js';
-import Chapter from './chapter.js';
+import Resource from "./resource.js";
+import Link from "./link.js";
+import Chapter from "./chapter.js";
 
 export default class ResourceCache {
 	constructor() {
@@ -9,22 +9,20 @@ export default class ResourceCache {
 		/** @type {Map<string, Resource>} */
 		this.bookFiles = new Map();
 	}
-    /**
+	/**
 	 *
 	 * @param {string | Resource} resource
 	 * @returns {Resource | undefined}
 	 */
 	get(resource) {
-		if ((typeof resource === 'string') || resource instanceof URL) {
+		if (typeof resource === "string" || resource instanceof URL) {
 			return this.cache.get(Resource.asCanononical(resource));
 		}
-		if (typeof resource !== 'object') {
-			console.warn('Invalid input type for get cache', resource);
+		if (typeof resource !== "object") {
+			console.warn("Invalid input type for get cache", resource);
 			return;
 		}
-		const keys = [resource.url, ...(resource.aliases || [])]
-			.filter(x => x)
-			.map(u => Resource.asCanononical(u));
+		const keys = [resource.url, ...(resource.aliases || [])].filter((x) => x).map((u) => Resource.asCanononical(u));
 		if (resource.canononicalUrl) {
 			keys.unshift(resource.canononicalUrl);
 		}
@@ -35,9 +33,7 @@ export default class ResourceCache {
 			}
 		}
 	}
-    getAlternates(url) {
-        
-    }
+	getAlternates(url) {}
 	set(resource) {
 		const existing = this.cache.get(resource.canononicalUrl) || this.getBookCache(resource.bookPath);
 		if (existing) {
@@ -46,7 +42,7 @@ export default class ResourceCache {
 		// TODO handle clashes in book paths for different urls because of multiple domains
 		this.cache.set(resource.canononicalUrl, resource);
 		if (resource.aliases && resource.aliases.length > 0) {
-			resource.aliases.forEach(url => this.cache.set(url, resource));
+			resource.aliases.forEach((url) => this.cache.set(url, resource));
 		}
 		this.bookFiles.set(resource.bookPath, resource);
 	}
@@ -59,39 +55,35 @@ export default class ResourceCache {
 	 * @param {{ forceClearSaved?: boolean, onlyWithContent?: boolean}} options
 	 */
 	cleanCacheForPage(url, options = {}) {
-		const {
-			forceClearSaved = false,
-			onlyWithContent = true
-		} = options;
+		const { forceClearSaved = false, onlyWithContent = true } = options;
 
 		const canononicalUrl = Resource.asCanononical(url);
-		const toRemove = [...this.cache.values()]
-			.filter(r => {
-				if (!r.isDisposable && !forceClearSaved) {
-					return false;
-				}
-				if (onlyWithContent && !r.content) {
-					return false;
-				}
-				if (!r.from.includes(canononicalUrl)) {
-					return false;
-				}
+		const toRemove = [...this.cache.values()].filter((r) => {
+			if (!r.isDisposable && !forceClearSaved) {
+				return false;
+			}
+			if (onlyWithContent && !r.content) {
+				return false;
+			}
+			if (!r.from.includes(canononicalUrl)) {
+				return false;
+			}
 
-				return true;
-			});
-		toRemove.forEach(resource => {
+			return true;
+		});
+		toRemove.forEach((resource) => {
 			this.cache.delete(resource.canononicalUrl);
-			resource.aliases.forEach(a => this.cache.delete(a));
+			resource.aliases.forEach((a) => this.cache.delete(a));
 			this.bookFiles.delete(resource.bookPath);
 		});
 	}
 	getSaved() {
-		return [...this.bookFiles.values()].filter(x => x.shouldIncludeInManifest);
+		return [...this.bookFiles.values()].filter((x) => x.shouldIncludeInManifest);
 	}
 	getLinks() {
-		return [...this.cache.values()].filter(r => r instanceof Link);
+		return [...this.cache.values()].filter((r) => r instanceof Link);
 	}
 	getChapters() {
-		return [...this.cache.values()].filter(r => r instanceof Chapter);
+		return [...this.cache.values()].filter((r) => r instanceof Chapter);
 	}
 }

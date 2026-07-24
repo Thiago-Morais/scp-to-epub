@@ -1,7 +1,7 @@
-import Chapter from './chapter.js';
-import {safeFilename} from './utils.js';
-import config from '../book-config.js';
-import {CacheEnum} from './resource.js';
+import Chapter from "./chapter.js";
+import { safeFilename } from "./utils.js";
+import config from "../book-config.js";
+import { CacheEnum } from "./resource.js";
 
 export default class DocPart extends Chapter {
 	constructor(opts = {}) {
@@ -11,7 +11,7 @@ export default class DocPart extends Chapter {
 			index,
 			html,
 			// HACK!!! this is to make relative paths go the rigth place, but isn't the best way to deal with it
-			origin = config.get('discovery.defaultOrigin'),
+			origin = config.get("discovery.defaultOrigin"),
 			// content will go into resourceOpts
 			...resourceOpts
 		} = opts;
@@ -26,9 +26,9 @@ export default class DocPart extends Chapter {
 		Object.assign(resourceOpts, {
 			url: `${origin}/__${filename}`,
 			id: basename,
-			mimeType: 'application/xhtml+xml',
+			mimeType: "application/xhtml+xml",
 			cache: CacheEnum.local,
-			depth: 0
+			depth: 0,
 		});
 		super(resourceOpts);
 

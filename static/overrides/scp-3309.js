@@ -1,5 +1,3 @@
-
-
 export default {
 	async beforeParse() {
 		function cleanup() {
@@ -7,7 +5,7 @@ export default {
 				const newEl = document.createElement(newTag);
 				newEl.innerHTML = el.innerHTML;
 				if (copyAttrs) {
-					[...el.attributes].forEach(attr => {
+					[...el.attributes].forEach((attr) => {
 						newEl.setAttributeNode(attr.cloneNode());
 					});
 				}
@@ -15,40 +13,38 @@ export default {
 				return newEl;
 			}
 
-			document.querySelectorAll('.options a').forEach(el => {
-				el.removeAttribute(',');
+			document.querySelectorAll(".options a").forEach((el) => {
+				el.removeAttribute(",");
 			});
-			document.querySelectorAll('.options, .statistics, .pager:not(:first-child), #thread-container-posts .pager span:not(.pager-no), .new-post').forEach(el => el.parentNode && el.remove());
+			document.querySelectorAll(".options, .statistics, .pager:not(:first-child), #thread-container-posts .pager span:not(.pager-no), .new-post").forEach((el) => el.parentNode && el.remove());
 
 			// remove extraneous links
-			document.querySelectorAll('.printuser.avatarhover')
-				.forEach(el => el.innerHTML = `<strong>${escape(el.textContent)}</strong>`);
+			document.querySelectorAll(".printuser.avatarhover").forEach((el) => (el.innerHTML = `<strong>${escape(el.textContent)}</strong>`));
 
 			// give forum posts titles
-			document.querySelectorAll('div.title').forEach(el => switchTag(el, 'h3'));
+			document.querySelectorAll("div.title").forEach((el) => switchTag(el, "h3"));
 		}
-		const frames = /** @type {HTMLIFrameElement[]} */([...document.querySelectorAll('.html-block-iframe')]);
+		const frames = /** @type {HTMLIFrameElement[]} */ ([...document.querySelectorAll(".html-block-iframe")]);
 		for (let frame of frames) {
-			const framepath = (new URL(frame.src)).pathname.replace(/.*\/html\//, '');
-			if (typeof frameEvaluate === 'function') {
+			const framepath = new URL(frame.src).pathname.replace(/.*\/html\//, "");
+			if (typeof frameEvaluate === "function") {
 				await frameEvaluate(framepath, cleanup.toString());
 			}
 
 			// @ts-ignore
-			await window.inlineFrameContents(framepath, 'body');
+			await window.inlineFrameContents(framepath, "body");
 		}
 		cleanup();
 	},
 	async afterParse() {
-		let inel = /** @type {HTMLInputElement} */(document.querySelector('input.text.form-control'));
-		let newEl = document.createElement('code');
+		let inel = /** @type {HTMLInputElement} */ (document.querySelector("input.text.form-control"));
+		let newEl = document.createElement("code");
 		newEl.innerHTML = inel.value;
 		inel.replaceWith(newEl);
 
-		inel = document.querySelector('#fakepost');
-		inel.insertAdjacentHTML('afterend', '<blockquote class="bg-white black"><code>And so the question remains: Are you worth remembering?</code></blockquote>');
+		inel = document.querySelector("#fakepost");
+		inel.insertAdjacentHTML("afterend", '<blockquote class="bg-white black"><code>And so the question remains: Are you worth remembering?</code></blockquote>');
 		inel.remove();
-		document.querySelectorAll('.edit-help-34, .edit-help-34 + .buttons').forEach(el => el.remove());
-
-	}
-}
+		document.querySelectorAll(".edit-help-34, .edit-help-34 + .buttons").forEach((el) => el.remove());
+	},
+};

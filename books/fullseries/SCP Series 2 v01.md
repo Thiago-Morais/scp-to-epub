@@ -1,25 +1,23 @@
 ---
 title: SCP Series Ⅱ Volume 1
-author: 'SCP Foundation'
+author: "SCP Foundation"
 # maxChapters: 1000
 cover:
-  #theme: /scp7000contesthub
-  #themeImage: auto
-  #backgroundImage:
-  title: SCP Series Ⅱ
-  author: Volume 1
-  theme: /theme:magazine
+    #theme: /scp7000contesthub
+    #themeImage: auto
+    #backgroundImage:
+    title: SCP Series Ⅱ
+    author: Volume 1
+    theme: /theme:magazine
 output:
-  images:
-    width: 320
-    height: 320
-    quality: 15
-    jpegIfSizeLargerThan: 51200
+    images:
+        width: 320
+        height: 320
+        quality: 15
+        jpegIfSizeLargerThan: 51200
 ---
 
-
 ## 1000 to 1099
-
 
 <ul>
 <li><a href="/scp-1000">SCP-1000</a> - Bigfoot</li>
@@ -125,7 +123,6 @@ output:
 </ul>
 
 ## 1000 to 1099 Tales
-
 
 <ul>
 <li><a href="/scp-1000">SCP-1000</a> - Bigfoot
@@ -299,9 +296,7 @@ output:
 <li><a href="/scp-1098">SCP-1098</a> - Virulent Word</li>
 </ul>
 
-
 ## 1100 to 1199
-
 
 <ul>
 <li><a href="/scp-1100">SCP-1100</a> - Gaia's Blood</li>
@@ -408,7 +403,6 @@ output:
 
 ## 1100 to 1199 Tales
 
-
 <ul>
 <li><a href="/scp-1103">SCP-1103</a> - Dr. Wondertainment Young Surgeon's Transplant Kit
 <ul>
@@ -514,9 +508,7 @@ output:
 <li><a href="/the-grand-theological-game">The Grand Theological Game</a></li>
 </ul>
 
-
 ## 1200 to 1299
-
 
 <ul>
 <li><a href="/scp-1200">SCP-1200</a> - A Little Taste Of Factory</li>
@@ -622,7 +614,6 @@ output:
 </ul>
 
 ## 1200 to 1299 Tales
-
 
 <ul>
 <li><a href="/scp-1203">SCP-1203</a> - Ouroboros
@@ -742,9 +733,7 @@ output:
 <li><a href="/let-the-right-one-innily">Let the Right One Innily</a></li>
 </ul>
 
-
 ## 1300 to 1399
-
 
 <ul>
 <li><a href="/scp-1300">SCP-1300</a> - Liquid Surgeon</li>
@@ -850,7 +839,6 @@ output:
 </ul>
 
 ## 1300 to 1399 Tales
-
 
 <ul>
 <li><a href="/scp-1309">SCP-1309</a> - Time-Locked Town
@@ -995,9 +983,7 @@ output:
 <li><a href="/counterpoint">Counterpoint</a></li>
 </ul>
 
-
 ## 1400 to 1499
-
 
 <ul>
 <li><a href="/scp-1400">SCP-1400</a> - Sirens</li>
@@ -1103,7 +1089,6 @@ output:
 </ul>
 
 ## 1400 to 1499 Tales
-
 
 <ul>
 <li><a href="/scp-1407">SCP-1407</a> - DJ's Headphones
@@ -1257,4 +1242,3 @@ output:
 </li>
 <li><a href="/counterpoint">Counterpoint</a></li>
 </ul>
-

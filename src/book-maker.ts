@@ -1,21 +1,21 @@
 /// <reference types="../index.js" />
 
-import puppeteer from 'puppeteer';
-import pMap from 'p-map';
-import config from './book-config.js';
-import Book from './lib/book.js';
+import puppeteer from "puppeteer";
+import pMap from "p-map";
+import config from "./book-config.js";
+import Book from "./lib/book.js";
 // for loading page and converting to chapter etc.
-import Scraper from './scraper.js';
+import Scraper from "./scraper.js";
 // for updating content after everything is loaded
-import PostProcessor from './post-process.js';
-import ResourceCache from './lib/resource-cache.js';
-import WikiDataLookup from './info-database.js';
-import Resource from './lib/resource.js';
-import Chapter from './lib/chapter.js';
-import DocPart from './lib/doc-part.js';
-import {loadBookConfig, loadBookRemote, extractDocParts} from './parse-book-config.js';
-import makeCover from './make-cover.js';
-import { debug, waitRandom } from './lib/utils.js';
+import PostProcessor from "./post-process.js";
+import ResourceCache from "./lib/resource-cache.js";
+import WikiDataLookup from "./info-database.js";
+import Resource from "./lib/resource.js";
+import Chapter from "./lib/chapter.js";
+import DocPart from "./lib/doc-part.js";
+import { loadBookConfig, loadBookRemote, extractDocParts } from "./parse-book-config.js";
+import makeCover from "./make-cover.js";
+import { debug, waitRandom } from "./lib/utils.js";
 
 /** @typedef {import("puppeteer").Browser} Browser */
 /** @typedef {import("puppeteer").Page} Page */
@@ -31,12 +31,12 @@ export default class BookMaker {
 	 */
 	constructor(book, opts = {}, browser) {
 		/**
-         * @type {Browser}
-         */
-        // @ts-ignore
-		this.browser = (browser && typeof browser === 'object') ? browser : undefined ;
+		 * @type {Browser}
+		 */
+		// @ts-ignore
+		this.browser = browser && typeof browser === "object" ? browser : undefined;
 
-        /** @type {import('../index.js').BookMakerConfig} */
+		/** @type {import('../index.js').BookMakerConfig} */
 		this.options = this._setOptions(opts);
 
 		this.wikiLookup = new WikiDataLookup(this, this.options);
@@ -44,27 +44,26 @@ export default class BookMaker {
 		this.scraper = new Scraper(this, this.options);
 		this.postProcessor = new PostProcessor(this, opts);
 
-        /** @type {Book} */
-        this.book;
+		/** @type {Book} */
+		this.book;
 
 		if (book instanceof Book) {
 			this.book = book;
-		} else if (typeof book === 'string') {
+		} else if (typeof book === "string") {
 			this.options.bookOptions = {
 				shouldLoad: false,
-				...(typeof this.options.bookOptions === 'object' ? this.options.bookOptions : {}),
-				url: book
+				...(typeof this.options.bookOptions === "object" ? this.options.bookOptions : {}),
+				url: book,
 			};
-		} else if (book && (typeof book === 'object')) {
+		} else if (book && typeof book === "object") {
 			this.options.bookOptions = {
 				shouldLoad: false,
-				...(typeof this.options.bookOptions === 'object' ? this.options.bookOptions : {}),
-				...book
+				...(typeof this.options.bookOptions === "object" ? this.options.bookOptions : {}),
+				...book,
 			};
 		} else {
 			throw new TypeError(`Invalid book argument ${book}`);
 		}
-
 	}
 	_setOptions(opts) {
 		// const {
@@ -75,38 +74,43 @@ export default class BookMaker {
 		// 	...inOpts
 		// } = opts;
 
-		return config.util.extendDeep({
-			bookOptions: {
-				...config.get('bookOptions'),
-				// ...bookOptions
+		return config.util.extendDeep(
+			{
+				bookOptions: {
+					...config.get("bookOptions"),
+					// ...bookOptions
+				},
+				...config.get("discovery"),
+				preProcess: {
+					concurrency: 1,
+					skipMetaDepth: 1,
+				},
+				postProcess: {
+					concurrency: 3,
+				},
+				// not currently used?
+				useWikiDotUrls: true,
+				hooks: {
+					newDocument() {},
+					beforeFormat() {},
+					afterFormat() {},
+				},
+				cover: {
+					path: "",
+					width: 1600,
+					height: 2560,
+					templateHtml: "static/cover.html",
+				},
+				static: {
+					prefix: "__epub__",
+					cache: true,
+				},
+				ua: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/77.0.3865.90 Safari/537.36",
 			},
-			...config.get('discovery'),
-			preProcess: {
-				concurrency: 1,
-				skipMetaDepth: 1
-			},
-			postProcess: {
-				concurrency: 3
-			},
-			// not currently used?
-			useWikiDotUrls: true,
-			hooks: {
-				newDocument() {},
-				beforeFormat() {},
-				afterFormat() {}
-			},
-			cover: {
-				path: '',
-				width: 1600,
-				height: 2560,
-				templateHtml: 'static/cover.html'
-			},
-			static: {
-				prefix: '__epub__',
-				cache: true,
-			},
-			ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/77.0.3865.90 Safari/537.36'
-		}, config.toObject(), this.options, opts);
+			config.toObject(),
+			this.options,
+			opts,
+		);
 
 		// TODO FIXME this isn't getting used when loading a book or main list of links it seems.
 		// this.options.exclude = this.options.discovery.exclude
@@ -114,17 +118,17 @@ export default class BookMaker {
 		// 	.map(link => Resource.asCanononical(link, this.options.defaultOrigin));
 	}
 	async initialize() {
-		const {width, height, debug, headless, executablePath, args} = config.toObject('browser');
+		const { width, height, debug, headless, executablePath, args } = config.toObject("browser");
 		if (!this.browser) {
 			this.browser = await puppeteer.launch({
 				defaultViewport: {
 					width,
-					height
+					height,
 				},
 				headless,
 				devtools: !headless && debug,
-                ...executablePath && {executablePath},
-                ...args && {args}
+				...(executablePath && { executablePath }),
+				...(args && { args }),
 			});
 		}
 		// TODO fix this
@@ -132,7 +136,7 @@ export default class BookMaker {
 		this.wikiLookup.browser = this.browser;
 		this.postProcessor.browser = this.browser;
 
-		const shouldLoad = config.get('input.autoLoad');
+		const shouldLoad = config.get("input.autoLoad");
 
 		// TODO REVIEW
 		if (shouldLoad && this.options.bookOptions) {
@@ -143,23 +147,19 @@ export default class BookMaker {
 	}
 
 	async loadBook(bookOptions = this.options.bookOptions ?? {}) {
-		if (typeof bookOptions === 'string') {
+		if (typeof bookOptions === "string") {
 			bookOptions = {
 				...(this.options.bookOptions || {}),
-				url: bookOptions
+				url: bookOptions,
 			};
 		}
-		const {
-			url: bookUrl = '',
-			path: bookPath,
-			wikidot: shouldFormat = true
-		} = bookOptions;
+		const { url: bookUrl = "", path: bookPath, wikidot: shouldFormat = true } = bookOptions;
 
 		let bookSettings;
 		if (bookPath || !/http[s]?:\/\//.test(bookUrl)) {
 			bookSettings = await loadBookConfig(bookPath || bookUrl);
 		} else {
-			const {page, error} = await this.scraper.createPage(bookUrl);
+			const { page, error } = await this.scraper.createPage(bookUrl);
 			if (error) {
 				throw error;
 			}
@@ -184,17 +184,10 @@ export default class BookMaker {
 		this.scraper.initialize();
 		this.postProcessor.setOptions();
 
-
 		this.book = new Book(bookSettings);
 
 		// FIXME
-		[
-			'maxChapters',
-			'maxDepth',
-			'include',
-			'exclude',
-			'appendixDepthCutoff'
-		].forEach(key => {
+		["maxChapters", "maxDepth", "include", "exclude", "appendixDepthCutoff"].forEach((key) => {
 			if (key in bookSettings) {
 				this.options[key] = bookSettings[key];
 			}
@@ -207,19 +200,18 @@ export default class BookMaker {
 		return bookSettings;
 	}
 	async processBook(bookSettings = {}) {
-        if (!this.book) throw new TypeError('Book not initialized');
+		if (!this.book) throw new TypeError("Book not initialized");
 
 		let {
 			docParts = [],
 			include = [],
 			maxDepth = 2,
 			maxChapters = 100,
-			cover: coverOpts = {}
+			cover: coverOpts = {},
 		} = {
 			...this.options,
-			...bookSettings
+			...bookSettings,
 		};
-
 
 		await this.makeCover(coverOpts);
 
@@ -234,7 +226,7 @@ export default class BookMaker {
 
 		// REVIEW should we map in try catch?
 		for (let [index, part] of docParts.entries()) {
-			console.log(`Loading section ${part.index} ${part.title}`)
+			console.log(`Loading section ${part.index} ${part.title}`);
 			await this.loadDocPart(part, { current: index + 1, total: docParts.length });
 			// load docpart has side effect of adding chapters to part
 			remainingChapters -= part.chapters.length;
@@ -253,7 +245,7 @@ export default class BookMaker {
 			// have to switch how this is updated
 			remainingChapters = maxChapters - this.book.getChapterCount();
 		}
-		console.log('Processed!');
+		console.log("Processed!");
 	}
 	async include(targets) {
 		if (!Array.isArray(targets)) {
@@ -262,35 +254,28 @@ export default class BookMaker {
 		console.log(`Loading first batch of chapters (${targets.length})`);
 		const chapters = await this.loadChapters(targets);
 		this.book.chapters.push(...chapters);
-		console.log('Finished including');
+		console.log("Finished including");
 	}
 	getPendingSupplemental(opts = {}) {
-		const {
-			maxDepth = 1,
-			exclude = []
-		} = opts;
-		return this.cache.getLinks()
-			.filter(link => {
-				// filter out what shouldn't be incuded
-				if (exclude.includes(link.canononicalUrl)) {
-					return false;
-				}
-				if (this.wikiLookup.isSystem(link)) {
-					return false;
-				}
-				if(link.depth > maxDepth) {
-					return false;
-				}
+		const { maxDepth = 1, exclude = [] } = opts;
+		return this.cache.getLinks().filter((link) => {
+			// filter out what shouldn't be incuded
+			if (exclude.includes(link.canononicalUrl)) {
+				return false;
+			}
+			if (this.wikiLookup.isSystem(link)) {
+				return false;
+			}
+			if (link.depth > maxDepth) {
+				return false;
+			}
 
-				if (
-					link.depth > 0 &&
-					this.wikiLookup.isMeta(link)
-				) {
-					return false;
-				}
+			if (link.depth > 0 && this.wikiLookup.isMeta(link)) {
+				return false;
+			}
 
-				return true;
-			});
+			return true;
+		});
 	}
 	/**
 	 *
@@ -298,20 +283,14 @@ export default class BookMaker {
 	 * @param {{maxChapters?: number, limit?: number, maxDepth?: number, exclude?: string[]}} opts
 	 */
 	async includePending(depth = 1, opts = {}) {
-        
-		const {
-			maxChapters,
-			limit,
-			maxDepth,
-			exclude
-		} = {
+		const { maxChapters, limit, maxDepth, exclude } = {
 			...this.options,
-			...opts
+			...opts,
 		};
 
 		// get how many already in there.
 		// NOTE need to make sure chapters is actually valid - it should be
-		const maxPending = limit !== undefined ? limit : (maxChapters - this.book.getChapterCount());
+		const maxPending = limit !== undefined ? limit : maxChapters - this.book.getChapterCount();
 
 		if (maxPending < 0) {
 			console.warn(`Exceeded limit of ${limit || maxChapters} by ${-1 * maxPending}`);
@@ -323,10 +302,10 @@ export default class BookMaker {
 		// make sure this is already active
 		await this.wikiLookup.loadMetaPages();
 
-		let pending = this.getPendingSupplemental({maxDepth, exclude});
+		let pending = this.getPendingSupplemental({ maxDepth, exclude });
 		// if too many then sort by most referenced
 		if (pending.length > maxPending) {
-            debug(`Pending supplemental exceeded max ${pending.length}/${maxPending} - depth ${depth}`);
+			debug(`Pending supplemental exceeded max ${pending.length}/${maxPending} - depth ${depth}`);
 			const toKeep = [...pending]
 				.sort((a, b) => {
 					// make meta articles less important
@@ -334,10 +313,10 @@ export default class BookMaker {
 					const bMeta = this.wikiLookup.isMeta(b) ? maxDepth : 1;
 					const aDepth = (maxDepth - a.depth) / (maxDepth + 1);
 					const bDepth = (maxDepth - b.depth) / (maxDepth + 1);
-					return (aMeta * a.from.length) * aDepth - (bMeta * b.from.length) * bDepth;
+					return aMeta * a.from.length * aDepth - bMeta * b.from.length * bDepth;
 				})
 				.slice(0, maxPending);
-			pending = pending.filter(x => toKeep.includes(x));
+			pending = pending.filter((x) => toKeep.includes(x));
 		}
 		// QUESTION should it still be sorted with meta/first last regardless of length?
 		console.log(`Loading ${pending.length} additional chapters`);
@@ -352,7 +331,7 @@ export default class BookMaker {
 			}
 		}
 
-		console.log('post processing');
+		console.log("post processing");
 		await this.postProcessor.processBook(this.book.chapters);
 		this.book.resources = this.getResources();
 		// HACK make sure no duplicate chapters
@@ -362,7 +341,7 @@ export default class BookMaker {
 			const existing = masterList.get(chapter.bookPath);
 			if (existing) {
 				foundDuplicate = true;
-				console.warn(`Duplicate Chapters found for ${chapter.bookPath}. URL: ${existing.url} / ${chapter.url}, SIZE: ${(existing.content || '').length} and ${(chapter.content || '').length}`);
+				console.warn(`Duplicate Chapters found for ${chapter.bookPath}. URL: ${existing.url} / ${chapter.url}, SIZE: ${(existing.content || "").length} and ${(chapter.content || "").length}`);
 			}
 			masterList.set(chapter.bookPath, chapter);
 			// don't recurse, this is just top level check?..is this even necessary?
@@ -374,14 +353,11 @@ export default class BookMaker {
 		if (foundDuplicate) {
 			this.book.chapters = [...masterList.values()];
 		}
-		console.log('Book finished');
+		console.log("Book finished");
 	}
 	async write(destination, tmpDir) {
 		// HACK review where this should be set and handled. probably not here
-		if (
-			this.options.keepTempFiles &&
-			(this.book.options.keepTempFiles === undefined)
-		) {
+		if (this.options.keepTempFiles && this.book.options.keepTempFiles === undefined) {
 			this.book.options.keepTempFiles = true;
 		}
 		await this.book.writeToDisk(tmpDir);
@@ -404,84 +380,88 @@ export default class BookMaker {
 		docPart.chapters = chapters;
 		return docPart;
 	}
-	async loadChapters(targets, depth = 0, {current = undefined, total = 1} = {}) {
-		const {concurrency, maxRetries = 3, waitBetweenRetriesSeconds = 5} = this.options.preProcess ?? {};
-		let chapters = await pMap(targets, async (url, index) => {
-			let chapterDepth = depth;
-			if (url instanceof Resource) {
-				chapterDepth = url.depth;
-				url = url.url;
-			}
-			if (url instanceof URL) {
-				url = url.toString();
-			}
-
-			const existing = this.cache.get(url);
-			if (existing instanceof Chapter) {
-				if (!existing.content) {
-					console.warn(`Somehow an empty chapter got in there ${url}`);
+	async loadChapters(targets, depth = 0, { current = undefined, total = 1 } = {}) {
+		const { concurrency, maxRetries = 3, waitBetweenRetriesSeconds = 5 } = this.options.preProcess ?? {};
+		let chapters = await pMap(
+			targets,
+			async (url, index) => {
+				let chapterDepth = depth;
+				if (url instanceof Resource) {
+					chapterDepth = url.depth;
+					url = url.url;
 				}
-				console.warn(`Attempt to load duplicate chapter ${url} ${existing.url}`);
-				if (this.book.chapters.includes(existing)) {
-					console.warn('and it\'s already in book chapters!');
+				if (url instanceof URL) {
+					url = url.toString();
 				}
-			}
 
-			// HACK COMBAK just a quick check to make sure we don't include any common non-wiki pages
-			const isExternal = /youtube\.com|patreon\.com/.test(url);
-			if (isExternal) {
-				console.log(`Ignoring non-wiki link ${url}`);
-				return;
-			}
-            const isUnlisted = /unlisted:/.test(url);
-            if (isUnlisted) {
-                console.log(`Ignoring unlisted/private link ${url}`);
-                return;
-            }
+				const existing = this.cache.get(url);
+				if (existing instanceof Chapter) {
+					if (!existing.content) {
+						console.warn(`Somehow an empty chapter got in there ${url}`);
+					}
+					console.warn(`Attempt to load duplicate chapter ${url} ${existing.url}`);
+					if (this.book.chapters.includes(existing)) {
+						console.warn("and it's already in book chapters!");
+					}
+				}
 
-			console.log(`LOADING ${current ? `Part ${current}/${total} ` : ''}${url} (${index + 1}/${targets.length})`);
-			// just a list of pages tagged
-			// if (/system:page-tags/.test(url)) {
+				// HACK COMBAK just a quick check to make sure we don't include any common non-wiki pages
+				const isExternal = /youtube\.com|patreon\.com/.test(url);
+				if (isExternal) {
+					console.log(`Ignoring non-wiki link ${url}`);
+					return;
+				}
+				const isUnlisted = /unlisted:/.test(url);
+				if (isUnlisted) {
+					console.log(`Ignoring unlisted/private link ${url}`);
+					return;
+				}
 
-			// }
-            for (let attempt = 1; attempt <= maxRetries; attempt++) {
-                try {
-                    // TODO add check for 404 on page
-                    const chapter = await this.scraper.loadPage(url, chapterDepth);
-                    if (chapter && !(chapter instanceof Chapter) && chapter.isError) {
-                        console.warn(`${chapter.statusCode} ${(chapter.statusText || 'ERROR').toUpperCase()} ${url}`);
-                        return;
-                    }
-                    // reduce memory usage
-                    this.cache.cleanCacheForPage(url, { onlyWithContent: true });
-                    return chapter;
-                } catch (err) {
-                    if (err?.cause?.name === 'ProtocolError' && /Waiting failed/.test(err?.message)) {
-                        if (attempt < maxRetries) {
-                            console.log(`Retrying ${url} (attempt ${attempt + 1}/${maxRetries})`);
-                            await waitRandom(waitBetweenRetriesSeconds * 1000, 500);
-                            continue;
-                        }
-                    }
-                    console.warn(`failed loading ${url}`, err);
-                }
-            }
-		}, { concurrency });
+				console.log(`LOADING ${current ? `Part ${current}/${total} ` : ""}${url} (${index + 1}/${targets.length})`);
+				// just a list of pages tagged
+				// if (/system:page-tags/.test(url)) {
 
-		chapters = chapters.filter(x => x);
+				// }
+				for (let attempt = 1; attempt <= maxRetries; attempt++) {
+					try {
+						// TODO add check for 404 on page
+						const chapter = await this.scraper.loadPage(url, chapterDepth);
+						if (chapter && !(chapter instanceof Chapter) && chapter.isError) {
+							console.warn(`${chapter.statusCode} ${(chapter.statusText || "ERROR").toUpperCase()} ${url}`);
+							return;
+						}
+						// reduce memory usage
+						this.cache.cleanCacheForPage(url, { onlyWithContent: true });
+						return chapter;
+					} catch (err) {
+						if (err?.cause?.name === "ProtocolError" && /Waiting failed/.test(err?.message)) {
+							if (attempt < maxRetries) {
+								console.log(`Retrying ${url} (attempt ${attempt + 1}/${maxRetries})`);
+								await waitRandom(waitBetweenRetriesSeconds * 1000, 500);
+								continue;
+							}
+						}
+						console.warn(`failed loading ${url}`, err);
+					}
+				}
+			},
+			{ concurrency },
+		);
+
+		chapters = chapters.filter((x) => x);
 		return chapters;
 	}
 	async makeCover(options = {}) {
 		const opts = {
 			...this.options.cover,
 			title: this.book.title,
-			author: [].concat(this.book.author || 'SCP Foundation').join(' & '),
-			...options
+			author: [].concat(this.book.author || "SCP Foundation").join(" & "),
+			...options,
 		};
-        const resource = await makeCover(this.browser, opts);
-        if (resource) {
-            this.cache.set(resource);
-        }
+		const resource = await makeCover(this.browser, opts);
+		if (resource) {
+			this.cache.set(resource);
+		}
 	}
 	async destroy() {
 		await this.browser.close();
@@ -490,4 +470,3 @@ export default class BookMaker {
 		return this.cache.getSaved();
 	}
 }
-

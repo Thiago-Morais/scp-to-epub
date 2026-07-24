@@ -1,32 +1,31 @@
 ---
 title: SCP Series Ⅶ Volume 2
-author: 'SCP Foundation'
+author: "SCP Foundation"
 maxChapters: 650
 cover:
-  theme: '/theme:unusual-cargo'
-  overrideCSS: '#author { color: #9d9d9d; } #title { color: #222222} '
-  themeImage: none
-  backgroundImage: https://scp-wiki.wdfiles.com/local--files/scp6000contesthub/nature.jpg
-  title: SCP Series Ⅶ
-  author: Volume 2
+    theme: "/theme:unusual-cargo"
+    overrideCSS: "#author { color: #9d9d9d; } #title { color: #222222} "
+    themeImage: none
+    backgroundImage: https://scp-wiki.wdfiles.com/local--files/scp6000contesthub/nature.jpg
+    title: SCP Series Ⅶ
+    author: Volume 2
 output:
-  images:
-    width: 320
-    height: 320
-    quality: 15
-    jpegIfSizeLargerThan: 51200
+    images:
+        width: 320
+        height: 320
+        quality: 15
+        jpegIfSizeLargerThan: 51200
 preface: |
-  # SCP-6000 Contest: Nature!
+    # SCP-6000 Contest: Nature!
 
-  > Nature! From the basics of life on earth, animals, plants, to the large scale components, ecosystems, extinctions, the atmosphere, this site has a rich history of articles that touch on, or are inspired by, the natural world. And beyond that, on a fundamental level, it’s a violation of the proverbial laws of nature that makes an SCP an SCP, isn’t it? There’s quite a lot to do with this one, and I look forward to seeing what you guys come up with!
+    > Nature! From the basics of life on earth, animals, plants, to the large scale components, ecosystems, extinctions, the atmosphere, this site has a rich history of articles that touch on, or are inspired by, the natural world. And beyond that, on a fundamental level, it’s a violation of the proverbial laws of nature that makes an SCP an SCP, isn’t it? There’s quite a lot to do with this one, and I look forward to seeing what you guys come up with!
 
-  - *from <a href="https://scp-wiki.wikidot.com/scp6000contesthub" rel="nofollow">SCP-6000 Contest Page</a>
+    - *from <a href="https://scp-wiki.wikidot.com/scp6000contesthub" rel="nofollow">SCP-6000 Contest Page</a>
 
-  Cover image by <a href="http://www.scpwiki.com/uncertaintycrossing-s-art-page" rel="nofollow">UncertaintyCrossing</a>
+    Cover image by <a href="http://www.scpwiki.com/uncertaintycrossing-s-art-page" rel="nofollow">UncertaintyCrossing</a>
 ---
 
 ## 6500 to 6599
-
 
 <ul>
 <li><a href="/scp-6500">SCP-6500</a> - Inevitable</li>
@@ -133,7 +132,6 @@ preface: |
 
 ## 6500 to 6599 Tales
 
-
 <ul>
 <li><a href="/scp-6500">SCP-6500</a> - Inevitable
 <ul>
@@ -165,9 +163,7 @@ preface: |
 <li><a href="/thereven-germination">THEREVEN: GERMINATION</a></li>
 </ul>
 
-
 ## 6600 to 6699
-
 
 <ul>
 <li><a href="/scp-6600">SCP-6600</a> - Spidercon</li>
@@ -274,7 +270,6 @@ preface: |
 
 ## 6600 to 6699 Tales
 
-
 <ul>
 <li><a href="/scp-6603">SCP-6603</a> - Marooned
 <ul>
@@ -284,9 +279,7 @@ preface: |
 <li><a href="/what-would-you-bring">What Would You Bring?</a></li>
 </ul>
 
-
 ## 6700 to 6799
-
 
 <ul>
 <li><a href="/scp-6700">SCP-6700</a> - A Mithers' Love Underneath an Orkney Sky</li>
@@ -393,7 +386,6 @@ preface: |
 
 ## 6700 to 6799 Tales
 
-
 <ul>
 <li><a href="/scp-6707">SCP-6707</a> - Down To Our last
 <ul>
@@ -413,9 +405,7 @@ preface: |
 <li><a href="/animal-antics">Animal Antics</a></li>
 </ul>
 
-
 ## 6800 to 6899
-
 
 <ul>
 <li><a href="/scp-6800">SCP-6800</a> - The White Ashes</li>
@@ -522,7 +512,6 @@ preface: |
 
 ## 6800 to 6899 Tales
 
-
 <ul>
 <li><a href="/scp-6807">SCP-6807</a> - Shepard Tone
 <ul>
@@ -538,9 +527,7 @@ preface: |
 <li><a href="/the-reunion">The Reunion</a></li>
 </ul>
 
-
 ## 6900 to 6999
-
 
 <ul>
 <li><a href="/scp-6900">SCP-6900-D</a> - The House of Stars</li>
@@ -646,7 +633,6 @@ preface: |
 </ul>
 
 ## 6900 to 6999 Tales
-
 
 <ul>
 <li><a href="/scp-6922">SCP-6922</a> - Agent Lou of the CWPA

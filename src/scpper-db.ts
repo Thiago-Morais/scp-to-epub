@@ -1,7 +1,7 @@
-import { getUrlObj } from './lib/utils.js';
+import { getUrlObj } from "./lib/utils.js";
 
-let baseUri = 'http://scpper.com';
-let defaultSite = 'en';
+let baseUri = "http://scpper.com";
+let defaultSite = "en";
 
 // SCP Foundation (scp-wiki.net): "en"
 // Russian branch (scpfoundation.ru): "ru"
@@ -34,30 +34,18 @@ let defaultSite = 'en';
  * @property {Date} [lastCached]
  */
 
-
 /**
  *
  * @param {*} data
  * @returns {SCPStats}
  */
 function parseResponse(data) {
-	const {
-		id,
-		site,
-		title,
-		altTitle = '',
-		kind,
-		cleanRating,
-		wilsonScore,
-		rank,
-		creationDate = {},
-		authors = []
-	} = data;
+	const { id, site, title, altTitle = "", kind, cleanRating, wilsonScore, rank, creationDate = {}, authors = [] } = data;
 	return {
 		id,
-		site: getUrlObj(site).hostname?.split('.')?.[0] || 'scp-wiki',
+		site: getUrlObj(site).hostname?.split(".")?.[0] || "scp-wiki",
 		title,
-		altTitle: (altTitle || '').replace(/^&$/, ''),
+		altTitle: (altTitle || "").replace(/^&$/, ""),
 		kind,
 		score: Math.round(wilsonScore * 100) / 100,
 		date: new Date(creationDate.date),
@@ -65,9 +53,9 @@ function parseResponse(data) {
 		// rank starts at 0
 		rank: rank + 1,
 		author: authors
-			.sort((a, b) => a.role > b.role ? 1 : -1)
-			.map(a => a.role === 'Author' ? a.user : `${a.user} [${a.role}]`)
-			.join(', ')
+			.sort((a, b) => (a.role > b.role ? 1 : -1))
+			.map((a) => (a.role === "Author" ? a.user : `${a.user} [${a.role}]`))
+			.join(", "),
 	};
 }
 
@@ -77,8 +65,8 @@ function parseResponse(data) {
  * @returns {Promise<SCPStats>}
  */
 export async function getByPageId(pageId) {
-    const url = new URL('/api/page', baseUri);
-    url.searchParams.set('id', pageId);
+	const url = new URL("/api/page", baseUri);
+	url.searchParams.set("id", pageId);
 	const response = await fetch(url);
 	return parseResponse(await response.json());
 }
@@ -94,19 +82,19 @@ export async function getByTitle(title, options = {}) {
 		site: defaultSite,
 		title,
 		limit: 1,
-		...options
+		...options,
 	};
 	const returnAll = !!options.returnAll;
 
-    const url = new URL('/api/find-pages', baseUri);
-    url.search = new URLSearchParams(query).toString();
+	const url = new URL("/api/find-pages", baseUri);
+	url.search = new URLSearchParams(query).toString();
 	const response = await (await fetch(url)).json();
-	const {pages, error} = response;
+	const { pages, error } = response;
 	if (error) {
 		throw new Error(error);
 	}
 	if (returnAll) {
-		return pages.map(page => parseResponse(page));
+		return pages.map((page) => parseResponse(page));
 	}
 	return pages.length ? parseResponse(pages[0]) : undefined;
 }

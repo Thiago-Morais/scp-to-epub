@@ -1,13 +1,13 @@
-import {$$, switchTag} from "../client/helpers.js";
+import { $$, switchTag } from "../client/helpers.js";
 
 export default {
 	async beforeParse() {
-		$$('blockquote').forEach(el => {
-			el.style.backgroundColor = '#f4f4f4';
+		$$("blockquote").forEach((el) => {
+			el.style.backgroundColor = "#f4f4f4";
 		});
-		$$('[style*="font-family: Courier"], [style*="scp_trans.png"').forEach(el => {
-			el.classList.add('hippo-card');
-			el.classList.add('monospace');
+		$$('[style*="font-family: Courier"], [style*="scp_trans.png"').forEach((el) => {
+			el.classList.add("hippo-card");
+			el.classList.add("monospace");
 
 			let color = el.style.color;
 			let bg = el.style.background;
@@ -15,19 +15,19 @@ export default {
 			const hasImg = !!el.style.backgroundImage;
 
 			if (hasImg) {
-				el.classList.add('scp-bg');
+				el.classList.add("scp-bg");
 			}
 
-			if (color === 'black' && bg === 'white') {
-				color = '';
-				bg = '';
+			if (color === "black" && bg === "white") {
+				color = "";
+				bg = "";
 			}
 
-			if (border === 'black') {
-				border = '#666';
+			if (border === "black") {
+				border = "#666";
 			}
 
-			el.style = '';
+			el.style = "";
 			if (color) {
 				el.style.color = color;
 			}
@@ -37,21 +37,20 @@ export default {
 			if (border) {
 				el.style.border = border;
 			}
-
 		});
 	},
 	async afterParse() {
 		// uses background image - explicitly mark to save the image
-		let bgUrl = 'http://scp-wiki.wdfiles.com/local--files/the-great-hippo/scp_trans.png';
-		if (typeof window.keepResource === 'function') {
+		let bgUrl = "http://scp-wiki.wdfiles.com/local--files/the-great-hippo/scp_trans.png";
+		if (typeof window.keepResource === "function") {
 			const bookPath = await window.keepResource(bgUrl);
 			if (bookPath) {
 				bgUrl = bookPath;
 			}
 		}
 
-		const el = document.createElement('style');
-		el.type = 'text/css';
+		const el = document.createElement("style");
+		el.type = "text/css";
 		el.innerHTML = `
 			.hippo-card {
 				padding: 5pt;
@@ -67,6 +66,5 @@ export default {
 			}
 		`;
 		document.head.appendChild(el);
-
-	}
-}
+	},
+};

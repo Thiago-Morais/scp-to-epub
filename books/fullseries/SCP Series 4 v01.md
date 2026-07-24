@@ -1,29 +1,26 @@
 ---
 title: SCP Series Ⅳ Volume 1
-author: 'SCP Foundation'
+author: "SCP Foundation"
 maxChapters: 800
 cover:
-  theme: /theme:isolated-terminal
-  title: SCP Series Ⅳ
-  author: Volume 1
-  themeImage: auto
-  
+    theme: /theme:isolated-terminal
+    title: SCP Series Ⅳ
+    author: Volume 1
+    themeImage: auto
+
 output:
-  images:
-    width: 320
-    height: 320
-    quality: 15
-    jpegIfSizeLargerThan: 51200
+    images:
+        width: 320
+        height: 320
+        quality: 15
+        jpegIfSizeLargerThan: 51200
 preface: |
-  > You don't get to 3000 contained objects without encountering some unspeakable horrors.
+    > You don't get to 3000 contained objects without encountering some unspeakable horrors.
 
-  - *from the [SCP-3000 Contest Hub](https://scp-wiki.wikidot.com/scp3000contesthub)*
-
+    - *from the [SCP-3000 Contest Hub](https://scp-wiki.wikidot.com/scp3000contesthub)*
 ---
 
-
 ## 3000 to 3099
-
 
 <ul>
 <li><a href="/scp-3000">SCP-3000</a> - Anantashesha</li>
@@ -130,7 +127,6 @@ preface: |
 
 ## 3100 to 3199
 
-
 <ul>
 <li><a href="/scp-3100">SCP-3100</a> - The Reliquary</li>
 <li><a href="/scp-3101">SCP-3101</a> - Contain Me Harder</li>
@@ -236,7 +232,6 @@ preface: |
 
 ## 3100 to 3199 Tales
 
-
 <ul>
 <li><a href="/scp-3125">SCP-3125</a> - The Escapee
 <ul>
@@ -306,9 +301,7 @@ preface: |
 <li><a href="/squawkblamthudbarf">SquawkBLAMthudBarf</a></li>
 </ul>
 
-
 ## 3200 to 3299
-
 
 <ul>
 <li><a href="/scp-3200">SCP-3200</a> - Chronos</li>
@@ -415,7 +408,6 @@ preface: |
 
 ## 3200 to 3299 Tales
 
-
 <ul>
 <li><a href="/scp-3208">SCP-3208</a> - YKHN
 <ul>
@@ -473,9 +465,7 @@ preface: |
 <li><a href="/late-registration">(Too) Late Registration</a></li>
 </ul>
 
-
 ## 3300 to 3399
-
 
 <ul>
 <li><a href="/scp-3300">SCP-3300</a> - The Rain</li>
@@ -582,7 +572,6 @@ preface: |
 
 ## 3300 to 3399 Tales
 
-
 <ul>
 <li><a href="/scp-3309">SCP-3309</a> - Where We Go When We Fade, Fade Away
 <ul>
@@ -680,9 +669,7 @@ preface: |
 <li><a href="/exactly-what-happened">Exactly What Happened to Interdimensional SCP Death Battle Arena-13</a></li>
 </ul>
 
-
 ## 3400 to 3499
-
 
 <ul>
 <li><a href="/scp-3400">SCP-3400</a> - Rorqual Infection</li>
@@ -788,7 +775,6 @@ preface: |
 </ul>
 
 ## 3400 to 3499 Tales
-
 
 <ul>
 <li><a href="/scp-3416">SCP-3416</a> - The Great Anoati!

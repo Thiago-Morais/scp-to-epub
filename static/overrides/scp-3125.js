@@ -1,49 +1,46 @@
-import {switchTag, escape} from '../client/helpers.js';
+import { switchTag, escape } from "../client/helpers.js";
 
 export default {
 	async beforeParse() {
-		const frameEvaluate = window['frameEvaluate'];
-		if (typeof frameEvaluate !== 'function') {
-			console.debug('cannot inline actual contents of iframe');
+		const frameEvaluate = window["frameEvaluate"];
+		if (typeof frameEvaluate !== "function") {
+			console.debug("cannot inline actual contents of iframe");
 			return;
 		}
-		async function unlock () {
-			[...'5'.repeat(5).split(''), 'GO'].forEach(press);
+		async function unlock() {
+			[..."5".repeat(5).split(""), "GO"].forEach(press);
 			let i = 0;
 			while (i < 100) {
-				const el = document.querySelector('.classified-info');
-				if (el && getComputedStyle(el).display !== 'none') {
+				const el = document.querySelector(".classified-info");
+				if (el && getComputedStyle(el).display !== "none") {
 					return;
 				}
-				await new Promise(done => setTimeout(done, 100));
-				await new Promise(done => requestAnimationFrame(done));
+				await new Promise((done) => setTimeout(done, 100));
+				await new Promise((done) => requestAnimationFrame(done));
 			}
-			console.log('Possible failure declassifying info');
+			console.log("Possible failure declassifying info");
 		}
 		/* get last part of path because origin can vary */
 		/** @type {HTMLFrameElement} */
-        // just choose biggest one
-		const frame = [...document.querySelectorAll('#main-content .html-block-iframe')]
-            .sort((a, b) => (b.scrollHeight || 0) - (a.scrollHeight || 0))?.at(0);
-		const framepath = (new URL(frame.src)).pathname.replace(/.*\/html\//, '');
+		// just choose biggest one
+		const frame = [...document.querySelectorAll("#main-content .html-block-iframe")].sort((a, b) => (b.scrollHeight || 0) - (a.scrollHeight || 0))?.at(0);
+		const framepath = new URL(frame.src).pathname.replace(/.*\/html\//, "");
 
 		await frameEvaluate(framepath, unlock.toString());
 		// @ts-ignore
-		await window.inlineFrameContents(framepath, 'body');
+		await window.inlineFrameContents(framepath, "body");
 
 		/* uncollapse addendums */
-		document.querySelectorAll('[class^=addend]')
-			.forEach(el => {
-				el.classList.toggle('collapsed');
-			});
-
+		document.querySelectorAll("[class^=addend]").forEach((el) => {
+			el.classList.toggle("collapsed");
+		});
 	},
 	afterParse() {
-		document.querySelectorAll('a[onclick]:not([href])').forEach(a => {
-			switchTag(a, 'h3', false);
+		document.querySelectorAll("a[onclick]:not([href])").forEach((a) => {
+			switchTag(a, "h3", false);
 		});
-		const el = document.createElement('style');
-		el.type = 'text/css';
+		const el = document.createElement("style");
+		el.type = "text/css";
 		el.innerHTML = `
 			table {
 				border-radius: 0.25em;
@@ -148,6 +145,5 @@ export default {
 		</style>
 		*/
 	},
-	include: [
-	]
-}
+	include: [],
+};

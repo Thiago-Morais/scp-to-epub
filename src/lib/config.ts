@@ -1,51 +1,47 @@
 // @ts-check
-import fs from 'node:fs';
-import path from 'node:path';
-import yaml from 'js-yaml';
-import {getProperty,hasProperty, setProperty} from 'dot-prop';
+import fs from "node:fs";
+import path from "node:path";
+import yaml from "js-yaml";
+import { getProperty, hasProperty, setProperty } from "dot-prop";
 
-import {debug} from 'node:util'
+import { debug } from "node:util";
 
-const debuglog = debug('config');
+const debuglog = debug("config");
 
-const GLOBAL_CONFIG = Symbol.for('_config.singleton');
+const GLOBAL_CONFIG = Symbol.for("_config.singleton");
 
-function isObject (val) {
-	return val && (typeof val === 'object');
+function isObject(val) {
+	return val && typeof val === "object";
 }
 
-function isPlainObject (val) {
-	return ({}).toString.call(val) === '[object Object]';
+function isPlainObject(val) {
+	return {}.toString.call(val) === "[object Object]";
 }
 
-function isCloneable (val) {
+function isCloneable(val) {
 	return Array.isArray(val) || isPlainObject(val);
 }
 
 function cloneArray(arr) {
-	return arr
-		.map(value => {
-			if (Array.isArray(value)) {
-				return cloneArray(value);
-			}
-			if (isPlainObject(value)) {
-				return extend(true, {}, value);
-			}
-			return value;
-		});
+	return arr.map((value) => {
+		if (Array.isArray(value)) {
+			return cloneArray(value);
+		}
+		if (isPlainObject(value)) {
+			return extend(true, {}, value);
+		}
+		return value;
+	});
 }
 
 function extend(...args) {
 	let deep = false;
-	if (typeof args[0] === 'boolean') {
+	if (typeof args[0] === "boolean") {
 		deep = args.shift();
 	}
 	const [result, ...extenders] = args;
-	if (
-		!result ||
-		(typeof result !== 'object' && typeof result !== 'function')
-	) {
-		throw new TypeError('extendee must be an object');
+	if (!result || (typeof result !== "object" && typeof result !== "function")) {
+		throw new TypeError("extendee must be an object");
 	}
 
 	// if desired result is an array then find the last array in list
@@ -79,7 +75,7 @@ function extend(...args) {
 					const base = isPlainObject(result[key]) ? result[key] : {};
 					result[key] = extend(true, base, value);
 				}
-			// treat null values as {} and don't overwrite existing objects
+				// treat null values as {} and don't overwrite existing objects
 			} else if (value === null && isPlainObject(result[key])) {
 				continue;
 			} else {
@@ -90,28 +86,25 @@ function extend(...args) {
 	return result;
 }
 
-function compact (obj, isDeep = true) {
+function compact(obj, isDeep = true) {
 	if (!isCloneable(obj)) {
 		return obj;
 	}
 	if (Array.isArray(obj)) {
-		return obj
-			.filter(obj => obj)
-			.map(obj => isDeep ? compact(obj, isDeep) : obj);
+		return obj.filter((obj) => obj).map((obj) => (isDeep ? compact(obj, isDeep) : obj));
 	}
-	return Object.entries(obj)
-		.reduce((out, [key, value]) => {
-			// ignore undefined
-			if (value === undefined) {
-				return out;
-			}
-			if (isDeep && isCloneable(value)) {
-				out[key] = compact(value, isDeep);
-			} else {
-				out[key] = value;
-			}
+	return Object.entries(obj).reduce((out, [key, value]) => {
+		// ignore undefined
+		if (value === undefined) {
 			return out;
-		}, {});
+		}
+		if (isDeep && isCloneable(value)) {
+			out[key] = compact(value, isDeep);
+		} else {
+			out[key] = value;
+		}
+		return out;
+	}, {});
 }
 
 function extendDeep(...args) {
@@ -121,18 +114,18 @@ function extendDeep(...args) {
 }
 
 class Config {
-	constructor () {
+	constructor() {
 		const cfg = {};
 
-		const configDir = process.env.NODE_CONFIG_DIR || '.';
-		for (let cfgfile of ['default.yaml', 'config.yaml', 'local.yaml']) {
+		const configDir = process.env.NODE_CONFIG_DIR || ".";
+		for (let cfgfile of ["default.yaml", "config.yaml", "local.yaml"]) {
 			try {
 				const filepath = path.join(configDir, cfgfile);
 				const exists = fs.existsSync(filepath);
 				if (!exists) {
 					continue;
 				}
-				const data = yaml.load(fs.readFileSync(filepath, { encoding: 'utf8' }));
+				const data = yaml.load(fs.readFileSync(filepath, { encoding: "utf8" }));
 				extendDeep(cfg, data);
 			} catch (err) {
 				console.debug(`unable to read config file ${cfgfile}`, err);
@@ -140,19 +133,19 @@ class Config {
 		}
 		this.assign(cfg);
 	}
-	has (key) {
+	has(key) {
 		return hasProperty(this, key);
 	}
-	get (subKey, defaultValue) {
+	get(subKey, defaultValue) {
 		return this.toObject(subKey, defaultValue);
 	}
-	set (key, value) {
+	set(key, value) {
 		setProperty(this, key, value);
 		return this;
 	}
-	assign (key, ...rest) {
+	assign(key, ...rest) {
 		// TODO QUESTION do we need to worry about symbols?
-		if (typeof key === 'string') {
+		if (typeof key === "string") {
 			// avoid error if key doesn't yet exist
 			if (!hasProperty(this, key)) {
 				this.set(key, {});
@@ -163,39 +156,37 @@ class Config {
 		}
 		return this;
 	}
-	toObject (subKey, defaultValue) {
+	toObject(subKey, defaultValue) {
 		// allow 0 as index, otherwise must be truthy
-		const isKey = (subKey || subKey === 0);
-		const obj = isKey ?
-			getProperty(this, subKey, defaultValue) :
-			this;
+		const isKey = subKey || subKey === 0;
+		const obj = isKey ? getProperty(this, subKey, defaultValue) : this;
 		if (!isObject(obj) || obj === defaultValue) {
 			return obj;
 		}
 		// deep clone to avoid secondary effects
 		return extend(true, Array.isArray(obj) ? [] : {}, obj);
 	}
-	toJSON (subKey) {
+	toJSON(subKey) {
 		// uses extend to do a deep copy
 		return this.toObject(subKey);
 	}
-	get util () {
+	get util() {
 		return {
 			/**
 			 *
 			 * @param {any} val
 			 * @returns {val is {}}
 			 */
-			isObject (val) {
-				return val && (typeof val === 'object');
+			isObject(val) {
+				return val && typeof val === "object";
 			},
 			/**
 			 *
 			 * @param {any} val
 			 * @returns {val is {}}
 			 */
-			isPlainObject (val) {
-				return ({}).toString.call(val) === '[object Object]';
+			isPlainObject(val) {
+				return {}.toString.call(val) === "[object Object]";
 			},
 			/**
 			 *
@@ -215,7 +206,7 @@ class Config {
 				return compact(obj, isDeep);
 			},
 			defaults: (key, defaults) => {
-				if (typeof key === 'string') {
+				if (typeof key === "string") {
 					const existing = this.toObject(key);
 					return this.assign(key, defaults, existing);
 				}
@@ -224,15 +215,19 @@ class Config {
 				return this.assign(defaults, existing);
 			},
 			alias: (aliasKey, fullKey) => {
-				if (aliasKey.includes('.')) {
-					throw new TypeError('Alias works only for single depth of config');
+				if (aliasKey.includes(".")) {
+					throw new TypeError("Alias works only for single depth of config");
 				}
 				Object.defineProperty(this, aliasKey, {
-					get() { return this.get(fullKey); },
-					set(val) { this.set(fullKey, val); },
-					enumerable: false
+					get() {
+						return this.get(fullKey);
+					},
+					set(val) {
+						this.set(fullKey, val);
+					},
+					enumerable: false,
 				});
-			}
+			},
 		};
 	}
 }
@@ -245,26 +240,26 @@ if (!global[GLOBAL_CONFIG]) {
 const config = global[GLOBAL_CONFIG];
 
 config.util.defaults({
-    preProcess: {
-        concurrency: 1,
-        skipMetaDepth: 1
-    },
-    postProcess: {
-        concurrency: 3
-    },
-    useWikiDotUrls: true,
-    cover: {
-        path: '',
-        width: 1600,
-        height: 2560,
-        templateHtml: 'static/cover.html'
-    },
-    static: {
-        prefix: '__epub__',
-        root: 'static',
-        cache: true,
-    },
-    ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+	preProcess: {
+		concurrency: 1,
+		skipMetaDepth: 1,
+	},
+	postProcess: {
+		concurrency: 3,
+	},
+	useWikiDotUrls: true,
+	cover: {
+		path: "",
+		width: 1600,
+		height: 2560,
+		templateHtml: "static/cover.html",
+	},
+	static: {
+		prefix: "__epub__",
+		root: "static",
+		cache: true,
+	},
+	ua: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
 });
 
 export default config;
